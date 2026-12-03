@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "python": null,
+  "resolution": "direct_only",
+  "f2": false,
+  "packages": 1,
+  "tree": {
+    "bbot": "3.0.0.1401rc0"
+  }
+}

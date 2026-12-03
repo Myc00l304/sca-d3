@@ -1,0 +1,26 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- org.http4s:http4s-core_2.12:jar:0.23.34:compile
+   +- org.scala-lang:scala-library:jar:2.12.21:compile
+   +- org.typelevel:case-insensitive_2.12:jar:1.5.0:compile
+   +- org.typelevel:cats-core_2.12:jar:2.13.0:compile
+   |  \- org.typelevel:cats-kernel_2.12:jar:2.13.0:compile
+   +- org.typelevel:cats-effect-std_2.12:jar:3.7.0:compile
+   |  \- org.typelevel:cats-effect-kernel_2.12:jar:3.7.0:compile
+   +- org.typelevel:cats-parse_2.12:jar:1.1.0:compile
+   |  \- org.scala-lang:scala-reflect:jar:2.12.20:compile
+   +- org.http4s:http4s-crypto_2.12:jar:0.2.5:compile
+   +- co.fs2:fs2-core_2.12:jar:3.13.0:compile
+   |  +- org.typelevel:cats-effect_2.12:jar:3.7.0:compile
+   |  \- org.typelevel:cats-mtl_2.12:jar:1.6.0:compile
+   +- co.fs2:fs2-io_2.12:jar:3.13.0:compile
+   +- com.comcast:ip4s-core_2.12:jar:3.8.0:compile
+   |  \- org.typelevel:idna4s-core_2.12:jar:0.1.0:compile
+   |     \- org.typelevel:cats-collections-core_2.12:jar:0.9.10:compile
+   |        \- org.typelevel:algebra_2.12:jar:2.13.0:compile
+   +- org.typelevel:literally_2.12:jar:1.2.0:compile
+   +- org.scodec:scodec-bits_2.12:jar:1.2.4:compile
+   +- org.typelevel:vault_2.12:jar:3.7.0:compile
+   +- org.slf4j:slf4j-api:jar:1.7.36:compile
+   +- org.log4s:log4s_2.12:jar:1.10.0:compile
+   \- org.typelevel:log4cats-slf4j_2.12:jar:2.8.0:compile
+      \- org.typelevel:log4cats-core_2.12:jar:2.8.0:compile

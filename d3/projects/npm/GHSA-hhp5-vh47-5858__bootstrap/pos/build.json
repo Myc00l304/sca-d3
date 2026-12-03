@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "packages": 5,
+  "tree": {
+    "@floating-ui/core": "1.8.0",
+    "@floating-ui/dom": "1.8.0",
+    "@floating-ui/utils": "0.2.12",
+    "bootstrap": "6.0.0-alpha.1",
+    "vanilla-calendar-pro": "3.4.2"
+  }
+}
