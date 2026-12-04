@@ -1,0 +1,114 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/ed/3b/45b8233feb53dd9da16208b039507604844a07c8b5bb3c5a4e39c520f32d/fickling-0.1.11-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=19ecb791d781d475e84ed951dc2c4a0c852108e237416d517ab0a8dd771d4098",
+          "hashes": {
+            "sha256": "19ecb791d781d475e84ed951dc2c4a0c852108e237416d517ab0a8dd771d4098"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "fickling",
+        "version": "0.1.11",
+        "summary": "A static analyzer and interpreter for Python pickle data",
+        "description": "# Fickling\n\n![Fickling image](./fickling_image.png)\n\nFickling is a decompiler, static analyzer, and bytecode rewriter for Python\n[pickle](https://docs.python.org/3/library/pickle.html) object serializations.\nYou can use fickling to detect, analyze, reverse engineer, or even create\nmalicious pickle or pickle-based files, including PyTorch files.\n\nFickling can be used both as a **python library** and a **CLI**.\n\n* [Installation](#installation)\n* [Securing AI/ML environments](#securing-aiml-environments)\n* [Generic malicious file detection](#generic-malicious-file-detection)\n* [Advanced usage](#advanced-usage)\n  * [Trace pickle execution](#trace-pickle-execution)\n  * [Pickle code injection](#pickle-code-injection)\n  * [Pickle decompilation](#pickle-decompilation)\n  * [PyTorch polyglots](#pytorch-polyglots)\n* [More information](#more-information)\n* [Contact](#contact)\n\n## Installation\n\nFickling has been tested on Python 3.9 through Python 3.13 and has very few dependencies.\nBoth the library and command line utility can be installed through pip or uv:\n\n```bash\n# Using pip\npython -m pip install fickling\n\n# Using uv\nuv pip install fickling\n```\n\nPyTorch is an optional dependency of Fickling. Therefore, in order to use Fickling's `pytorch`\nand `polyglot` modules, you should run:\n\n```bash\n# Using pip\npython -m pip install fickling[torch]\n\n# Using uv\nuv pip install fickling[torch]\n```\n\n## Securing AI/ML environments\n\nFickling can help securing AI/ML codebases by automatically scanning pickle files contained in\nmodels. Fickling hooks the pickle module and verifies imports made when loading a model. It only\nchecks the imports against an allowlist of imports from ML libraries that are considered safe, and blocks files that contain other imports.\n\nTo enable Fickling security checks simply run the following lines once in your process, before loading any AI/ML models:\n\n```python\nimport fickling\n# This sets global hooks on pickle\nfickling.hook.activate_safe_ml_environment()\n```\n\nTo remove the protection:\n\n```python\nfickling.hook.deactivate_safe_ml_environment()\n```\n\nIt is possible that the models you are using contain imports that aren't allowed by Fickling. If you still want to load the model, you can simply allow additional imports for your specific use-case with the `also_allow` argument:\n\n```python\nfickling.hook.activate_safe_ml_environment(also_allow=[\n    \"some.import\",\n    \"another.allowed.import\",\n])\n```\n\n**Important**: You should always make sure that manually added imports are actually safe and can not enable attackers to execute arbitrary code. If you are unsure on how to do that, you can open an issue on Fickling's Github repository that indicates the imports/models in question, and our team can review them and include them in the allow list if possible.\n\n## Generic malicious file detection\n\nFickling can seamlessly be integrated into your codebase to detect and halt the loading of malicious\nfiles at runtime.\n\nBelow we show the different ways you can use fickling to enforce safety checks on pickle files.\nUnder the hood, it hooks the `pickle` library to add safety checks so that loading a pickle file\nraises an `UnsafeFileError` exception if malicious content is detected in the file.\n\n#### Option 1 (recommended): check safety of all pickle files loaded\n\n```python\n# This enforces safety checks every time pickle is used to deserialize\nfickling.always_check_safety()\n\n# Attempt to load an unsafe file now raises an exception\nwith open(\"file.pkl\", \"rb\") as f:\n    try:\n        pickle.load(f)\n    except fickling.UnsafeFileError:\n        print(\"Unsafe file!\")\n```\n\n#### Option 2: use a context manager\n\n```python\nwith fickling.check_safety():\n    # All pickle files loaded within the context manager are checked for safety\n    try:\n        with open(\"file.pkl\", \"rb\") as f:\n            pickle.load(\"file.pkl\")\n    except fickling.UnsafeFileError:\n        print(\"Unsafe file!\")\n\n# Files loaded outside of context manager are NOT checked\npickle.load(\"file.pkl\")\n```\n\n#### Option 3: check and load a single file\n\n```python\n# Use fickling.load() in place of pickle.load() to check safety and load a single pickle file\ntry:\n    fickling.load(\"file.pkl\")\nexcept fickling.UnsafeFileError as e:\n    print(\"Unsafe file!\")\n```\n\n#### Option 4: only check pickle file safety without loading\n\n```python3\n# Perform a safety check on a pickle file without loading it\nif not fickling.is_likely_safe(\"file.pkl\"):\n    print(\"Unsafe file!\")\n```\n\n#### Accessing the safety analysis results\n\nYou can access the details of fickling's safety analysis from within the raised exception:\n\n```python\n\n>>> try:\n...     fickling.load(\"unsafe.pkl\")\n... except fickling.UnsafeFileError as e:\n...     print(e.info)\n\n{\n    \"severity\": \"OVERTLY_MALICIOUS\",\n    \"analysis\": \"Call to `eval(b'[5, 6, 7, 8]')` is almost certainly evidence of a malicious pickle file. Variable `_var0` is assigned value `eval(b'[5, 6, 7, 8]')` but unused afterward; this is suspicious and indicative of a malicious pickle file\",\n    \"detailed_results\": {\n        \"AnalysisResult\": {\n            \"OvertlyBadEval\": \"eval(b'[5, 6, 7, 8]')\",\n            \"UnusedVariables\": [\n                \"_var0\",\n                \"eval(b'[5, 6, 7, 8]')\"\n            ]\n        }\n    }\n}\n```\n\nIf you are using another language than Python, you can still use fickling's `CLI` to\nsafety-check pickle files:\n\n```console\nfickling --check-safety -p pickled.data\n```\n\n## Advanced usage\n\n### Trace pickle execution\n\nFickling's `CLI` allows to safely trace the execution of the Pickle virtual machine without\nexercising any malicious code:\n\n```console\nfickling --trace file.pkl\n```\n\n### Pickle code injection\n\nFickling allows to inject arbitrary code in a pickle file that will run every time the file is loaded\n\n```console\nfickling --inject \"print('Malicious')\" file.pkl > malicious.pkl\n```\n\n### Pickle decompilation\n\nFickling can be used to decompile a pickle file for further analysis\n\n```python\n>>> import ast, pickle\n>>> from fickling.fickle import Pickled\n>>> fickled_object = Pickled.load(pickle.dumps([1, 2, 3, 4]))\n>>> print(ast.dump(fickled_object.ast, indent=4))\nModule(\n    body=[\n        Assign(\n            targets=[\n                Name(id='result', ctx=Store())],\n            value=List(\n                elts=[\n                    Constant(value=1),\n                    Constant(value=2),\n                    Constant(value=3),\n                    Constant(value=4)],\n                ctx=Load()))],\n    type_ignores=[])\n```\n\n### PyTorch polyglots\n\nPyTorch contains multiple file formats with which one can make polyglot files, which\nare files that can be validly interpreted as more than one file format.\nFickling supports identifying, inspecting, and creating polyglots with the\nfollowing PyTorch file formats:\n\n* **PyTorch v0.1.1**: Tar file with sys_info, pickle, storages, and tensors\n* **PyTorch v0.1.10**: Stacked pickle files\n* **TorchScript v1.0**: ZIP file with model.json\n* **TorchScript v1.1**: ZIP file with model.json and attributes.pkl\n* **TorchScript v1.3**: ZIP file with data.pkl and constants.pkl\n* **TorchScript v1.4**: ZIP file with data.pkl, constants.pkl, and version set at 2 or higher (2 pickle files and a folder)\n* **PyTorch v1.3**: ZIP file containing data.pkl (1 pickle file)\n* **PyTorch model archive format[ZIP]**: ZIP file that includes Python code files and pickle files\n\n```python\n>> import torch\n>> import torchvision.models as models\n>> from fickling.pytorch import PyTorchModelWrapper\n>> model = models.mobilenet_v2()\n>> torch.save(model, \"mobilenet.pth\")\n>> fickled_model = PyTorchModelWrapper(\"mobilenet.pth\")\n>> print(fickled_model.formats)\nYour file is most likely of this format:  PyTorch v1.3\n['PyTorch v1.3']\n```\n\nCheck out [our examples](https://github.com/trailofbits/fickling/tree/master/example)\nto learn more about using fickling!\n\n## More information\n\nPickled Python objects are in fact bytecode that is interpreted by a stack-based\nvirtual machine built into Python called the \"Pickle Machine\". Fickling can take\npickled data streams and decompile them into human-readable Python code that,\nwhen executed, will deserialize to the original serialized object. This is made\npossible by Fickling’s custom implementation of the PM. Fickling is safe to run\non potentially malicious files because its PM symbolically executes code rather\nthan overtly executing it.\n\nThe authors do not prescribe any meaning to the “F” in Fickling; it could stand\nfor “fickle,” … or something else. Divining its meaning is a personal journey\nin discretion and is left as an exercise to the reader.\n\nLearn more about fickling in our\n[blog post](https://blog.trailofbits.com/2021/03/15/never-a-dill-moment-exploiting-machine-learning-pickle-files/)\nand [DEF CON AI Village 2021 talk](https://www.youtube.com/watch?v=bZ0m_H_dEJI).\n\n## Contact\n\nIf you'd like to file a bug report or feature request, please use our\n[issues](https://github.com/trailofbits/fickling/issues) page.\nFeel free to contact us or reach out in\n[Empire Hacking](https://slack.empirehacking.nyc/) for help using or extending fickling.\n\n## License\n\nThis utility was developed by [Trail of Bits](https://www.trailofbits.com/).\nIt is licensed under the [GNU Lesser General Public License v3.0](LICENSE).\n[Contact us](mailto:opensource@trailofbits.com) if you're looking for an\nexception to the terms.\n\n© 2021, Trail of Bits.\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Trail of Bits <opensource@trailofbits.com>",
+        "maintainer_email": "Trail of Bits <opensource@trailofbits.com>",
+        "license": "GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n\n  This version of the GNU Lesser General Public License incorporates\nthe terms and conditions of version 3 of the GNU General Public\nLicense, supplemented by the additional permissions listed below.\n\n  0. Additional Definitions.\n\n  As used herein, \"this License\" refers to version 3 of the GNU Lesser\nGeneral Public License, and the \"GNU GPL\" refers to version 3 of the GNU\nGeneral Public License.\n\n  \"The Library\" refers to a covered work governed by this License,\nother than an Application or a Combined Work as defined below.\n\n  An \"Application\" is any work that makes use of an interface provided\nby the Library, but which is not otherwise based on the Library.\nDefining a subclass of a class defined by the Library is deemed a mode\nof using an interface provided by the Library.\n\n  A \"Combined Work\" is a work produced by combining or linking an\nApplication with the Library.  The particular version of the Library\nwith which the Combined Work was made is also called the \"Linked\nVersion\".\n\n  The \"Minimal Corresponding Source\" for a Combined Work means the\nCorresponding Source for the Combined Work, excluding any source code\nfor portions of the Combined Work that, considered in isolation, are\nbased on the Application, and not on the Linked Version.\n\n  The \"Corresponding Application Code\" for a Combined Work means the\nobject code and/or source code for the Application, including any data\nand utility programs needed for reproducing the Combined Work from the\nApplication, but excluding the System Libraries of the Combined Work.\n\n  1. Exception to Section 3 of the GNU GPL.\n\n  You may convey a covered work under sections 3 and 4 of this License\nwithout being bound by section 3 of the GNU GPL.\n\n  2. Conveying Modified Versions.\n\n  If you modify a copy of the Library, and, in your modifications, a\nfacility refers to a function or data to be supplied by an Application\nthat uses the facility (other than as an argument passed when the\nfacility is invoked), then you may convey a copy of the modified\nversion:\n\n   a) under this License, provided that you make a good faith effort to\n   ensure that, in the event an Application does not supply the\n   function or data, the facility still operates, and performs\n   whatever part of its purpose remains meaningful, or\n\n   b) under the GNU GPL, with none of the additional permissions of\n   this License applicable to that copy.\n\n  3. Object Code Incorporating Material from Library Header Files.\n\n  The object code form of an Application may incorporate material from\na header file that is part of the Library.  You may convey such object\ncode under terms of your choice, provided that, if the incorporated\nmaterial is not limited to numerical parameters, data structure\nlayouts and accessors, or small macros, inline functions and templates\n(ten or fewer lines in length), you do both of the following:\n\n   a) Give prominent notice with each copy of the object code that the\n   Library is used in it and that the Library and its use are\n   covered by this License.\n\n   b) Accompany the object code with a copy of the GNU GPL and this license\n   document.\n\n  4. Combined Works.\n\n  You may convey a Combined Work under terms of your choice that,\ntaken together, effectively do not restrict modification of the\nportions of the Library contained in the Combined Work and reverse\nengineering for debugging such modifications, if you also do each of\nthe following:\n\n   a) Give prominent notice with each copy of the Combined Work that\n   the Library is used in it and that the Library and its use are\n   covered by this License.\n\n   b) Accompany the Combined Work with a copy of the GNU GPL and this license\n   document.\n\n   c) For a Combined Work that displays copyright notices during\n   execution, include the copyright notice for the Library among\n   these notices, as well as a reference directing the user to the\n   copies of the GNU GPL and this license document.\n\n   d) Do one of the following:\n\n       0) Convey the Minimal Corresponding Source under the terms of this\n       License, and the Corresponding Application Code in a form\n       suitable for, and under terms that permit, the user to\n       recombine or relink the Application with a modified version of\n       the Linked Version to produce a modified Combined Work, in the\n       manner specified by section 6 of the GNU GPL for conveying\n       Corresponding Source.\n\n       1) Use a suitable shared library mechanism for linking with the\n       Library.  A suitable mechanism is one that (a) uses at run time\n       a copy of the Library already present on the user's computer\n       system, and (b) will operate properly with a modified version\n       of the Library that is interface-compatible with the Linked\n       Version.\n\n   e) Provide Installation Information, but only if you would otherwise\n   be required to provide such information under section 6 of the\n   GNU GPL, and only to the extent that such information is\n   necessary to install and execute a modified version of the\n   Combined Work produced by recombining or relinking the\n   Application with a modified version of the Linked Version. (If\n   you use option 4d0, the Installation Information must accompany\n   the Minimal Corresponding Source and Corresponding Application\n   Code. If you use option 4d1, you must provide the Installation\n   Information in the manner specified by section 6 of the GNU GPL\n   for conveying Corresponding Source.)\n\n  5. Combined Libraries.\n\n  You may place library facilities that are a work based on the\nLibrary side by side in a single library together with other library\nfacilities that are not Applications and are not covered by this\nLicense, and convey such a combined library under terms of your\nchoice, if you do both of the following:\n\n   a) Accompany the combined library with a copy of the same work based\n   on the Library, uncombined with any other library facilities,\n   conveyed under the terms of this License.\n\n   b) Give prominent notice with the combined library that part of it\n   is a work based on the Library, and explaining where to find the\n   accompanying uncombined form of the same work.\n\n  6. Revised Versions of the GNU Lesser General Public License.\n\n  The Free Software Foundation may publish revised and/or new versions\nof the GNU Lesser General Public License from time to time. Such new\nversions will be similar in spirit to the present version, but may\ndiffer in detail to address new problems or concerns.\n\n  Each version is given a distinguishing version number. If the\nLibrary as you received it specifies that a certain numbered version\nof the GNU Lesser General Public License \"or any later version\"\napplies to it, you have the option of following the terms and\nconditions either of that published version or of any later version\npublished by the Free Software Foundation. If the Library as you\nreceived it does not specify a version number of the GNU Lesser\nGeneral Public License, you may choose any version of the GNU Lesser\nGeneral Public License ever published by the Free Software Foundation.\n\n  If the Library as you received it specifies that a proxy can decide\nwhether future versions of the GNU Lesser General Public License shall\napply, that proxy's public statement of acceptance of any version is\npermanent authorization for you to choose that version for the\nLibrary.",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Environment :: Console",
+          "Intended Audience :: Science/Research",
+          "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Topic :: Security",
+          "Topic :: Software Development :: Testing",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "py7zr!=1.1.2,>=1.1.0; extra == 'archive'",
+          "coverage[toml]>=7.0.0; extra == 'dev'",
+          "huggingface-hub>=0.20.0; extra == 'dev'",
+          "numpy<2.3,>=2.2.6; (python_version == '3.10') and extra == 'dev'",
+          "numpy>=2.3.5; (python_version >= '3.11') and extra == 'dev'",
+          "py7zr!=1.1.2,>=1.1.0; extra == 'dev'",
+          "pytest-cov>=5.0.0; extra == 'dev'",
+          "pytest>=8.0.0; extra == 'dev'",
+          "ruff>=0.8.0; extra == 'dev'",
+          "torch>=2.1.0; extra == 'dev'",
+          "torchvision>=0.24.1; extra == 'dev'",
+          "ty>=0.0.12; extra == 'dev'",
+          "typing-extensions; (python_version < '3.12') and extra == 'dev'",
+          "numpy; extra == 'examples'",
+          "pytorchfi; extra == 'examples'",
+          "huggingface-hub>=0.20.0; extra == 'huggingface'",
+          "numpy<2.3,>=2.2.6; (python_version == '3.10') and extra == 'huggingface'",
+          "numpy>=2.3.5; (python_version >= '3.11') and extra == 'huggingface'",
+          "torch>=2.1.0; extra == 'huggingface'",
+          "torchvision>=0.24.1; extra == 'huggingface'",
+          "ruff>=0.8.0; extra == 'lint'",
+          "ty>=0.0.12; extra == 'lint'",
+          "typing-extensions; (python_version < '3.12') and extra == 'lint'",
+          "coverage[toml]>=7.0.0; extra == 'test'",
+          "numpy<2.3,>=2.2.6; (python_version == '3.10') and extra == 'test'",
+          "numpy>=2.3.5; (python_version >= '3.11') and extra == 'test'",
+          "py7zr!=1.1.2,>=1.1.0; extra == 'test'",
+          "pytest-cov>=5.0.0; extra == 'test'",
+          "pytest>=8.0.0; extra == 'test'",
+          "torch>=2.1.0; extra == 'test'",
+          "torchvision>=0.24.1; extra == 'test'",
+          "numpy<2.3,>=2.2.6; (python_version == '3.10') and extra == 'torch'",
+          "numpy>=2.3.5; (python_version >= '3.11') and extra == 'torch'",
+          "torch>=2.1.0; extra == 'torch'",
+          "torchvision>=0.24.1; extra == 'torch'"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Homepage, https://pypi.org/project/fickling",
+          "Issues, https://github.com/trailofbits/fickling/issues",
+          "Source, https://github.com/trailofbits/fickling"
+        ],
+        "provides_extra": [
+          "archive",
+          "dev",
+          "examples",
+          "huggingface",
+          "lint",
+          "test",
+          "torch"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.15",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "7.0.0-1020-azure",
+    "platform_system": "Linux",
+    "platform_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "python_full_version": "3.12.15",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}
