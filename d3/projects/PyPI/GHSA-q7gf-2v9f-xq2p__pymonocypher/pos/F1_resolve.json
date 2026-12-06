@@ -1,0 +1,86 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/08/dd/aca8f3bf5bc9e822a9f5a6f9ada5f6b1ff4e05b7933109eb3648a815b4dc/pymonocypher-4.0.3.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=6d2cb72d0c6e71f99fdabe80c6cd2462bf7c604d1f28b392db3694f5bb3431b3",
+          "hashes": {
+            "sha256": "6d2cb72d0c6e71f99fdabe80c6cd2462bf7c604d1f28b392db3694f5bb3431b3"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "pymonocypher",
+        "version": "4.0.3.5",
+        "dynamic": [
+          "author",
+          "author-email",
+          "classifier",
+          "description",
+          "description-content-type",
+          "home-page",
+          "keywords",
+          "license-file",
+          "license-expression",
+          "project-url",
+          "requires-python",
+          "summary"
+        ],
+        "summary": "Python ctypes bindings to the Monocypher library",
+        "description": "\n# pymonocypher\n\nThis python package uses cython to wrap the Monocypher C library. \nMonocypher is an easy to use, easy to deploy, auditable crypto library\nwritten in portable C.  \n\nNormal Python installations have access to a wide\nselection of quality crypto libraries.  This python binding is intended to\ncommunicate with other implementations that do use the Monocypher library.\nA typical application is to communicate with a microcontroller that \nuses Monocypher.\n\n*   pymonocypher [Source code](https://github.com/jetperch/pymonocypher)\n*   Monocypher [official site](https://monocypher.org/)\n\nThe Python binding API mirrors the underlying C API, but with \nsimplifications to only pass bytes objects, not uint8_t * and length.\n\n\n## Installation\n\nYou can install directly from pypi:\n\n    pip install pymonocypher\n    \nYou can then use pymonocypher:\n\n    python\n    >>> import monocypher\n    >>> monocypher.blake2b(b'hello world')\n\n###\n\nYou may also build a standalone, reproducible Debian package:\n```\nmake deb\n```\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "cryto",
+          "cryptography",
+          "monocypher",
+          "chacha",
+          "blake2b",
+          "25519"
+        ],
+        "home_page": "https://github.com/jetperch/pymonocypher",
+        "author": "Jetperch LLC",
+        "author_email": "joulescope-dev@jetperch.com",
+        "license_expression": "BSD-2-Clause OR CC0-1.0",
+        "license_file": [
+          "LICENSE.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Natural Language :: English",
+          "Topic :: Security :: Cryptography",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: C"
+        ],
+        "requires_python": "~=3.12",
+        "project_url": [
+          "Bug Reports, https://github.com/jetperch/pymonocypher/issues",
+          "Source, https://github.com/jetperch/pymonocypher/"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.15",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "7.0.0-1018-aws",
+    "platform_system": "Linux",
+    "platform_version": "#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+    "python_full_version": "3.12.15",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}
