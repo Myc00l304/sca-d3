@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "packages": 6,
+  "tree": {
+    "@isaacs/fs-minipass": "4.0.1",
+    "chownr": "3.0.0",
+    "minipass": "7.1.3",
+    "minizlib": "3.1.0",
+    "tar": "7.5.24",
+    "yallist": "5.0.0"
+  }
+}
