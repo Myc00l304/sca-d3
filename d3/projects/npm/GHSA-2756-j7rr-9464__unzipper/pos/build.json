@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "packages": 16,
+  "tree": {
+    "bluebird": "3.7.2",
+    "core-util-is": "1.0.3",
+    "duplexer2": "0.1.4",
+    "fs-extra": "11.4.1",
+    "graceful-fs": "4.2.12",
+    "inherits": "2.0.4",
+    "isarray": "1.0.0",
+    "jsonfile": "6.2.1",
+    "node-int64": "0.4.0",
+    "process-nextick-args": "2.0.1",
+    "readable-stream": "2.3.8",
+    "safe-buffer": "5.1.2",
+    "string_decoder": "1.1.1",
+    "universalify": "2.0.1",
+    "unzipper": "0.12.3",
+    "util-deprecate": "1.0.2"
+  }
+}

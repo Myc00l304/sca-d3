@@ -1,0 +1,3 @@
+morgan==0.14.4
+packaging==24.2
+tomli==2.0.2

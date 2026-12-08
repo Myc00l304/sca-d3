@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "packages": 26,
+  "tree": {
+    "@mongodb-js/saslprep": "1.6.5",
+    "@types/webidl-conversions": "7.0.3",
+    "@types/whatwg-url": "11.0.5",
+    "bson": "6.10.4",
+    "debug": "4.4.3",
+    "dot-prop": "6.0.1",
+    "express-restify-mongoose": "9.0.10",
+    "is-obj": "2.0.0",
+    "kareem": "2.6.3",
+    "lodash.isplainobject": "4.0.6",
+    "memory-pager": "1.5.0",
+    "mongodb": "6.20.0",
+    "mongodb-connection-string-url": "3.0.2",
+    "mongoose": "8.24.12",
+    "mpath": "0.9.0",
+    "mquery": "5.0.1",
+    "ms": "2.1.3",
+    "punycode": "2.3.1",
+    "serialize-error": "8.1.0",
+    "sift": "17.1.3",
+    "sparse-bitfield": "3.0.3",
+    "tr46": "5.1.1",
+    "type-fest": "0.20.2",
+    "webidl-conversions": "7.0.0",
+    "whatwg-url": "14.2.0",
+    "zod": "3.25.76"
+  }
+}
