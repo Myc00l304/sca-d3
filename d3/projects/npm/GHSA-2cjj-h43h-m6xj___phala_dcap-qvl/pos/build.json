@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "packages": 25,
+  "tree": {
+    "@peculiar/asn1-schema": "2.11.1",
+    "@peculiar/asn1-x509": "2.11.1",
+    "@peculiar/utils": "2.0.3",
+    "@phala/dcap-qvl": "0.5.2",
+    "asn1.js": "5.4.1",
+    "bn.js": "4.12.5",
+    "asn1js": "3.1.0",
+    "base64-js": "1.5.1",
+    "brorand": "1.1.0",
+    "buffer": "6.0.3",
+    "elliptic": "6.6.1",
+    "hash.js": "1.1.7",
+    "hmac-drbg": "1.0.1",
+    "ieee754": "1.2.1",
+    "inherits": "2.0.4",
+    "minimalistic-assert": "1.0.1",
+    "minimalistic-crypto-utils": "1.0.1",
+    "node-fetch": "2.7.0",
+    "pvtsutils": "1.3.6",
+    "pvutils": "1.2.0",
+    "safer-buffer": "2.1.2",
+    "tr46": "0.0.3",
+    "tslib": "2.9.1",
+    "webidl-conversions": "3.0.1",
+    "whatwg-url": "5.0.0"
+  }
+}
