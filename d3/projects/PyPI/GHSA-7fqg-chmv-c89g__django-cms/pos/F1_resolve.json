@@ -1,0 +1,763 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/15/ee/dc179506bff822236a59dccd71c6f3e50bc85737765f70811c0fc7e08c20/django_cms-5.0.11-py2.py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=da1414c6a5710a4f1b387ac4be718b0c23ad016cc427f1020053fc8057afc50f",
+          "hashes": {
+            "sha256": "da1414c6a5710a4f1b387ac4be718b0c23ad016cc427f1020053fc8057afc50f"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "django-cms",
+        "version": "5.0.11",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Lean enterprise content management powered by Django.",
+        "description": "##########\ndjango CMS\n##########\n.. image:: https://img.shields.io/pypi/v/django-cms.svg\n    :target: https://pypi.python.org/pypi/django-cms/\n.. image:: https://img.shields.io/badge/wheel-yes-green.svg\n    :target: https://pypi.python.org/pypi/django-cms/\n.. image:: https://img.shields.io/pypi/l/django-cms.svg\n    :target: https://pypi.python.org/pypi/django-cms/\n.. image:: https://codeclimate.com/github/divio/django-cms/badges/gpa.svg\n   :target: https://codeclimate.com/github/divio/django-cms\n   :alt: Code Climate\n\nOpen source enterprise content management system based on the Django framework and backed by the non-profit django CMS Association (`Sponsor us! <https://www.django-cms.org/en/memberships/>`_).\n\n*******************************************\nContribute to this project and win rewards\n*******************************************\n\nBecause django CMS is a community-driven project, we welcome everyone to `get involved in the project <https://www.django-cms.org/en/contribute/>`_. Become part of a fantastic community and help us make django CMS the best open source CMS in the world.\n\n\n.. ATTENTION::\n\n    Please use the ``main`` branch as the target for pull requests for on-going development.\n\n    Security fixes will be backported to older branches by the core team as appropriate.\n\n\n********\nFeatures\n********\n\n* hierarchical pages\n* extensive built-in support for multilingual websites\n* multi-site support\n* draft/publish workflows\n* version control\n* a sophisticated publishing architecture, that's also usable in your own applications\n* frontend content editing\n* a hierarchical content structure for nested plugins\n* an extensible navigation system that your own applications can hook into\n* SEO-friendly URLs\n* designed to integrate thoroughly into other applications\n\nDeveloping applications that integrate with and take advantage of django CMS features is easy and well-documented.\n\nMore information on `our website <https://www.django-cms.org>`_.\n\n************\nRequirements\n************\n\nSee the `Python/Django requirements for the current release version\n<http://docs.django-cms.org/en/latest/#software-version-requirements-and-release-notes>`_ in our documentation.\n\nSee the `installation how-to guide for an overview of some other requirements and dependencies of the current release\n<https://docs.django-cms.org/en/latest/introduction/01-install.html>`_.\n\n\n***************\nGetting started\n***************\n\nThese `tutorials <http://docs.django-cms.org/en/latest/introduction/index.html>`_ take you step-by-step through some key aspects of django CMS.\n\n\n*************\nDocumentation\n*************\n\nOur documentation working group maintains documentation for several versions of the project. Key versions are:\n\n* `stable <http://docs.django-cms.org>`_ (default), for the **current release** version\n* `latest <http://docs.django-cms.org/en/latest/>`_, representing the latest build of the **main branch**\n\nFor more information about our branch policy, see `Branches\n<http://docs.django-cms.org/en/latest/contributing/development-policies.html>`_.\n\nOur documentation is hosted courtesy of `Read the Docs <https://readthedocs.org>`_.\n\nThe dependencies for the docs are compiled by `pip-tools <https://github.com/jazzband/pip-tools>`_.\n\n\n***************************\nTest django CMS in our demo\n***************************\n\nThe demo platform is kindly provided by Divio, platinum member of the django CMS Association.\n\n.. image:: https://raw.githubusercontent.com/django-cms/django-cms/develop/docs/images/try-with-divio.png\n   :target: https://www.django-cms.org/en/django-cms-demo/\n   :alt: Try demo with Divio Cloud\n\n************\nGetting Help\n************\n\nPlease head over to our `Discord Server <https://discord-support-channel.django-cms.org>`_ or Stackoverflow for support.\n\n********************\nProfessional support\n********************\n\nChoose from a list of `trusted tech partner <https://www.django-cms.org/en/tech-partners/>`_ of the django CMS Association to get your website project delivered successfully.\n\nChoose a `trusted web host <https://www.django-cms.org/en/hosting-services/>`_ for your django CMS project and get your website online today.\n\n\n**************************\nThe django CMS Association\n**************************\n\nThe django CMS Association is a non-profit organization that was founded in 2020 with the goal to drive the success of django CMS, by increasing customer happiness, market share and open-source contributions. We provide infrastructure and guidance for the django CMS project.\n\nThe non-profit django CMS Association is dependent on donations to fulfill its purpose. The best way to donate is to become a member of the association and pay membership fees. The funding will be funneled back into core development and community projects.\n\n`Join the django CMS Association <https://www.django-cms.org/en/contribute/>`_.\n\n\n*******\nCredits\n*******\n\n* Includes icons and adapted icons from `Bootstrap <https://icons.getbootstrap.com>`_.\n* Includes icons from `FamFamFam <http://www.famfamfam.com>`_.\n* Python tree engine powered by\n  `django-treebeard <https://tabo.pe/projects/django-treebeard/>`_.\n* JavaScript tree in admin uses `jsTree <https://www.jstree.com>`_.\n* Many thanks to\n  `all the contributors <https://github.com/django-cms/django-cms/graphs/contributors>`_\n  to django CMS!\n",
+        "home_page": "https://www.django-cms.org/",
+        "author": "Django CMS Association and contributors",
+        "author_email": "info@django-cms.org",
+        "license": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE",
+          "AUTHORS"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Framework :: Django",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Framework :: Django",
+          "Framework :: Django :: 4.2",
+          "Framework :: Django :: 5.0",
+          "Framework :: Django :: 5.1",
+          "Framework :: Django :: 5.2",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Software Development",
+          "Topic :: Software Development :: Libraries",
+          "Topic :: Software Development :: Libraries :: Application Frameworks"
+        ],
+        "requires_dist": [
+          "Django>=2.2",
+          "django-classy-tags>=0.7.2",
+          "django-formtools>=2.1",
+          "django-treebeard<6,>=4.3",
+          "django-sekizai>=0.7",
+          "djangocms-admin-style>=1.2",
+          "packaging",
+          "setuptools",
+          "argon2-cffi>=19.1.0; extra == \"argon2\"",
+          "bcrypt; extra == \"bcrypt\""
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "Documentation, https://docs.django-cms.org/",
+          "Release notes, https://docs.django-cms.org/en/latest/upgrade/index.html",
+          "Community, https://discord-support-channel.django-cms.org",
+          "Source, https://github.com/django-cms/django-cms"
+        ],
+        "provides_extra": [
+          "argon2",
+          "bcrypt"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b",
+          "hashes": {
+            "sha256": "941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "Django",
+        "version": "6.1.4",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "A high-level Python web framework that encourages rapid development and clean, pragmatic design.",
+        "description": "======\nDjango\n======\n\nDjango is a high-level Python web framework that encourages rapid development\nand clean, pragmatic design. Thanks for checking it out.\n\nAll documentation is in the \"``docs``\" directory and online at\nhttps://docs.djangoproject.com/en/stable/. If you're just getting started,\nhere's how we recommend you read the docs:\n\n* First, read ``docs/intro/install.txt`` for instructions on installing Django.\n\n* Next, work through the tutorials in order (``docs/intro/tutorial01.txt``,\n  ``docs/intro/tutorial02.txt``, etc.).\n\n* If you want to set up an actual deployment server, read\n  ``docs/howto/deployment/index.txt`` for instructions.\n\n* You'll probably want to read through the topical guides (in ``docs/topics``)\n  next; from there you can jump to the HOWTOs (in ``docs/howto``) for specific\n  problems, and check out the reference (``docs/ref``) for gory details.\n\n* See ``docs/README`` for instructions on building an HTML version of the docs.\n\nDocs are updated rigorously. If you find any problems in the docs, or think\nthey should be clarified in any way, please take 30 seconds to fill out a\nticket here: https://code.djangoproject.com/newticket\n\nTo get more help:\n\n* Join the `Django Discord community <https://chat.djangoproject.com>`_.\n\n* Join the community on the `Django Forum <https://forum.djangoproject.com/>`_.\n\nTo contribute to Django:\n\n* Check out https://docs.djangoproject.com/en/dev/internals/contributing/ for\n  information about getting involved.\n\nTo run Django's test suite:\n\n* Follow the instructions in the \"Unit tests\" section of\n  ``docs/internals/contributing/writing-code/unit-tests.txt``, published online at\n  https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/unit-tests/#running-the-unit-tests\n\nSupporting the Development of Django\n====================================\n\nDjango's development depends on your contributions.\n\nIf you depend on Django, remember to support the Django Software Foundation: https://www.djangoproject.com/fundraising/\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Django Software Foundation <foundation@djangoproject.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE",
+          "LICENSE.python",
+          "AUTHORS"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Framework :: Django",
+          "Intended Audience :: Developers",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Internet :: WWW/HTTP :: WSGI",
+          "Topic :: Software Development :: Libraries :: Application Frameworks",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "requires_dist": [
+          "asgiref>=3.9.1",
+          "sqlparse>=0.5.0",
+          "tzdata; sys_platform == \"win32\"",
+          "argon2-cffi>=23.1.0; extra == \"argon2\"",
+          "bcrypt>=4.1.1; extra == \"bcrypt\""
+        ],
+        "requires_python": ">=3.12",
+        "project_url": [
+          "Homepage, https://www.djangoproject.com/",
+          "Documentation, https://docs.djangoproject.com/",
+          "Release notes, https://docs.djangoproject.com/en/stable/releases/",
+          "Funding, https://www.djangoproject.com/fundraising/",
+          "Source, https://github.com/django/django",
+          "Tracker, https://code.djangoproject.com/"
+        ],
+        "provides_extra": [
+          "argon2",
+          "bcrypt"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/6d/10/13afc12b7d9657ed67f8d49c1cf0585a4331b197ed98ea654e9ed8034e79/django_classy_tags-4.1.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=1c784cf1bac49c20a77b8f7d1541867c64076642a160a847ff449588d4e01e55",
+          "hashes": {
+            "sha256": "1c784cf1bac49c20a77b8f7d1541867c64076642a160a847ff449588d4e01e55"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "django-classy-tags",
+        "version": "4.1.0",
+        "summary": "Class based template tags for Django",
+        "description": "\n==================\nDjango Classy Tags\n==================\n\n|pypi| |build| |coverage|\n\nThe goal of this project is to create a new way of writing Django template tags\nwhich is fully compatible with the current Django templating infrastructure.\nThis new way should be easy, clean and require as little boilerplate code as\npossible while still staying as powerful as possible. Some features:\n\n* Class based template tags.\n* Template tag argument parser.\n* Declarative way to define arguments.\n* Supports (theoretically infinite) parse-until blocks.\n* Extensible!\n\n\n.. note:: \n\n    This project is considered 3rd party (no supervision by the `django CMS Association <https://www.django-cms.org/en/about-us/>`_). Join us on `Slack                 <https://www.django-cms.org/slack/>`_ for more information.\n\n\n*******************************************\nContribute to this project and win rewards\n*******************************************\n\nBecause this is a an open-source project, we welcome everyone to\n`get involved in the project <https://www.django-cms.org/en/contribute/>`_ and\n`receive a reward <https://www.django-cms.org/en/bounty-program/>`_ for their contribution. \nBecome part of a fantastic community and help us make django CMS the best CMS in the world.   \n\nWe'll be delighted to receive your\nfeedback in the form of issues and pull requests. Before submitting your\npull request, please review our `contribution guidelines\n<http://docs.django-cms.org/en/latest/contributing/index.html>`_.\n\nWe're grateful to all contributors who have helped create and maintain this package.\nContributors are listed at the `contributors <https://github.com/django-cms/django-classy-tags/graphs/contributors>`_\nsection.\n\n\nDocumentation\n=============\n\nSee ``REQUIREMENTS`` in the `setup.py <https://github.com/divio/django-classy-tags/blob/master/setup.py>`_\nfile for additional dependencies:\n\n|python| |django|\n\nPlease refer to the documentation in the docs/ directory for more information or visit our\n`online documentation <https://django-classy-tags.readthedocs.io>`_.\n\n\nExample\n-------\n\nThis is how a tag looks like using django-classy-tags:\n\n.. code-block:: python\n\n    from classytags.core import Options\n    from classytags.helpers import AsTag\n    from classytags.arguments import Argument\n    from django import template\n\n    register = template.Library()\n\n    class Hello(AsTag):\n        options = Options(\n            Argument('name', required=False, default='world'),\n            'as',\n            Argument('varname', required=False, resolve=False)\n        )\n\n        def get_value(self, context, name):\n            return 'hello %s' % name\n\n    register.tag(Hello)\n\nThat's your standard *hello world* example. Which can be used like this:\n\n* ``{% hello %}``: Outputs ``hello world``\n* ``{% hello \"classytags\" %}``: Outputs ``hello classytags``\n* ``{% hello as myvar %}``: Outputs nothing but stores ``hello world`` into the\n  template variable ``myvar``.\n* ``{% hello \"my friend\" as othervar %}``: Outputs nothing but stores\n  ``hello my friend`` into the template variable ``othervar``.\n\n\nRunning Tests\n-------------\n\nYou can run tests by executing::\n\n    virtualenv env\n    source env/bin/activate\n    pip install -r tests/requirements.txt\n    python setup.py test\n\n\n.. |pypi| image:: https://badge.fury.io/py/django-classy-tags.svg\n    :target: http://badge.fury.io/py/django-classy-tags\n.. |build| image:: https://travis-ci.org/divio/django-classy-tags.svg?branch=master\n    :target: https://travis-ci.org/divio/django-classy-tags\n.. |coverage| image:: https://codecov.io/gh/divio/django-classy-tags/branch/master/graph/badge.svg\n    :target: https://codecov.io/gh/divio/django-classy-tags\n\n.. |python| image:: https://img.shields.io/badge/python-3.7+-blue.svg\n    :target: https://pypi.org/project/django-classy-tags/\n.. |django| image:: https://img.shields.io/badge/django-3.2,%204.0,%204.0-blue.svg\n    :target: https://www.djangoproject.com/\n",
+        "description_content_type": "text/x-rst",
+        "home_page": "https://github.com/django-cms/django-classy-tags",
+        "author": "Jonas Obrist",
+        "author_email": "ojiidotch@gmail.com",
+        "maintainer": "Django CMS Association and contributors",
+        "maintainer_email": "info@django-cms.org",
+        "license": "BSD",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Framework :: Django",
+          "Framework :: Django :: 3.2",
+          "Framework :: Django :: 4.0",
+          "Framework :: Django :: 4.1",
+          "Framework :: Django :: 4.2",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Software Development",
+          "Topic :: Software Development :: Libraries"
+        ],
+        "requires_dist": [
+          "django (>=3.2)"
+        ],
+        "requires_python": ">=3.8"
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/c0/98/ea43bece0395668c88f7a5c80b4c027dc61306911109b6a4446561fcb74d/django_formtools-2.7-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=06e4ab1f9c999f5b2ec6670cb2d51b77117599f4f17c5855f38de158b1c7f247",
+          "hashes": {
+            "sha256": "06e4ab1f9c999f5b2ec6670cb2d51b77117599f4f17c5855f38de158b1c7f247"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "django-formtools",
+        "version": "2.7",
+        "summary": "A set of high-level abstractions for Django forms",
+        "description": "================\ndjango-formtools\n================\n\n.. image:: https://jazzband.co/static/img/badge.svg\n    :alt: Jazzband\n    :target: https://jazzband.co/\n\n.. image:: https://img.shields.io/pypi/v/django-formtools.svg\n    :alt: PyPI version\n    :target: https://pypi.org/project/django-formtools/\n\n.. image:: https://img.shields.io/pypi/pyversions/django-formtools.svg\n    :alt: Supported Python versions\n    :target: https://pypi.org/project/django-formtools/\n\n.. image:: https://github.com/jazzband/django-formtools/workflows/Test/badge.svg\n   :target: https://github.com/jazzband/django-formtools/actions\n   :alt: GitHub Actions\n\n.. image:: https://codecov.io/gh/jazzband/django-formtools/branch/master/graph/badge.svg\n   :target: https://codecov.io/gh/jazzband/django-formtools\n   :alt: Test Coverage\n\nDjango's \"formtools\" is a set of high-level abstractions for Django forms.\nCurrently for form previews and multi-step forms.\n\nThis code used to live in Django proper -- in ``django.contrib.formtools``\n-- but was separated into a standalone package in Django 1.8 to keep the\nframework's core clean.\n\nFor a full list of available formtools, see\nhttps://django-formtools.readthedocs.io/\n\ndjango-formtools can also be found on and installed from the Python\nPackage Index: https://pypi.python.org/pypi/django-formtools\n\nTo get more help, please use the offical Django Forum at\nhttps://forum.djangoproject.com/\n\nContributing to django-formtools\n--------------------------------\n\nSee ``CONTRIBUTING.rst`` for information about contributing patches to\n``django-formtools``.\n\nRunning tests is as simple as `installing Tox`__ and running it in the root\nGit clone directory::\n\n    $ git clone https://github.com/jazzband/django-formtools\n    [..]\n    $ cd django-formtools\n    $ tox\n    [..]\n      congratulations :)\n\nThe previous command will run the tests in different combinations of Python\n(if available) and Django versions. To see the full list of combinations use\nthe ``-l`` option::\n\n    $ tox -l\n    ...\n    py310-djangoAB\n    py310-djangomain\n\nYou can run each environment with the ``-e`` option::\n\n    $ tox -e py310-djangoAB  # runs the tests only on Python 3.10 and Django A.B.x\n\n__ https://tox.readthedocs.io/en/latest/install.html\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Django Software Foundation <foundation@djangoproject.com>",
+        "license": "BSD",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Framework :: Django",
+          "Framework :: Django :: 5.2",
+          "Framework :: Django :: 6.0",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Topic :: Internet :: WWW/HTTP"
+        ],
+        "requires_dist": [
+          "Django >=5.2"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Homepage, https://django-formtools.readthedocs.io/en/latest/",
+          "Source, https://github.com/jazzband/django-formtools"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/c9/4f/8d1df68be504d7664cdeae7279134e77cf15babe2a5911b50f3e31d493f2/django_sekizai-4.1.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=aa12e66ba0335fbe726b7d74cf4e8716b89a0be99a1304a9b9e8b191229e2e4a",
+          "hashes": {
+            "sha256": "aa12e66ba0335fbe726b7d74cf4e8716b89a0be99a1304a9b9e8b191229e2e4a"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "django-sekizai",
+        "version": "4.1.0",
+        "summary": "Django Sekizai",
+        "description": "==============\nDjango Sekizai\n==============\n\n|pypi| |build| |coverage|\n\nSekizai means \"blocks\" in Japanese, and that's what this app provides. A fresh\nlook at blocks. With django-sekizai you can define placeholders where your\nblocks get rendered and at different places in your templates append to those\nblocks. This is especially useful for css and javascript. Your sub-templates can\nnow define css and Javascript files to be included, and the css will be nicely\nput at the top and the Javascript to the bottom, just like you should. Also\nsekizai will ignore any duplicate content in a single block.\n\nThere are some issue/restrictions with this implementation due to how the\ndjango template language works, but if used properly it can be very useful and\nit is the media handling framework for the django CMS (since version 2.2).\n\n.. note:: \n        \n        This project is endorsed by the `django CMS Association <https://www.django-cms.org/en/about-us/>`_.\n        That means that it is officially accepted by the dCA as being in line with our roadmap vision and development/plugin policy. \n        Join us on `Slack <https://www.django-cms.org/slack/>`_.\n\n\n*******************************************\nContribute to this project and win rewards\n*******************************************\n\nBecause this is a an open-source project, we welcome everyone to\n`get involved in the project <https://www.django-cms.org/en/contribute/>`_ and\n`receive a reward <https://www.django-cms.org/en/bounty-program/>`_ for their contribution. \nBecome part of a fantastic community and help us make django CMS the best CMS in the world.   \n\nWe'll be delighted to receive your\nfeedback in the form of issues and pull requests. Before submitting your\npull request, please review our `contribution guidelines\n<http://docs.django-cms.org/en/latest/contributing/index.html>`_.\n\nWe're grateful to all contributors who have helped create and maintain this package.\nContributors are listed at the `contributors <https://github.com/django-cms/django-sekizai/graphs/contributors>`_\nsection.\n\n\nDocumentation\n=============\n\nSee ``REQUIREMENTS`` in the `setup.py <https://github.com/divio/django-sekizai/blob/master/setup.py>`_\nfile for additional dependencies:\n\n|python| |django|\n\nPlease refer to the documentation in the docs/ directory for more information or visit our\n`online documentation <https://django-sekizai.readthedocs.io/en/latest/>`_.\n\n\nRunning Tests\n-------------\n\nYou can run tests by executing::\n\n    virtualenv env\n    source env/bin/activate\n    pip install -r tests/requirements.txt\n    python setup.py test\n\n\n.. |pypi| image:: https://badge.fury.io/py/django-sekizai.svg\n    :target: http://badge.fury.io/py/django-sekizai\n.. |build| image:: https://travis-ci.org/divio/django-sekizai.svg?branch=master\n    :target: https://travis-ci.org/divio/django-sekizai\n.. |coverage| image:: https://codecov.io/gh/divio/django-sekizai/branch/master/graph/badge.svg\n    :target: https://codecov.io/gh/divio/django-sekizai\n\n.. |python| image:: https://img.shields.io/badge/python-3.5+-blue.svg\n    :target: https://pypi.org/project/django-sekizai/\n.. |django| image:: https://img.shields.io/badge/django-2.2,%203.0,%203.1-blue.svg\n    :target: https://www.djangoproject.com/\n",
+        "description_content_type": "text/x-rst",
+        "home_page": "https://github.com/django-cms/django-sekizai",
+        "author": "Jonas Obrist",
+        "author_email": "ojiidotch@gmail.com",
+        "maintainer": "Django CMS Association and contributors",
+        "maintainer_email": "info@django-cms.org",
+        "license": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Framework :: Django",
+          "Framework :: Django :: 3.2",
+          "Framework :: Django :: 4.0",
+          "Framework :: Django :: 4.1",
+          "Framework :: Django :: 4.2",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Software Development",
+          "Topic :: Software Development :: Libraries"
+        ],
+        "requires_dist": [
+          "django (>=3.2)",
+          "django-classy-tags (>=3.0)"
+        ],
+        "requires_python": ">=3.8"
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/fd/1c/456d2ad36c10d7b5d3f5633b795ef6d5273f1084ad0d3ca8163857ace827/django_treebeard-5.3.1-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=0f93f55fcb8b4acb09b6cfc2e93a9451b33db1ff14a22e2563f5bb555fcb9c4b",
+          "hashes": {
+            "sha256": "0f93f55fcb8b4acb09b6cfc2e93a9451b33db1ff14a22e2563f5bb555fcb9c4b"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "django-treebeard",
+        "version": "5.3.1",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Efficient tree implementations for Django",
+        "description": "# django-treebeard\n\n**django-treebeard** is a library that implements efficient tree implementations for the Django Web Framework.\n\nIt was written by Gustavo Picón and licensed under the Apache License 2.0.\n\n## Status\n\n[![Documentation Status](https://readthedocs.org/projects/django-treebeard/badge/?version=latest)](https://django-treebeard.readthedocs.io/en/latest/?badge=latest)\n[![Tests](https://github.com/django-treebeard/django-treebeard/actions/workflows/test.yml/badge.svg)]()\n[![PyPI](https://img.shields.io/pypi/pyversions/django-treebeard.svg)]()\n![PyPI - Django Version](https://img.shields.io/pypi/frameworkversions/django/django-treebeard.svg)\n[![PyPI version](https://img.shields.io/pypi/v/django-treebeard.svg)](https://pypi.org/project/django-treebeard/)\n\n\n## Features\n\ndjango-treebeard is:\n\n-   **Flexible**: Includes 3 different tree implementations with the\n    same API:\n    1.  Adjacency List\n    2.  Materialized Path\n    3.  Nested Sets\n    4.  PostgreSQL ltree (experimental)\n-   **Fast**: Optimized non-naive tree operations\n-   **Easy**: Uses Django Model Inheritance with abstract classes to\n    define your own models.\n-   **Clean**: Testable and well tested code base. Code/branch test\n    coverage is above 96%.\n\nYou can find the documentation at <https://django-treebeard.readthedocs.io/en/latest/>\n\n### Supported versions\n\n**django-treebeard** officially supports\n\n-   Django 5.2 and higher\n-   Python 3.10 and higher\n-   PostgreSQL, MySQL, MSSQL, SQLite database back-ends.\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Gustavo Picon <tabo@tabo.pe>",
+        "license_expression": "Apache-2.0",
+        "license_file": [
+          "LICENSE",
+          "LICENSE-THIRD-PARTY",
+          "AUTHORS"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Environment :: Web Environment",
+          "Framework :: Django",
+          "Framework :: Django :: 5.2",
+          "Framework :: Django :: 6.0",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Operating System :: OS Independent",
+          "Topic :: Software Development :: Libraries",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "django>=5.2",
+          "pytest-django<5.0,>=4.0; extra == \"test\"",
+          "pytest-pythonpath<1.0,>=0.7; extra == \"test\""
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "source, https://github.com/django-treebeard/django-treebeard",
+          "documentation, http://django-treebeard.readthedocs.io/",
+          "changelog, https://github.com/django-treebeard/django-treebeard/blob/master/CHANGES.md"
+        ],
+        "provides_extra": [
+          "test"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/a6/f2/e0ed0cf8036708f7b7a26a4586a27b5e53891cf8d965f1e4751bf4f50de3/djangocms_admin_style-3.3.1-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=9b76aafda245205e0a88d57efd5097a96c1a7fcb78d7f3efa50955eb980079de",
+          "hashes": {
+            "sha256": "9b76aafda245205e0a88d57efd5097a96c1a7fcb78d7f3efa50955eb980079de"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "djangocms-admin-style",
+        "version": "3.3.1",
+        "summary": "Adds pretty CSS styles for the django CMS admin interface.",
+        "description": "======================\ndjango CMS Admin Style\n======================\n\n|pypi| |python| |django| |djangocms| |djangocms4| |coverage|\n\nAdds pretty CSS styles for the django CMS admin interface. Supports optional\n``django-admin-shortcuts`` package.\n\n\n.. note::\n\n    This project is considered 3rd party (no supervision by the `django CMS Association <https://www.django-cms.org/en/about-us/>`_). Join us on `Slack                 <https://www.django-cms.org/slack/>`_ for more information.\n\n+---------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+\n| .. image:: https://raw.githubusercontent.com/divio/djangocms-admin-style/master/preview/dashboard.png   | .. image:: https://raw.githubusercontent.com/divio/djangocms-admin-style/master/preview/listview.png   |\n+---------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+\n| .. image:: https://raw.githubusercontent.com/divio/djangocms-admin-style/master/preview/datepicker.png  | .. image:: https://raw.githubusercontent.com/divio/djangocms-admin-style/master/preview/shortcuts.png  |\n+---------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------+\n\nThe shortcuts you see on top of the dashboard are from `django-admin-shortcuts <https://github.com/alesdotio/django-admin-shortcuts/>`_\n\n*******************************************\nContribute to this project and win rewards\n*******************************************\n\nBecause this is a an open-source project, we welcome everyone to\n`get involved in the project <https://www.django-cms.org/en/contribute/>`_ and\n`receive a reward <https://www.django-cms.org/en/bounty-program/>`_ for their contribution.\nBecome part of a fantastic community and help us make django CMS the best CMS in the world.\n\nWe'll be delighted to receive your\nfeedback in the form of issues and pull requests. Before submitting your\npull request, please review our `contribution guidelines\n<http://docs.django-cms.org/en/latest/contributing/index.html>`_.\n\nWe're grateful to all contributors who have helped create and maintain this package.\nContributors are listed at the `contributors <https://github.com/django-cms/djangocms-admin-style/graphs/contributors>`_\nsection.\n\n\nDocumentation\n=============\n\nSee ``REQUIREMENTS`` in the `setup.py <https://github.com/divio/djangocms-admin-style/blob/master/setup.py>`_\nfile for additional dependencies:\n\n\n\nInstallation\n------------\n\nFor a manual install:\n\n* run ``pip install djangocms-admin-style``\n* add ``djangocms_admin_style`` to your ``INSTALLED_APPS`` just before ``'django.contrib.admin'``\n* run ``python manage.py migrate djangocms_admin_style``\n\n\nConfiguration\n-------------\n\nThe django CMS Admin Style overrides django admin's ``base_site.html``,\nbut you can still partially customize this page. Look at the source of\n``templates/admin/base_site.html`` and override the templates that are included\nin various blocks. For example, you can add your own CSS in\n``templates/admin/inc/extrastyle.html``.\n\nThe following additional settings can be set:\n\n* ``CMS_ENABLE_UPDATE_CHECK = True``\n  Set to ``False`` to disable the update notification.\n* ``CMS_UPDATE_CHECK_TYPE = ('minor')``\n  Set to ``('patch')`` to get only patch notifications.\n  (minor = 3.x.x, patch = 3.4.x)\n\nThe update checker does not gather or record any data.\n\nTo **compile CSS** run the following commands using **node 16**:\n\n* ``nvm use``\n* ``npm install``\n* ``npx gulp icons sass bundle``\n\n\nFor further options have a look at the ``gulpfile.js``.\n\nDark mode support\n-----------------\n\nDjango supports a dark mode admin since version 3.1. djangocms-admin-style\nintroduces css variables that contain color codes and change with the selected\nmode:\n\n+-------------------------------+-----------+---------------------------+-----------+\n| **CMS variable name**         | **Color** | **Django admin fallback** | **Color** |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-white``               | #ffffff   | ``--body-bg``             | #ffffff   |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-black``               | #000000   | ``--body-fg``             | #303030   |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray``                | #666      | ``--body-quiet-color``    | #666      |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-lightest``       | #f2f2f2   | ``--darkened-bg``         | #f8f8f8   |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-lighter``        | #ddd      | ``--border-color``        | #ccc      |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-light``          | #999      | ``--close-button-bg``     | #888      |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-darker``         | #454545   |                           |           |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-darkest``        | #333      |                           |           |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-gray-super-lightest`` | #f7f7f7   |                           |           |\n+-------------------------------+-----------+---------------------------+-----------+\n| ``--dca-primary``             | #00bbff   | ``--primary``             | #79aec8   |\n+-------------------------------+-----------+---------------------------+-----------+\n\n\nExtending styles in your own app\n---------------------------------\n\nIf your project or app requires specific styles if djangocms-admin-style is\ninstalled (e.g., to better adjust to the django CMS style) you can add selective\nstyling by adding the ``.djangocms-admin-style`` selector::\n\n    // Show widget in CMS colors if djangocms-admin-style is installed\n    .djangocms-admin-style #my-widget {\n        color:  var(--dca-primary, black);\n    }\n\nWe recommend to following rules for your app's admin css:\n\n- Try avoid using ``color``, ``background`` etc. styles where possible and meaningful\n- If necessary use as few as possible standard django CMS colors (preferably\n  from see above list with fallback colors)\n- Usage: ``var(--dca-color-var, var(--fallback-color-var, #xxxxxx))`` where\n  ``#xxxxxx`` represents the light version of the color.\n\nRunning Tests\n-------------\n\nYou can run tests by executing::\n\n    virtualenv env\n    source env/bin/activate\n    pip install -r tests/requirements/base.txt\n    python setup.py test\n\nIn order to run **integration tests** you need to have Docker installed,\nthen run the following command::\n\n    make test\n\nTo test other Django versions simply append `VERSION=4.1``. You can also\nrun the test server through::\n\n    make run\n\nThe integration tests are written using Casperjs, phantomcss and\ndjangocms-casper-helpers.\n\n\n.. |pypi| image:: https://badge.fury.io/py/djangocms-admin-style.svg\n    :target: http://badge.fury.io/py/djangocms-admin-style\n.. |build| image:: https://travis-ci.org/django-cms/djangocms-admin-style.svg?branch=master\n    :target: https://travis-ci.org/django-cms/djangocms-admin-style\n.. |coverage| image:: https://codecov.io/gh/django-cms/djangocms-admin-style/branch/master/graph/badge.svg\n    :target: https://codecov.io/gh/django-cms/djangocms-admin-style\n\n.. |python| image:: https://img.shields.io/badge/python-3.5+-blue.svg\n    :target: https://pypi.org/project/djangocms-admin-style/\n.. |django| image:: https://img.shields.io/badge/django-2.2%2B-blue.svg\n    :target: https://www.djangoproject.com/\n.. |djangocms| image:: https://img.shields.io/badge/django%20CMS-3.6%2B-blue.svg\n    :target: https://www.django-cms.org/\n.. |djangocms4| image:: https://img.shields.io/badge/django%20CMS-4-blue.svg\n    :target: https://www.django-cms.org/\n",
+        "home_page": "https://github.com/django-cms/djangocms-admin-style",
+        "author": "Divio AG",
+        "author_email": "info@divio.ch",
+        "maintainer": "Django CMS Association and contributors",
+        "maintainer_email": "info@django-cms.org",
+        "license": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.7",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Framework :: Django",
+          "Framework :: Django :: 2.2",
+          "Framework :: Django :: 3.1",
+          "Framework :: Django :: 3.2",
+          "Framework :: Django :: 4.0",
+          "Framework :: Django :: 4.1",
+          "Framework :: Django :: 4.2",
+          "Framework :: Django :: 5.0",
+          "Framework :: Django CMS",
+          "Framework :: Django CMS :: 3.6",
+          "Framework :: Django CMS :: 3.7",
+          "Framework :: Django CMS :: 3.8",
+          "Framework :: Django CMS :: 3.8",
+          "Framework :: Django CMS :: 3.9",
+          "Framework :: Django CMS :: 3.10",
+          "Framework :: Django CMS :: 3.11",
+          "Framework :: Django CMS :: 4.0",
+          "Framework :: Django CMS :: 4.1",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Software Development",
+          "Topic :: Software Development :: Libraries"
+        ],
+        "requires_dist": [
+          "Django"
+        ],
+        "requires_python": ">=3.7"
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "hashes": {
+            "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "packaging",
+        "version": "26.4",
+        "summary": "Core utilities for Python packages",
+        "description": "packaging\n=========\n\n.. start-intro\n\nReusable core utilities for various Python Packaging\n`interoperability specifications <https://packaging.python.org/specifications/>`_.\n\nThis library provides utilities that implement the interoperability\nspecifications which have clearly one correct behaviour (eg: :pep:`440`)\nor benefit greatly from having a single shared implementation (eg: :pep:`425`).\n\n.. end-intro\n\nThe ``packaging`` project includes the following: version handling, specifiers,\nmarkers, requirements, tags, metadata, lockfiles, utilities.\n\nDocumentation\n-------------\n\nThe `documentation`_ provides information and the API for the following:\n\n- Version Handling\n- Specifiers\n- Markers\n- Licenses\n- Requirements\n- Metadata\n- Tags\n- Lockfiles (pylock)\n- Direct URL helpers\n- Dependency groups\n- Errors\n- Utilities\n\nInstallation\n------------\n\nUse ``pip`` to install these utilities::\n\n    pip install packaging\n\nThe ``packaging`` library uses calendar-based versioning (``YY.N``).\n\nDiscussion\n----------\n\nIf you run into bugs, you can file them in our `issue tracker`_.\n\nYou can also ask questions or get involved in the `Packaging category`_ on\ndiscuss.python.org.\n\n.. _`documentation`: https://packaging.pypa.io/\n.. _`issue tracker`: https://github.com/pypa/packaging/issues\n.. _`Packaging category`: https://discuss.python.org/c/packaging/14\n\n\nCode of Conduct\n---------------\n\nEveryone interacting in the packaging project's codebases, issue trackers, chat\nrooms, and mailing lists is expected to follow the `PSF Code of Conduct`_.\n\n.. _PSF Code of Conduct: https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md\n\nContributing\n------------\n\nThe ``CONTRIBUTING.rst`` file outlines how to contribute to this project as\nwell as how to report a potential security issue. The documentation for this\nproject also covers information about `project development`_ and `security`_.\n\n.. _`project development`: https://packaging.pypa.io/en/latest/development/\n.. _`security`: https://packaging.pypa.io/en/latest/security/\n\nProject History\n---------------\n\nPlease review the ``CHANGELOG.rst`` file or the `Changelog documentation`_ for\nrecent changes and project history.\n\n.. _`Changelog documentation`: https://packaging.pypa.io/en/latest/changelog/\n\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Donald Stufft <donald@stufft.io>",
+        "license_expression": "Apache-2.0 OR BSD-2-Clause",
+        "license_file": [
+          "LICENSE",
+          "LICENSE.APACHE",
+          "LICENSE.BSD"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Programming Language :: Python :: Free Threading :: 4 - Resilient",
+          "Typing :: Typed"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Documentation, https://packaging.pypa.io/",
+          "Source, https://github.com/pypa/packaging"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+          "hashes": {
+            "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "setuptools",
+        "version": "84.2.1",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Most extensible Python build backend with support for C/C++ extension modules",
+        "description": ".. |pypi-version| image:: https://img.shields.io/pypi/v/setuptools.svg\n   :target: https://pypi.org/project/setuptools\n\n.. |py-version| image:: https://img.shields.io/pypi/pyversions/setuptools.svg\n\n.. |test-badge| image:: https://github.com/pypa/setuptools/actions/workflows/main.yml/badge.svg\n   :target: https://github.com/pypa/setuptools/actions?query=workflow%3A%22tests%22\n   :alt: tests\n\n.. |ruff-badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v2.json\n   :target: https://github.com/astral-sh/ruff\n   :alt: Ruff\n\n.. |docs-badge| image:: https://img.shields.io/readthedocs/setuptools/latest.svg\n   :target: https://setuptools.pypa.io\n\n.. |skeleton-badge| image:: https://img.shields.io/badge/skeleton-2026-informational\n   :target: https://blog.jaraco.com/skeleton\n\n.. |codecov-badge| image:: https://img.shields.io/codecov/c/github/pypa/setuptools/master.svg?logo=codecov&logoColor=white\n   :target: https://codecov.io/gh/pypa/setuptools\n\n.. |tidelift-badge| image:: https://tidelift.com/badges/github/pypa/setuptools?style=flat\n   :target: https://tidelift.com/subscription/pkg/pypi-setuptools?utm_source=pypi-setuptools&utm_medium=readme\n\n.. |discord-badge| image:: https://img.shields.io/discord/803025117553754132\n   :target: https://discord.com/channels/803025117553754132/815945031150993468\n   :alt: Discord\n\n|pypi-version| |py-version| |test-badge| |ruff-badge| |docs-badge| |skeleton-badge| |codecov-badge| |discord-badge|\n\nSee the `Quickstart <https://setuptools.pypa.io/en/latest/userguide/quickstart.html>`_\nand the `User's Guide <https://setuptools.pypa.io/en/latest/userguide/>`_ for\ninstructions on how to use Setuptools.\n\nQuestions and comments should be directed to `GitHub Discussions\n<https://github.com/pypa/setuptools/discussions>`_.\nBug reports and especially tested patches may be\nsubmitted directly to the `bug tracker\n<https://github.com/pypa/setuptools/issues>`_.\n\n\nCode of Conduct\n===============\n\nEveryone interacting in the setuptools project's codebases, issue trackers,\nchat rooms, and fora is expected to follow the\n`PSF Code of Conduct <https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md>`_.\n\n\nFor Enterprise\n==============\n\nAvailable as part of the Tidelift Subscription.\n\nSetuptools and the maintainers of thousands of other packages are working with Tidelift to deliver one enterprise subscription that covers all of the open source you use.\n\n`Learn more <https://tidelift.com/subscription/pkg/pypi-setuptools?utm_source=pypi-setuptools&utm_medium=referral&utm_campaign=github>`_.\n",
+        "description_content_type": "text/x-rst",
+        "keywords": [
+          "CPAN",
+          "PyPI",
+          "distutils",
+          "eggs",
+          "package",
+          "management"
+        ],
+        "author_email": "Python Packaging Authority <distutils-sig@python.org>",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Topic :: Software Development :: Libraries :: Python Modules",
+          "Topic :: System :: Archiving :: Packaging",
+          "Topic :: System :: Systems Administration",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "pytest!=8.1.*,>=6; extra == \"test\"",
+          "virtualenv>=13.0.0; extra == \"test\"",
+          "wheel>=0.44.0; extra == \"test\"",
+          "pip>=19.1; extra == \"test\"",
+          "packaging>=26.3; extra == \"test\"",
+          "jaraco.envs>=2.2; extra == \"test\"",
+          "pytest-xdist>=3; extra == \"test\"",
+          "jaraco.path>=3.7.2; extra == \"test\"",
+          "build[virtualenv]>=1.0.3; extra == \"test\"",
+          "filelock>=3.4.0; extra == \"test\"",
+          "ini2toml[lite]>=0.14; extra == \"test\"",
+          "tomli-w>=1.0.0; extra == \"test\"",
+          "pytest-timeout; extra == \"test\"",
+          "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+          "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+          "pytest-home>=0.5; extra == \"test\"",
+          "pytest-subprocess; extra == \"test\"",
+          "pyproject-hooks!=1.1; extra == \"test\"",
+          "jaraco.test>=5.5; extra == \"test\"",
+          "sphinx>=3.5; extra == \"doc\"",
+          "jaraco.packaging>=9.3; extra == \"doc\"",
+          "rst.linker>=1.9; extra == \"doc\"",
+          "furo; extra == \"doc\"",
+          "sphinx-lint; extra == \"doc\"",
+          "jaraco.tidelift>=1.4; extra == \"doc\"",
+          "pygments-github-lexers==0.0.5; extra == \"doc\"",
+          "sphinx-favicon; extra == \"doc\"",
+          "sphinx-inline-tabs; extra == \"doc\"",
+          "sphinx-reredirects; extra == \"doc\"",
+          "sphinxcontrib-towncrier; extra == \"doc\"",
+          "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+          "pyproject-hooks!=1.1; extra == \"doc\"",
+          "towncrier<24.7; extra == \"doc\"",
+          "packaging>=26.3; extra == \"core\"",
+          "more_itertools>=8.8; extra == \"core\"",
+          "jaraco.text>=3.7; extra == \"core\"",
+          "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+          "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+          "wheel>=0.43.0; extra == \"core\"",
+          "jaraco.functools>=4; extra == \"core\"",
+          "more_itertools; extra == \"core\"",
+          "pytest-checkdocs>=2.14; extra == \"check\"",
+          "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+          "ruff>=0.13.0; sys_platform != \"cygwin\" and extra == \"check\"",
+          "pytest-cov; extra == \"cover\"",
+          "pytest-enabler>=3.4; extra == \"enabler\"",
+          "pytest-mypy>=1.0.1; platform_python_implementation != \"PyPy\" and extra == \"type\"",
+          "mypy==1.18.*; extra == \"type\"",
+          "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+          "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Source, https://github.com/pypa/setuptools",
+          "Documentation, https://setuptools.pypa.io/",
+          "Changelog, https://setuptools.pypa.io/en/stable/history.html"
+        ],
+        "provides_extra": [
+          "test",
+          "doc",
+          "ssl",
+          "certs",
+          "core",
+          "check",
+          "cover",
+          "enabler",
+          "type"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/2e/b0/ec211e1f7966247cb6469158d856bac9aa4c2fe13621bd6a352e4f850453/asgiref-3.13.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d",
+          "hashes": {
+            "sha256": "f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "asgiref",
+        "version": "3.13.0",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "ASGI specs, helper code, and adapters",
+        "description": "asgiref\n=======\n\n.. image:: https://github.com/django/asgiref/actions/workflows/tests.yml/badge.svg\n    :target: https://github.com/django/asgiref/actions/workflows/tests.yml\n\n.. image:: https://img.shields.io/pypi/v/asgiref.svg\n    :target: https://pypi.python.org/pypi/asgiref\n\nASGI is a standard for Python asynchronous web apps and servers to communicate\nwith each other, and positioned as an asynchronous successor to WSGI. You can\nread more at https://asgi.readthedocs.io/en/latest/\n\nThis package includes ASGI base libraries, such as:\n\n* Sync-to-async and async-to-sync function wrappers, ``asgiref.sync``\n* Server base classes, ``asgiref.server``\n* A WSGI-to-ASGI adapter, in ``asgiref.wsgi``\n\n\nFunction wrappers\n-----------------\n\nThese allow you to wrap or decorate async or sync functions to call them from\nthe other style (so you can call async functions from a synchronous thread,\nor vice-versa).\n\nIn particular:\n\n* AsyncToSync lets a synchronous subthread stop and wait while the async\n  function is called on the main thread's event loop, and then control is\n  returned to the thread when the async function is finished.\n\n* SyncToAsync lets async code call a synchronous function, which is run in\n  a threadpool and control returned to the async coroutine when the synchronous\n  function completes.\n\nThe idea is to make it easier to call synchronous APIs from async code and\nasynchronous APIs from synchronous code so it's easier to transition code from\none style to the other. In the case of Channels, we wrap the (synchronous)\nDjango view system with SyncToAsync to allow it to run inside the (asynchronous)\nASGI server.\n\nNote that exactly what threads things run in is very specific, and aimed to\nkeep maximum compatibility with old synchronous code. See\n\"Synchronous code & Threads\" below for a full explanation. By default,\n``sync_to_async`` will run all synchronous code in the program in the same\nthread for safety reasons; you can disable this for more performance with\n``@sync_to_async(thread_sensitive=False)``, but make sure that your code does\nnot rely on anything bound to threads (like database connections) when you do.\n\n\nThread-sensitive contexts\n-------------------------\n\n``ThreadSensitiveContext`` gives thread-sensitive ``sync_to_async`` calls a\nshared, single-worker executor for an async block. This allows you to group\nthread-sensitive calls, for example, per-request in a web application,\nrather than per-process::\n\n    class ASGIHandler(...):\n        ...\n\n        async def __call__(...):\n            ...\n\n            async with ThreadSensitiveContext():\n                await self.handle(...)\n\nBy default, only the outermost ``ThreadSensitiveContext`` sets the\ncontext. Nested calls are a no-op and reuse it.\n\nNested contexts can be created by passing the explicit ``executor`` keyword\nargument.\n\n* The executor must run one call at a time on one thread, such as\n  ``ThreadPoolExecutor(max_workers=1)``. Recall, it is used for\n  ``sync_to_async(…, thread_sensitive=True)`` calls.\n\n* The calling code is responsible for the executor lifetime:\n  the context does not shut it down. You may use it again for a later block,\n  for example in a pool.\n\n* Do not use one executor for two blocks at the same time.\n\nBy providing an executor, nested work can be run on a separate thread from the\nparent context's, including when the block is reached through ``async_to_sync``::\n\n    from concurrent.futures import ThreadPoolExecutor\n\n    from asgiref.sync import ThreadSensitiveContext, sync_to_async\n\n    worker = ThreadPoolExecutor(max_workers=1)\n\n    async with ThreadSensitiveContext():\n        await sync_to_async(parent_work)()\n        async with ThreadSensitiveContext(executor=worker):\n            await sync_to_async(child_work)()\n            await sync_to_async(more_child_work)()\n        await sync_to_async(parent_work)()\n\nBoth child calls run on the worker's thread. After the child block exits, calls\nuse the parent thread again. Nested ``sync_to_async`` / ``async_to_sync`` calls\nwithin the child block also retain its thread affinity.\n\nTasks created inside a block inherit its context. Wait for those tasks before\nleaving the context. A thread-sensitive call made by such a task after the\ncontext has exited raises ``RuntimeError``. To isolate concurrent tasks, each\nmust enter its own context with its own executor.\n\nA context with an executor can be entered only once: create a new one for each\nblock.\n\nExecutor contexts separate thread-critical ``Local`` storage but do not change\n``ContextVar`` or plain ``Local`` propagation. ``thread_sensitive=False`` calls\nare not affected.\n\nThreadlocal replacement\n-----------------------\n\nThis is a drop-in replacement for ``threading.local`` that works with both\nthreads and asyncio Tasks. Even better, it will proxy values through from a\ntask-local context to a thread-local context when you use ``sync_to_async``\nto run things in a threadpool, and vice-versa for ``async_to_sync``.\n\nIf you instead want true thread- and task-safety, you can set\n``thread_critical`` on the Local object to ensure this instead.\n\n\nServer base classes\n-------------------\n\nIncludes a ``StatelessServer`` class which provides all the hard work of\nwriting a stateless server (as in, does not handle direct incoming sockets\nbut instead consumes external streams or sockets to work out what is happening).\n\nAn example of such a server would be a chatbot server that connects out to\na central chat server and provides a \"connection scope\" per user chatting to\nit. There's only one actual connection, but the server has to separate things\ninto several scopes for easier writing of the code.\n\nYou can see an example of this being used in `frequensgi <https://github.com/andrewgodwin/frequensgi>`_.\n\n\nWSGI-to-ASGI adapter\n--------------------\n\nAllows you to wrap a WSGI application so it appears as a valid ASGI application.\n\nSimply wrap it around your WSGI application like so::\n\n    asgi_application = WsgiToAsgi(wsgi_application)\n\nThe WSGI application will be run in a synchronous threadpool, and the wrapped\nASGI application will be one that accepts ``http`` class messages.\n\nPlease note that not all extended features of WSGI may be supported (such as\nfile handles for incoming POST bodies).\n\n\nDependencies\n------------\n\n``asgiref`` requires Python 3.11 or higher.\n\n\nContributing\n------------\n\nPlease refer to the\n`main Channels contributing docs <https://github.com/django/channels/blob/master/CONTRIBUTING.rst>`_.\n\n\nTesting\n'''''''\n\nTo run tests, make sure you have installed the ``tests`` extra with the package::\n\n    cd asgiref/\n    pip install -e .[tests]\n    pytest\n\nThere is also a micro-benchmark suite for ``asgiref.local`` in\n``tests/test_benchmark_local.py``. It is skipped unless ``pytest-benchmark``\n(or ``pytest-codspeed``) is installed, and is not part of the regular CI run.\nTo run it via tox::\n\n    tox -e benchmark\n\nBenchmark numbers are only meaningful when compared on the same machine, so\nthe typical workflow is to save a baseline and then compare against it::\n\n    tox -e benchmark -- --benchmark-save=before\n    # ... make changes ...\n    tox -e benchmark -- --benchmark-compare\n\n\nBuilding the documentation\n''''''''''''''''''''''''''\n\nThe documentation uses `Sphinx <http://www.sphinx-doc.org>`_::\n\n    cd asgiref/docs/\n    pip install sphinx\n\nTo build the docs, you can use the default tools::\n\n    sphinx-build -b html . _build/html  # or `make html`, if you've got make set up\n    cd _build/html\n    python -m http.server\n\n...or you can use ``sphinx-autobuild`` to run a server and rebuild/reload\nyour documentation changes automatically::\n\n    pip install sphinx-autobuild\n    sphinx-autobuild . _build/html\n\n\nReleasing\n'''''''''\n\nTo release, first add details to CHANGELOG.txt and update the version number in ``asgiref/__init__.py``.\n\nThen, build and push the packages::\n\n    python -m build\n    twine upload dist/*\n    rm -r asgiref.egg-info dist\n\n\nImplementation Details\n----------------------\n\nSynchronous code & threads\n''''''''''''''''''''''''''\n\nThe ``asgiref.sync`` module provides two wrappers that let you go between\nasynchronous and synchronous code at will, while taking care of the rough edges\nfor you.\n\nUnfortunately, the rough edges are numerous, and the code has to work especially\nhard to keep things in the same thread as much as possible. Notably, the\nrestrictions we are working with are:\n\n* All synchronous code called through ``SyncToAsync`` and marked with\n  ``thread_sensitive`` should run in the same thread as each other (and if the\n  outer layer of the program is synchronous, the main thread)\n\n* If a thread already has a running async loop, ``AsyncToSync`` can't run things\n  on that loop if it's blocked on synchronous code that is above you in the\n  call stack.\n\nThe first compromise you get to might be that ``thread_sensitive`` code should\njust run in the same thread and not spawn in a sub-thread, fulfilling the first\nrestriction, but that immediately runs you into the second restriction.\n\nThe only real solution is to essentially have a variant of ThreadPoolExecutor\nthat executes any ``thread_sensitive`` code on the outermost synchronous\nthread - either the main thread, or a single spawned subthread.\n\nThis means you now have two basic states:\n\n* If the outermost layer of your program is synchronous, then all async code\n  run through ``AsyncToSync`` will run in a per-call event loop in arbitrary\n  sub-threads, while all ``thread_sensitive`` code will run in the main thread.\n\n* If the outermost layer of your program is asynchronous, then all async code\n  runs on the main thread's event loop, and all ``thread_sensitive`` synchronous\n  code will run in a single shared sub-thread.\n\nCrucially, this means that in both cases there is a thread which is a shared\nresource that all ``thread_sensitive`` code must run on, and there is a chance\nthat this thread is currently blocked on its own ``AsyncToSync`` call. Thus,\n``AsyncToSync`` needs to act as an executor for thread code while it's blocking.\n\nThe ``CurrentThreadExecutor`` class provides this functionality; rather than\nsimply waiting on a Future, you can call its ``run_until_future`` method and\nit will run submitted code until that Future is done. This means that code\ninside the call can then run code on your thread.\n\n\nMaintenance and Security\n------------------------\n\nTo report security issues, please contact security@djangoproject.com. For GPG\nsignatures and more security process information, see\nhttps://docs.djangoproject.com/en/dev/internals/security/.\n\nTo report bugs or request new features, please open a new GitHub issue.\n\nThis repository is part of the Channels project. For the shepherd and maintenance team, please see the\n`main Channels readme <https://github.com/django/channels/blob/master/README.rst>`_.\n",
+        "home_page": "https://github.com/django/asgiref/",
+        "author": "Django Software Foundation",
+        "author_email": "foundation@djangoproject.com",
+        "license": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Free Threading :: 2 - Beta",
+          "Topic :: Internet :: WWW/HTTP"
+        ],
+        "requires_dist": [
+          "packaging; extra == \"tests\"",
+          "pytest; extra == \"tests\"",
+          "pytest-asyncio; extra == \"tests\"",
+          "mypy>=1.14.0; extra == \"mypy\""
+        ],
+        "requires_python": ">=3.11",
+        "project_url": [
+          "Documentation, https://asgi.readthedocs.io/",
+          "Further Documentation, https://docs.djangoproject.com/en/stable/topics/async/#async-adapter-functions",
+          "Changelog, https://github.com/django/asgiref/blob/master/CHANGELOG.txt"
+        ],
+        "provides_extra": [
+          "tests",
+          "mypy"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f",
+          "hashes": {
+            "sha256": "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "sqlparse",
+        "version": "0.6.1",
+        "summary": "A non-validating SQL parser.",
+        "description": "# sqlparse\n\n[![Build Status](https://github.com/andialbrecht/sqlparse/actions/workflows/python-app.yml/badge.svg)](https://github.com/andialbrecht/sqlparse/actions/workflows/python-app.yml)\n[![Coverage](https://codecov.io/gh/andialbrecht/sqlparse/branch/master/graph/badge.svg)](https://codecov.io/gh/andialbrecht/sqlparse)\n[![Documentation](https://readthedocs.org/projects/sqlparse/badge/?version=latest)](https://sqlparse.readthedocs.io/en/latest/)\n[![PyPI](https://img.shields.io/pypi/v/sqlparse?color=%2334D058&label=pypi%20package)](https://pypi.org/project/sqlparse)\n[![Python versions](https://img.shields.io/pypi/pyversions/sqlparse)](https://pypi.org/project/sqlparse)\n[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue)](https://opensource.org/licenses/BSD-3-Clause)\n\n> [!IMPORTANT]\n> **Project Status: End of Maintenance**\n>\n> sqlparse is no longer actively maintained. Version 0.6.1 was its final release.\n>\n> No further bug fixes, feature updates, or security fixes are planned. The repository and published packages will remain available, but users should not expect ongoing maintenance or security support.\n>\n> Software Supply Chain Security: To minimize supply chain risks, I will retain control of the sqlparse project on PyPI and this GitHub repository. There are no plans to transfer ownership or grant publishing or commit access to third parties.\n>\n> After many years of maintaining sqlparse as a volunteer, I have decided to bring the project to a close. A more detailed explanation of this decision is available separately.\n>\n> THANKS TO ALL USERS AND CONTRIBUTORS!\n> I would like to thank everyone who has contributed to sqlparse over the years.\n\nA non-validating SQL parser for Python. Split scripts into statements, format\nthem, and walk their token tree.\n\nsqlparse tokenizes SQL text and groups the parts it recognizes into a tree of\nstatements, clauses, identifiers and expressions. It accepts any input without\nvalidating it, and makes no assumptions about a particular SQL dialect, so\nvendor extensions and templated SQL parse too. It is a building block for\nformatters, linters, editors and query analysis tools.\n\nLicensed under the\n[New BSD license](https://opensource.org/licenses/BSD-3-Clause).\n\n## Install\n\n```bash\npip install sqlparse\n```\n\n## Usage\n\nThree module-level functions cover most needs: `split()`, `format()` and\n`parse()`.\n\n### Split a script into statements\n\n```python\nimport sqlparse\n\nsqlparse.split(\"select * from foo; select * from bar;\")\n# ['select * from foo;', 'select * from bar;']\n```\n\n### Format a statement\n\n```python\nprint(sqlparse.format(\"select id,name from users where active=1\",\n                      reindent=True, keyword_case=\"upper\"))\n```\n\n```sql\nSELECT id,\n       name\nFROM users\nWHERE active=1\n```\n\n`format()` accepts the same options as the command line, among them\n`reindent`, `keyword_case`, `strip_comments` and `indent_width`.\n\n### Parse and inspect a statement\n\n```python\nstatement = sqlparse.parse(\"select id, name from users where active = 1\")[0]\n\nprint(statement.get_type())\nfor token in statement.tokens:\n    if not token.is_whitespace:\n        print(f\"{token.ttype or type(token).__name__!s:20} {token!s}\")\n```\n\n```\nSELECT\nToken.Keyword.DML    select\nIdentifierList       id, name\nToken.Keyword        from\nIdentifier           users\nWhere                where active = 1\n```\n\nTokens with a `ttype` are leaves. The others are groups you can descend into,\nwhich is how nested constructs like subqueries and `CASE` expressions are\nrepresented. See\n[Analyzing SQL statements](https://sqlparse.readthedocs.io/en/latest/analyzing.html)\nfor the traversal API.\n\n## Command line\n\nInstalling sqlparse also provides the `sqlformat` command. It reads from stdin\nwhen the filename is `-`, writes to stdout by default, and rewrites files in\nplace with `--in-place`:\n\n```bash\nsqlformat --reindent --keywords upper query.sql\n```\n\nRun `sqlformat --help` for all formatting options.\n\n## Pre-commit hook\n\nFormat SQL files on commit with [pre-commit](https://pre-commit.com/):\n\n```yaml\nrepos:\n  - repo: https://github.com/andialbrecht/sqlparse\n    rev: 0.5.5  # use the latest release\n    hooks:\n      - id: sqlformat\n        args: [--in-place, --reindent, --keywords, upper]\n```\n\nThe hook defaults to `--in-place --reindent`. When overriding `args`, keep\n`--in-place`, or the hook writes to stdout and leaves your files unchanged.\n\n## Links\n\n| | |\n|---|---|\n| Documentation | <https://sqlparse.readthedocs.io/> |\n| Release notes | <https://sqlparse.readthedocs.io/en/latest/changes.html> |\n| Issues | <https://github.com/andialbrecht/sqlparse/issues> |\n| Discussions | <https://github.com/andialbrecht/sqlparse/discussions> |\n| Online demo | <https://sqlformat.org/> |\n\n## Contributing\n\nContributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get\nstarted.\n\nsqlparse is maintained in spare time, so it can take a while before an issue or\npull request gets a reply. Thanks for your patience. A pull request that comes\nwith tests for the behavior it changes is usually the quickest to review.\n\nFor security issues, please follow [SECURITY.md](SECURITY.md) rather than\nopening a public issue.\n\n## License\n\nsqlparse is licensed under the New BSD license; see [LICENSE](LICENSE) for the\nfull text. Parts of the code are based on [Pygments](https://pygments.org/),\nwritten by Georg Brandl and others.\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Andi Albrecht <albrecht.andi@gmail.com>",
+        "license_file": [
+          "AUTHORS",
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Database",
+          "Topic :: Software Development"
+        ],
+        "requires_dist": [
+          "build; extra == 'dev'",
+          "furo; extra == 'doc'",
+          "sphinx; extra == 'doc'"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Home, https://github.com/andialbrecht/sqlparse",
+          "Documentation, https://sqlparse.readthedocs.io/",
+          "Release Notes, https://sqlparse.readthedocs.io/en/latest/changes.html",
+          "Source, https://github.com/andialbrecht/sqlparse",
+          "Tracker, https://github.com/andialbrecht/sqlparse/issues"
+        ],
+        "provides_extra": [
+          "dev",
+          "doc"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.15",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "7.0.0-1020-azure",
+    "platform_system": "Linux",
+    "platform_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "python_full_version": "3.12.15",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

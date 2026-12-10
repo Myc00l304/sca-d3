@@ -1,0 +1,30 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- io.contract-testing.contractcase:contract-case:jar:0.29.1:compile
+   +- com.diogonunes:JColor:jar:5.5.1:runtime
+   +- com.google.protobuf:protobuf-java:jar:3.25.8:runtime
+   +- com.google.protobuf:protobuf-java-util:jar:3.25.2:runtime
+   |  +- com.google.code.findbugs:jsr305:jar:3.0.2:runtime
+   |  +- com.google.code.gson:gson:jar:2.8.9:runtime
+   |  +- com.google.errorprone:error_prone_annotations:jar:2.18.0:runtime
+   |  +- com.google.guava:guava:jar:32.0.1-jre:runtime
+   |  |  +- com.google.guava:failureaccess:jar:1.0.1:runtime
+   |  |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:runtime
+   |  |  \- org.checkerframework:checker-qual:jar:3.33.0:runtime
+   |  \- com.google.j2objc:j2objc-annotations:jar:2.8:runtime
+   +- org.projectlombok:lombok:jar:1.18.46:runtime
+   +- io.grpc:grpc-core:jar:1.80.0:runtime
+   |  +- io.grpc:grpc-api:jar:1.80.0:runtime
+   |  +- com.google.android:annotations:jar:4.1.1.4:runtime
+   |  +- org.codehaus.mojo:animal-sniffer-annotations:jar:1.26:runtime
+   |  +- io.perfmark:perfmark-api:jar:0.27.0:runtime
+   |  \- io.grpc:grpc-context:jar:1.80.0:runtime
+   +- io.grpc:grpc-stub:jar:1.80.0:runtime
+   +- io.grpc:grpc-netty-shaded:jar:1.80.0:runtime
+   |  \- io.grpc:grpc-util:jar:1.80.0:runtime
+   +- io.grpc:grpc-protobuf:jar:1.80.0:runtime
+   |  +- com.google.api.grpc:proto-google-common-protos:jar:2.63.2:runtime
+   |  \- io.grpc:grpc-protobuf-lite:jar:1.80.0:runtime
+   +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.2:runtime
+   |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:runtime
+   |  \- com.fasterxml.jackson.core:jackson-core:jar:2.21.2:runtime
+   \- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:runtime

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "python": "python312",
+  "resolution": "full",
+  "f2": true,
+  "packages": 18,
+  "tree": {
+    "PyYAML": "6.0.4",
+    "attrs": "26.1.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "filelock": "4.4.2",
+    "idna": "3.21",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "msgpack": "1.2.4",
+    "packaging": "26.4",
+    "protobuf": "7.37.0",
+    "ray": "2.56.1",
+    "referencing": "0.37.0",
+    "requests": "2.34.2",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0",
+    "urllib3": "2.8.0"
+  }
+}
