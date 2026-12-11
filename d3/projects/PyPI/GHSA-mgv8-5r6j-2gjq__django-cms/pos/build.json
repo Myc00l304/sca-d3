@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "python": "python312",
+  "resolution": "full",
+  "f2": true,
+  "packages": 8,
+  "tree": {
+    "Django": "6.1.4",
+    "asgiref": "3.13.0",
+    "django-classy-tags": "4.1.0",
+    "django-cms": "5.1.2",
+    "django-formtools": "2.7",
+    "django-sekizai": "4.1.0",
+    "django-treebeard": "5.3.1",
+    "sqlparse": "0.6.1"
+  }
+}

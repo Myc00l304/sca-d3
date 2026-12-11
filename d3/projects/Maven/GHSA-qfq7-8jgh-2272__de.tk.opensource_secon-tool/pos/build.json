@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "packages": 7,
+  "tree": {
+    "de.tk.opensource:secon-tool": "1.2.2",
+    "global.namespace.fun-io:fun-io-bios": "2.4.0",
+    "global.namespace.fun-io:fun-io-spi": "2.4.0",
+    "global.namespace.fun-io:fun-io-api": "2.4.0",
+    "org.bouncycastle:bcpkix-jdk18on": "1.78.1",
+    "org.bouncycastle:bcprov-jdk18on": "1.78.1",
+    "org.bouncycastle:bcutil-jdk18on": "1.78.1"
+  },
+  "jars": [
+    "bcpkix-jdk18on-1.78.1.jar",
+    "bcprov-jdk18on-1.78.1.jar",
+    "bcutil-jdk18on-1.78.1.jar",
+    "fun-io-api-2.4.0.jar",
+    "fun-io-bios-2.4.0.jar",
+    "fun-io-spi-2.4.0.jar",
+    "secon-tool-1.2.2.jar"
+  ]
+}

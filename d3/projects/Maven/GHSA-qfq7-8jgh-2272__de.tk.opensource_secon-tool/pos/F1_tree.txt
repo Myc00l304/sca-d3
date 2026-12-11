@@ -1,0 +1,8 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- de.tk.opensource:secon-tool:jar:1.2.2:compile
+   +- global.namespace.fun-io:fun-io-bios:jar:2.4.0:runtime
+   |  \- global.namespace.fun-io:fun-io-spi:jar:2.4.0:runtime
+   |     \- global.namespace.fun-io:fun-io-api:jar:2.4.0:runtime
+   \- org.bouncycastle:bcpkix-jdk18on:jar:1.78.1:runtime
+      +- org.bouncycastle:bcprov-jdk18on:jar:1.78.1:runtime
+      \- org.bouncycastle:bcutil-jdk18on:jar:1.78.1:runtime

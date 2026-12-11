@@ -1,0 +1,58 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- io.micronaut.grpc:micronaut-protobuff-json-support:jar:5.0.0:compile
+   +- io.micronaut:micronaut-inject:jar:5.0.0:compile
+   |  +- org.slf4j:slf4j-api:jar:2.0.17:compile
+   |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:compile
+   |  +- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile
+   |  \- io.micronaut:micronaut-core:jar:5.0.0:compile
+   |     \- org.jspecify:jspecify:jar:1.0.0:compile
+   +- io.micronaut:micronaut-http:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-context:jar:5.0.0:compile
+   |  |  \- io.micronaut:micronaut-aop:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-core-reactive:jar:5.0.0:compile
+   |  |  \- org.reactivestreams:reactive-streams:jar:1.0.4:compile
+   |  +- io.micronaut:micronaut-context-propagation:jar:5.0.0:compile
+   |  \- io.projectreactor:reactor-core:jar:3.7.12:runtime
+   +- io.micronaut:micronaut-http-client:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-http-client-core:jar:5.0.0:compile
+   |  |  +- io.micronaut:micronaut-json-core:jar:5.0.0:compile
+   |  |  \- io.micronaut:micronaut-discovery-core:jar:5.0.0:compile
+   |  |     \- io.micronaut:micronaut-retry:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-websocket:jar:5.0.0:compile
+   |  \- io.netty:netty-handler-proxy:jar:4.2.13.Final:compile
+   |     +- io.netty:netty-common:jar:4.2.13.Final:compile
+   |     +- io.netty:netty-buffer:jar:4.2.13.Final:compile
+   |     +- io.netty:netty-transport:jar:4.2.13.Final:compile
+   |     +- io.netty:netty-codec-base:jar:4.2.13.Final:compile
+   |     \- io.netty:netty-codec-socks:jar:4.2.13.Final:compile
+   +- io.micronaut:micronaut-http-netty:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-buffer-netty:jar:5.0.0:compile
+   |  +- io.netty:netty-codec-http:jar:4.2.13.Final:compile
+   |  |  \- io.netty:netty-codec-compression:jar:4.2.13.Final:compile
+   |  +- io.netty:netty-codec-http2:jar:4.2.13.Final:compile
+   |  \- io.netty:netty-handler:jar:4.2.13.Final:compile
+   |     +- io.netty:netty-resolver:jar:4.2.13.Final:compile
+   |     \- io.netty:netty-transport-native-unix-common:jar:4.2.13.Final:compile
+   +- io.micronaut:micronaut-http-server-netty:jar:5.0.0:compile
+   |  +- io.micronaut:micronaut-http-server:jar:5.0.0:compile
+   |  |  \- io.micronaut:micronaut-router:jar:5.0.0:compile
+   |  \- io.netty.contrib:netty-codec-multipart-core:jar:1.0.0.Final:runtime
+   |     \- io.netty:netty-codec:jar:4.2.7.Final:runtime
+   |        +- io.netty:netty-codec-protobuf:jar:4.2.7.Final:runtime
+   |        \- io.netty:netty-codec-marshalling:jar:4.2.7.Final:runtime
+   +- com.google.protobuf:protobuf-java:jar:4.34.1:compile
+   +- com.google.protobuf:protobuf-java-util:jar:4.34.1:compile
+   |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+   |  \- com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+   +- io.grpc:grpc-stub:jar:1.80.0:compile
+   |  +- io.grpc:grpc-api:jar:1.80.0:compile
+   |  +- org.codehaus.mojo:animal-sniffer-annotations:jar:1.26:compile
+   |  \- com.google.guava:guava:jar:33.5.0-android:compile
+   |     +- com.google.guava:failureaccess:jar:1.0.3:compile
+   |     +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+   |     \- com.google.j2objc:j2objc-annotations:jar:3.1:compile
+   +- io.grpc:grpc-protobuf:jar:1.80.0:compile
+   |  +- com.google.api.grpc:proto-google-common-protos:jar:2.63.2:compile
+   |  \- io.grpc:grpc-protobuf-lite:jar:1.80.0:runtime
+   +- io.micronaut.grpc:micronaut-grpc-annotation:jar:5.0.0:compile
+   \- com.google.code.gson:gson:jar:2.14.0:runtime

@@ -1,25 +1,25 @@
 pl.thesis.d1:d1-case:jar:1.0.0
-\- io.kestra:kestra:jar:1.3.38:compile
-   +- com.google.guava:guava:jar:33.4.8-jre:compile
+\- io.kestra:kestra:jar:2.0.0:compile
+   +- com.google.guava:guava:jar:33.7.1-jre:compile
    |  +- com.google.guava:failureaccess:jar:1.0.3:compile
    |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
-   |  +- org.jspecify:jspecify:jar:1.0.0:compile
-   |  +- com.google.errorprone:error_prone_annotations:jar:2.36.0:compile
-   |  \- com.google.j2objc:j2objc-annotations:jar:3.0.0:compile
-   +- commons-io:commons-io:jar:2.21.0:compile
+   |  +- org.jspecify:jspecify:jar:1.0.1:compile
+   |  +- com.google.errorprone:error_prone_annotations:jar:2.50.0:compile
+   |  \- com.google.j2objc:j2objc-annotations:jar:3.1:compile
+   +- commons-io:commons-io:jar:2.22.0:compile
    +- org.apache.commons:commons-lang3:jar:3.20.0:compile
    +- io.swagger.core.v3:swagger-annotations:jar:2.2.43:compile
    +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
-   +- org.slf4j:slf4j-api:jar:2.0.17:runtime
-   +- ch.qos.logback:logback-classic:jar:1.5.32:runtime
-   |  \- ch.qos.logback:logback-core:jar:1.5.32:runtime
+   +- org.slf4j:slf4j-api:jar:2.0.18:runtime
+   +- ch.qos.logback:logback-classic:jar:1.5.37:runtime
+   |  \- ch.qos.logback:logback-core:jar:1.5.37:runtime
    +- org.codehaus.janino:janino:jar:3.1.12:runtime
    |  \- org.codehaus.janino:commons-compiler:jar:3.1.12:runtime
-   +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.3:runtime
-   |  \- org.apache.logging.log4j:log4j-api:jar:2.25.3:runtime
-   +- org.slf4j:jul-to-slf4j:jar:2.0.17:runtime
-   +- org.slf4j:jcl-over-slf4j:jar:2.0.17:runtime
-   +- org.fusesource.jansi:jansi:jar:2.4.2:runtime
+   +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.26.1:runtime
+   |  \- org.apache.logging.log4j:log4j-api:jar:2.26.1:runtime
+   +- org.slf4j:jul-to-slf4j:jar:2.0.18:runtime
+   +- org.slf4j:jcl-over-slf4j:jar:2.0.18:runtime
+   +- org.fusesource.jansi:jansi:jar:2.4.3:runtime
    +- io.opentelemetry:opentelemetry-exporter-otlp:jar:1.54.1:runtime
    |  +- io.opentelemetry:opentelemetry-sdk-trace:jar:1.54.1:runtime
    |  |  \- io.opentelemetry:opentelemetry-sdk-common:jar:1.54.1:runtime
@@ -29,46 +29,44 @@ pl.thesis.d1:d1-case:jar:1.0.0
    |  |  \- io.opentelemetry:opentelemetry-exporter-common:jar:1.54.1:runtime
    |  +- io.opentelemetry:opentelemetry-exporter-sender-okhttp:jar:1.54.1:runtime
    |  |  \- com.squareup.okhttp3:okhttp-jvm:jar:5.1.0:runtime
-   |  |     +- com.squareup.okio:okio-jvm:jar:3.15.0:runtime
-   |  |     \- org.jetbrains.kotlin:kotlin-stdlib:jar:2.2.0:runtime
-   |  |        \- org.jetbrains:annotations:jar:13.0:runtime
+   |  |     \- com.squareup.okio:okio-jvm:jar:3.15.0:runtime
    |  \- io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi:jar:1.54.1:runtime
    |     \- io.opentelemetry:opentelemetry-sdk:jar:1.54.1:runtime
-   +- com.fasterxml.jackson.core:jackson-core:jar:2.21.1:runtime
-   +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.1:runtime
-   +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:runtime
-   +- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.21.1:runtime
+   +- com.fasterxml.jackson.core:jackson-core:jar:2.22.1:runtime
+   +- com.fasterxml.jackson.core:jackson-databind:jar:2.22.1:runtime
+   +- com.fasterxml.jackson.core:jackson-annotations:jar:2.22:runtime
+   +- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.22.1:runtime
    |  \- org.yaml:snakeyaml:jar:2.5:runtime
-   +- com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.1:runtime
-   +- com.fasterxml.jackson.datatype:jackson-datatype-guava:jar:2.21.1:runtime
-   +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.1:runtime
+   +- com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.22.1:runtime
+   +- com.fasterxml.jackson.datatype:jackson-datatype-guava:jar:2.22.1:runtime
+   +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.22.1:runtime
    +- com.fasterxml.uuid:java-uuid-generator:jar:5.2.0:runtime
    +- com.devskiller.friendly-id:friendly-id:jar:1.1.0:runtime
-   +- net.thisptr:jackson-jq:jar:1.6.0:runtime
+   +- net.thisptr:jackson-jq:jar:1.6.2:runtime
    |  \- org.jruby.joni:joni:jar:2.2.6:runtime
    |     \- org.jruby.jcodings:jcodings:jar:1.0.63:runtime
    +- info.picocli:picocli:jar:4.7.7:runtime
    +- io.micronaut.picocli:micronaut-picocli:jar:5.9.0:runtime
-   +- io.micronaut:micronaut-management:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-router:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-discovery-core:jar:4.10.20:runtime
+   +- io.micronaut:micronaut-management:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-router:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-discovery-core:jar:4.10.26:runtime
    |  \- io.projectreactor:reactor-core:jar:3.7.12:runtime
    |     \- org.reactivestreams:reactive-streams:jar:1.0.4:runtime
-   +- io.micronaut:micronaut-http-server-netty:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-http-server:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-core:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-http-netty:jar:4.10.20:runtime
-   |  |  +- io.micronaut:micronaut-buffer-netty:jar:4.10.20:runtime
-   |  |  +- io.netty:netty-codec-http2:jar:4.2.12.Final:runtime
-   |  |  \- io.netty:netty-handler:jar:4.2.12.Final:runtime
-   |  |     +- io.netty:netty-resolver:jar:4.2.12.Final:runtime
-   |  |     \- io.netty:netty-transport-native-unix-common:jar:4.2.12.Final:runtime
-   |  \- io.netty:netty-codec-http:jar:4.2.12.Final:runtime
-   |     +- io.netty:netty-common:jar:4.2.12.Final:runtime
-   |     +- io.netty:netty-buffer:jar:4.2.12.Final:runtime
-   |     +- io.netty:netty-transport:jar:4.2.12.Final:runtime
-   |     +- io.netty:netty-codec-base:jar:4.2.12.Final:runtime
-   |     \- io.netty:netty-codec-compression:jar:4.2.12.Final:runtime
+   +- io.micronaut:micronaut-http-server-netty:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-http-server:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-core:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-http-netty:jar:4.10.26:runtime
+   |  |  +- io.micronaut:micronaut-buffer-netty:jar:4.10.26:runtime
+   |  |  +- io.netty:netty-codec-http2:jar:4.2.16.Final:runtime
+   |  |  \- io.netty:netty-handler:jar:4.2.16.Final:runtime
+   |  |     +- io.netty:netty-resolver:jar:4.2.16.Final:runtime
+   |  |     \- io.netty:netty-transport-native-unix-common:jar:4.2.16.Final:runtime
+   |  \- io.netty:netty-codec-http:jar:4.2.16.Final:runtime
+   |     +- io.netty:netty-common:jar:4.2.16.Final:runtime
+   |     +- io.netty:netty-buffer:jar:4.2.16.Final:runtime
+   |     +- io.netty:netty-transport:jar:4.2.16.Final:runtime
+   |     +- io.netty:netty-codec-base:jar:4.2.16.Final:runtime
+   |     \- io.netty:netty-codec-compression:jar:4.2.16.Final:runtime
    +- ch.qos.logback.contrib:logback-json-classic:jar:0.1.5:runtime
    |  \- ch.qos.logback.contrib:logback-json-core:jar:0.1.5:runtime
    +- ch.qos.logback.contrib:logback-jackson:jar:0.1.5:runtime
@@ -77,44 +75,46 @@ pl.thesis.d1:d1-case:jar:1.0.0
    |  +- io.micrometer:micrometer-registry-otlp:jar:1.15.4:runtime
    |  |  \- io.opentelemetry.proto:opentelemetry-proto:jar:1.5.0-alpha:runtime
    |  \- com.google.protobuf:protobuf-java:jar:4.28.3:runtime
-   +- io.kestra:core:jar:1.3.38:runtime
-   |  +- io.kestra:model:jar:1.3.38:runtime
-   |  |  \- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.21.1:runtime
-   |  |     +- org.codehaus.woodstox:stax2-api:jar:4.2.2:runtime
-   |  |     \- com.fasterxml.woodstox:woodstox-core:jar:7.1.1:runtime
+   +- io.kestra:core:jar:2.0.0:runtime
+   |  +- io.kestra:model:jar:2.0.0:runtime
+   |  |  \- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.22.1:runtime
+   |  |     +- org.codehaus.woodstox:stax2-api:jar:4.3.0:runtime
+   |  |     \- com.fasterxml.woodstox:woodstox-core:jar:7.2.0:runtime
    |  +- org.awaitility:awaitility:jar:4.3.0:runtime
    |  |  \- org.hamcrest:hamcrest:jar:2.1:runtime
-   |  +- org.apache.httpcomponents.client5:httpclient5:jar:5.5.1:runtime
-   |  |  +- org.apache.httpcomponents.core5:httpcore5:jar:5.3.6:runtime
-   |  |  \- org.apache.httpcomponents.core5:httpcore5-h2:jar:5.3.6:runtime
-   |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-ion:jar:2.21.1:runtime
+   |  +- org.apache.httpcomponents.client5:httpclient5:jar:5.6.4:runtime
+   |  |  +- org.apache.httpcomponents.core5:httpcore5:jar:5.4.3:runtime
+   |  |  \- org.apache.httpcomponents.core5:httpcore5-h2:jar:5.4.3:runtime
+   |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-ion:jar:2.22.1:runtime
    |  |  \- com.amazon.ion:ion-java:jar:1.11.11:runtime
-   |  +- org.bouncycastle:bcprov-jdk18on:jar:1.83:runtime
-   |  +- com.github.oshi:oshi-core:jar:6.10.0:runtime
-   |  |  +- net.java.dev.jna:jna:jar:5.18.1:runtime
-   |  |  \- net.java.dev.jna:jna-platform:jar:5.18.1:runtime
+   |  +- com.github.oshi:oshi-core:jar:7.5.0:runtime
+   |  |  +- com.github.oshi:oshi-common:jar:7.5.0:runtime
+   |  |  +- net.java.dev.jna:jna-jpms:jar:5.19.1:runtime
+   |  |  \- net.java.dev.jna:jna-platform-jpms:jar:5.19.1:runtime
    |  +- io.pebbletemplates:pebble:jar:4.1.2:runtime
    |  |  \- org.unbescape:unbescape:jar:1.1.6.RELEASE:runtime
-   |  +- co.elastic.logging:logback-ecs-encoder:jar:1.7.0:runtime
-   |  |  \- co.elastic.logging:ecs-logging-core:jar:1.7.0:runtime
-   |  +- de.focus-shift:jollyday-core:jar:1.5.6:runtime
-   |  |  \- org.threeten:threeten-extra:jar:1.8.0:runtime
-   |  +- de.focus-shift:jollyday-jaxb:jar:1.5.6:runtime
-   |  |  +- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2:runtime
-   |  |  |  \- jakarta.activation:jakarta.activation-api:jar:2.1.3:runtime
-   |  |  \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.5:runtime
-   |  |     \- org.glassfish.jaxb:jaxb-core:jar:4.0.5:runtime
-   |  |        +- org.eclipse.angus:angus-activation:jar:2.0.2:runtime
-   |  |        +- org.glassfish.jaxb:txw2:jar:4.0.5:runtime
+   |  +- co.elastic.logging:logback-ecs-encoder:jar:1.8.0:runtime
+   |  |  \- co.elastic.logging:ecs-logging-core:jar:1.8.0:runtime
+   |  +- de.focus-shift:jollyday-core:jar:2.19.0:runtime
+   |  |  \- org.threeten:threeten-extra:jar:1.10.0:runtime
+   |  +- de.focus-shift:jollyday-jaxb:jar:2.19.0:runtime
+   |  |  +- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:runtime
+   |  |  |  \- jakarta.activation:jakarta.activation-api:jar:2.1.4:runtime
+   |  |  \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+   |  |     \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+   |  |        +- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+   |  |        +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
    |  |        \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
-   |  +- nl.basjes.gitignore:gitignore-reader:jar:1.14.1:runtime
+   |  +- nl.basjes.gitignore:gitignore-reader:jar:2.0.0:runtime
+   |  |  \- org.jetbrains.kotlin:kotlin-stdlib:jar:2.3.21:runtime
+   |  |     \- org.jetbrains:annotations:jar:13.0:runtime
    |  +- dev.failsafe:failsafe:jar:3.3.2:runtime
-   |  +- com.github.ben-manes.caffeine:caffeine:jar:3.2.3:runtime
+   |  +- com.github.ben-manes.caffeine:caffeine:jar:3.2.4:runtime
+   |  +- org.bouncycastle:bcprov-jdk18on:jar:1.85:runtime
    |  +- com.github.ksuid:ksuid:jar:1.1.4:runtime
    |  +- org.apache.maven.resolver:maven-resolver-impl:jar:2.0.10:runtime
    |  |  +- org.apache.maven.resolver:maven-resolver-api:jar:2.0.10:runtime
    |  |  +- org.apache.maven.resolver:maven-resolver-spi:jar:2.0.10:runtime
-   |  |  |  \- com.google.code.gson:gson:jar:2.13.1:runtime
    |  |  +- org.apache.maven.resolver:maven-resolver-named-locks:jar:2.0.10:runtime
    |  |  \- org.apache.maven.resolver:maven-resolver-util:jar:2.0.10:runtime
    |  +- org.apache.maven.resolver:maven-resolver-supplier-mvn3:jar:2.0.10:runtime
@@ -143,51 +143,79 @@ pl.thesis.d1:d1-case:jar:1.0.0
    |  |  +- com.github.java-json-tools:msg-simple:jar:1.2:runtime
    |  |  |  \- com.github.java-json-tools:btf:jar:1.3:runtime
    |  |  \- com.github.java-json-tools:jackson-coreutils:jar:2.0:runtime
+   |  +- com.networknt:json-schema-validator:jar:3.0.6:runtime
+   |  |  +- com.ethlo.time:itu:jar:1.14.0:runtime
+   |  |  +- tools.jackson.core:jackson-databind:jar:3.1.4:runtime
+   |  |  |  \- tools.jackson.core:jackson-core:jar:3.1.4:runtime
+   |  |  \- tools.jackson.dataformat:jackson-dataformat-yaml:jar:3.1.4:runtime
+   |  |     \- org.snakeyaml:snakeyaml-engine:jar:3.0.1:runtime
    |  +- io.micronaut.micrometer:micronaut-micrometer-observation:jar:5.13.2:runtime
    |  |  \- io.micronaut.micrometer:micronaut-micrometer-annotation:jar:5.13.2:runtime
    |  \- io.micrometer:micrometer-java21:jar:1.15.4:runtime
-   +- io.kestra:script:jar:1.3.38:runtime
-   |  +- io.micronaut:micronaut-context:jar:4.10.20:runtime
-   |  +- io.kestra:kotlp:jar:0.1.3:runtime
-   |  +- com.github.docker-java:docker-java:jar:3.6.0:runtime
-   |  |  \- com.github.docker-java:docker-java-core:jar:3.6.0:runtime
-   |  |     +- com.github.docker-java:docker-java-api:jar:3.6.0:runtime
+   +- io.kestra:script:jar:2.0.0:runtime
+   |  +- io.micronaut:micronaut-context:jar:4.10.26:runtime
+   |  +- io.kestra:kotlp:jar:0.1.2:runtime
+   |  +- com.github.docker-java:docker-java:jar:3.7.1:runtime
+   |  |  \- com.github.docker-java:docker-java-core:jar:3.7.1:runtime
+   |  |     +- com.github.docker-java:docker-java-api:jar:3.7.1:runtime
    |  |     +- org.apache.commons:commons-compress:jar:1.28.0:runtime
-   |  |     \- org.bouncycastle:bcpkix-jdk18on:jar:1.81:runtime
-   |  |        \- org.bouncycastle:bcutil-jdk18on:jar:1.81.1:runtime
-   |  \- com.github.docker-java:docker-java-transport-httpclient5:jar:3.6.0:runtime
-   |     \- com.github.docker-java:docker-java-transport:jar:3.6.0:runtime
-   +- io.kestra:repository-memory:jar:1.3.38:runtime
-   |  +- io.micronaut.flyway:micronaut-flyway:jar:7.9.2:runtime
-   |  |  +- org.flywaydb:flyway-core:jar:10.22.0:runtime
-   |  |  |  \- com.fasterxml.jackson.dataformat:jackson-dataformat-toml:jar:2.15.2:runtime
-   |  |  \- io.micronaut.sql:micronaut-jdbc:jar:6.3.1:runtime
-   |  \- io.micronaut.sql:micronaut-jdbc-hikari:jar:6.3.3:runtime
+   |  |     \- org.bouncycastle:bcpkix-jdk18on:jar:1.82:runtime
+   |  |        \- org.bouncycastle:bcutil-jdk18on:jar:1.82:runtime
+   |  \- com.github.docker-java:docker-java-transport-httpclient5:jar:3.7.1:runtime
+   |     +- com.github.docker-java:docker-java-transport:jar:3.7.1:runtime
+   |     \- net.java.dev.jna:jna:jar:5.18.1:runtime
+   +- io.kestra:repository-memory:jar:2.0.0:runtime
+   |  \- io.micronaut.sql:micronaut-jdbc-hikari:jar:6.3.4:runtime
+   |     +- io.micronaut.sql:micronaut-jdbc:jar:6.3.4:runtime
    |     \- com.zaxxer:HikariCP:jar:6.3.3:runtime
-   +- io.kestra:runner-memory:jar:1.3.38:runtime
-   +- io.kestra:jdbc:jar:1.3.38:runtime
-   |  +- io.micronaut.data:micronaut-data-jdbc:jar:4.14.3:runtime
-   |  |  +- io.micronaut.data:micronaut-data-runtime:jar:4.14.3:runtime
-   |  |  |  \- io.micronaut.data:micronaut-data-tx:jar:4.14.3:runtime
-   |  |  +- io.micronaut.data:micronaut-data-tx-jdbc:jar:4.14.3:runtime
+   +- io.kestra:runner-memory:jar:2.0.0:runtime
+   +- io.kestra:jdbc:jar:2.0.0:runtime
+   |  +- io.micronaut.data:micronaut-data-jdbc:jar:4.14.4:runtime
+   |  |  +- io.micronaut.data:micronaut-data-runtime:jar:4.14.4:runtime
+   |  |  |  \- io.micronaut.data:micronaut-data-tx:jar:4.14.4:runtime
+   |  |  +- io.micronaut.data:micronaut-data-tx-jdbc:jar:4.14.4:runtime
    |  |  |  \- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:runtime
-   |  |  +- io.micronaut.data:micronaut-data-connection-jdbc:jar:4.14.3:runtime
-   |  |  |  \- io.micronaut.data:micronaut-data-connection:jar:4.14.3:runtime
+   |  |  +- io.micronaut.data:micronaut-data-connection-jdbc:jar:4.14.4:runtime
+   |  |  |  \- io.micronaut.data:micronaut-data-connection:jar:4.14.4:runtime
    |  |  \- io.micronaut:micronaut-json-core:jar:4.10.14:runtime
-   |  \- io.micronaut.sql:micronaut-jooq:jar:6.3.3:runtime
+   |  \- io.micronaut.sql:micronaut-jooq:jar:6.3.4:runtime
    |     +- jakarta.persistence:jakarta.persistence-api:jar:3.1.0:runtime
    |     \- org.jooq:jooq:jar:3.19.18:runtime
    |        \- io.r2dbc:r2dbc-spi:jar:1.0.0.RELEASE:runtime
-   +- io.kestra:jdbc-h2:jar:1.3.38:runtime
+   +- io.kestra:jdbc-h2:jar:2.0.0:runtime
    |  \- com.h2database:h2:jar:2.4.240:runtime
-   +- io.kestra:jdbc-mysql:jar:1.3.38:runtime
-   +- io.kestra:jdbc-postgres:jar:1.3.38:runtime
-   +- io.kestra:storage-local:jar:1.3.38:runtime
-   +- io.kestra:executor:jar:1.3.38:runtime
-   +- io.kestra:scheduler:jar:1.3.38:runtime
-   +- io.kestra:webserver:jar:1.3.38:runtime
-   +- io.kestra:worker:jar:1.3.38:runtime
-   +- io.micronaut:micronaut-inject:jar:4.10.20:runtime
+   +- io.kestra:jdbc-mysql:jar:2.0.0:runtime
+   +- io.kestra:jdbc-postgres:jar:2.0.0:runtime
+   +- io.kestra:queue:jar:2.0.0:runtime
+   +- io.kestra:queue-jdbc:jar:2.0.0:runtime
+   +- io.kestra:storage-local:jar:2.0.0:runtime
+   +- io.kestra:executor:jar:2.0.0:runtime
+   +- io.kestra:scheduler:jar:2.0.0:runtime
+   +- io.kestra:webserver:jar:2.0.0:runtime
+   +- io.kestra:worker:jar:2.0.0:runtime
+   |  +- io.micronaut.grpc:micronaut-grpc-server-runtime:jar:4.12.0:runtime
+   |  |  +- io.micronaut.grpc:micronaut-grpc-annotation:jar:4.12.0:runtime
+   |  |  +- io.micronaut.grpc:micronaut-grpc-health:jar:4.12.0:runtime
+   |  |  +- io.micronaut.grpc:micronaut-grpc-opentracing:jar:4.12.0:runtime
+   |  |  +- io.grpc:grpc-core:jar:1.75.0:runtime
+   |  |  |  +- io.grpc:grpc-api:jar:1.75.0:runtime
+   |  |  |  +- com.google.android:annotations:jar:4.1.1.4:runtime
+   |  |  |  +- org.codehaus.mojo:animal-sniffer-annotations:jar:1.24:runtime
+   |  |  |  +- io.perfmark:perfmark-api:jar:0.27.0:runtime
+   |  |  |  \- io.grpc:grpc-context:jar:1.75.0:runtime
+   |  |  +- io.grpc:grpc-protobuf:jar:1.75.0:runtime
+   |  |  |  +- com.google.api.grpc:proto-google-common-protos:jar:2.59.2:runtime
+   |  |  |  \- io.grpc:grpc-protobuf-lite:jar:1.75.0:runtime
+   |  |  +- io.grpc:grpc-stub:jar:1.75.0:runtime
+   |  |  +- com.google.code.gson:gson:jar:2.13.2:runtime
+   |  |  \- io.grpc:grpc-netty:jar:1.75.0:runtime
+   |  \- io.micronaut.grpc:micronaut-grpc-client-runtime:jar:4.12.0:runtime
+   +- io.kestra:worker-controller:jar:2.0.0:runtime
+   |  \- io.grpc:grpc-services:jar:1.83.1:runtime
+   |     +- io.grpc:grpc-util:jar:1.83.1:runtime
+   |     \- com.google.protobuf:protobuf-java-util:jar:3.25.9:runtime
+   +- io.kestra:indexer:jar:2.0.0:runtime
+   +- io.micronaut:micronaut-inject:jar:4.10.26:runtime
    |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
    |  \- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:runtime
    +- io.micronaut.validation:micronaut-validation:jar:4.12.0:runtime
@@ -197,15 +225,15 @@ pl.thesis.d1:d1-case:jar:1.0.0
    +- io.micronaut.beanvalidation:micronaut-hibernate-validator:jar:4.8.0:runtime
    |  \- org.hibernate.validator:hibernate-validator:jar:8.0.2.Final:runtime
    |     \- org.jboss.logging:jboss-logging:jar:3.4.3.Final:runtime
-   +- io.micronaut:micronaut-runtime:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-aop:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-context-propagation:jar:4.10.20:runtime
-   |  \- io.micronaut:micronaut-http:jar:4.10.20:runtime
-   +- io.micronaut:micronaut-retry:jar:4.10.20:runtime
-   +- io.micronaut:micronaut-jackson-databind:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-jackson-core:jar:4.10.20:runtime
-   |  \- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.2:runtime
-   +- io.micronaut.data:micronaut-data-model:jar:4.14.3:runtime
+   +- io.micronaut:micronaut-runtime:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-aop:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-context-propagation:jar:4.10.26:runtime
+   |  \- io.micronaut:micronaut-http:jar:4.10.26:runtime
+   +- io.micronaut:micronaut-retry:jar:4.10.26:runtime
+   +- io.micronaut:micronaut-jackson-databind:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-jackson-core:jar:4.10.26:runtime
+   |  \- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.5:runtime
+   +- io.micronaut.data:micronaut-data-model:jar:4.14.4:runtime
    +- io.micrometer:micrometer-core:jar:1.15.4:runtime
    |  +- io.micrometer:micrometer-commons:jar:1.15.4:runtime
    |  +- io.micrometer:micrometer-observation:jar:1.15.4:runtime
@@ -219,11 +247,11 @@ pl.thesis.d1:d1-case:jar:1.0.0
    |     +- io.prometheus:prometheus-metrics-tracer-common:jar:1.3.10:runtime
    |     \- io.prometheus:prometheus-metrics-exposition-formats:jar:1.3.10:runtime
    |        \- io.prometheus:prometheus-metrics-exposition-textformats:jar:1.3.10:runtime
-   +- io.micronaut:micronaut-http-client:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-http-client-core:jar:4.10.20:runtime
-   |  +- io.micronaut:micronaut-websocket:jar:4.10.20:runtime
-   |  \- io.netty:netty-handler-proxy:jar:4.2.12.Final:runtime
-   |     \- io.netty:netty-codec-socks:jar:4.2.12.Final:runtime
+   +- io.micronaut:micronaut-http-client:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-http-client-core:jar:4.10.26:runtime
+   |  +- io.micronaut:micronaut-websocket:jar:4.10.26:runtime
+   |  \- io.netty:netty-handler-proxy:jar:4.2.16.Final:runtime
+   |     \- io.netty:netty-codec-socks:jar:4.2.16.Final:runtime
    +- io.micronaut.reactor:micronaut-reactor-http-client:jar:3.9.1:runtime
    \- io.micronaut.tracing:micronaut-tracing-opentelemetry-http:jar:7.2.0:runtime
       +- io.micronaut:micronaut-core-processor:jar:4.10.3:runtime
