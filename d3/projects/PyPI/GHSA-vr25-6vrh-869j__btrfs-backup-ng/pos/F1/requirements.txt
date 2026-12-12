@@ -1,0 +1,13 @@
+PyNaCl==1.6.2
+Pygments==2.21.0
+bcrypt==5.1.0
+btrfs-backup-ng==0.8.3
+cffi==2.1.1
+cryptography==51.0.1
+filelock==4.5.2
+invoke==3.0.3
+markdown-it-py==4.3.0
+mdurl==0.1.2
+paramiko==5.1.0
+pycparser==3.12
+rich==15.0.0

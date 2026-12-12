@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "packages": 4,
+  "tree": {
+    "@tinyhttp/content-type": "0.1.4",
+    "@tinyhttp/etag": "2.1.2",
+    "@tinyhttp/send": "2.2.5",
+    "mime": "4.1.0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "packages": 12,
+  "tree": {
+    "@mongodb-js/saslprep": "1.6.5",
+    "@types/webidl-conversions": "7.0.3",
+    "@types/whatwg-url": "13.0.0",
+    "bson": "7.3.4",
+    "memory-pager": "1.5.0",
+    "mongodb": "7.8.0",
+    "mongodb-connection-string-url": "7.0.3",
+    "punycode": "2.3.1",
+    "sparse-bitfield": "3.0.3",
+    "tr46": "6.0.0",
+    "webidl-conversions": "8.0.1",
+    "whatwg-url": "15.1.0"
+  }
+}
