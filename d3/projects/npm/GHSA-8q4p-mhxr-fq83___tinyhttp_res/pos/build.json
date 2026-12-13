@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "packages": 15,
+  "tree": {
+    "@tinyhttp/accepts": "2.3.1",
+    "@tinyhttp/content-disposition": "2.2.4",
+    "@tinyhttp/content-type": "0.1.4",
+    "@tinyhttp/cookie": "2.1.1",
+    "@tinyhttp/cookie-signature": "2.1.1",
+    "@tinyhttp/encode-url": "2.1.1",
+    "@tinyhttp/etag": "2.1.2",
+    "@tinyhttp/req": "2.2.9",
+    "@tinyhttp/res": "2.2.12",
+    "@tinyhttp/send": "2.2.6",
+    "@tinyhttp/type-is": "2.2.6",
+    "@tinyhttp/url": "2.1.1",
+    "@tinyhttp/vary": "0.1.4",
+    "header-range-parser": "1.1.4",
+    "mrmime": "2.0.1"
+  }
+}

@@ -126,6 +126,13 @@
   "osv-scanner": "2026-11-05",
   "trivy": "2026-11-05"
  },
+ "GHSA-33x2-jv8j-4cxv": {
+  "dependency-check": "2026-12-13",
+  "grype": "2026-12-13",
+  "npm-audit": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "trivy": "2026-12-13"
+ },
  "GHSA-343g-5v7x-x325": {
   "dependency-check": "2026-12-12",
   "grype": "2026-12-08",
@@ -859,6 +866,13 @@
   "pip-audit": "2026-10-29",
   "trivy": "2026-10-29"
  },
+ "GHSA-8q4p-mhxr-fq83": {
+  "dependency-check": "2026-12-13",
+  "grype": "2026-12-13",
+  "npm-audit": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "trivy": "2026-12-13"
+ },
  "GHSA-8v59-qmwv-4p6q": {
   "grype": "2026-11-13",
   "osv-scanner": "2026-11-13",
@@ -1202,6 +1216,12 @@
   "osv-scanner": "2026-10-30",
   "trivy": "2026-10-30"
  },
+ "GHSA-f5rx-pv38-28f9": {
+  "grype": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "pip-audit": "2026-12-13",
+  "trivy": "2026-12-13"
+ },
  "GHSA-f858-585q-v7xp": {
   "grype": "2026-12-03",
   "osv-scanner": "2026-12-02",
@@ -1247,6 +1267,12 @@
   "pip-audit": "2026-10-22",
   "trivy": "2026-10-22"
  },
+ "GHSA-fcw5-h6vw-hqqh": {
+  "grype": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "pip-audit": "2026-12-13",
+  "trivy": "2026-12-13"
+ },
  "GHSA-fg9w-wfp5-j933": {
   "grype": "2026-11-14",
   "osv-scanner": "2026-11-14",
@@ -1257,6 +1283,12 @@
   "grype": "2026-10-31",
   "osv-scanner": "2026-10-31",
   "trivy": "2026-10-31"
+ },
+ "GHSA-fph3-ppxq-vg3g": {
+  "grype": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "pip-audit": "2026-12-13",
+  "trivy": "2026-12-13"
  },
  "GHSA-fpxw-qr53-pxfp": {
   "grype": "2026-12-08",
@@ -1287,6 +1319,13 @@
   "osv-scanner": "2026-12-09",
   "pip-audit": "2026-12-09",
   "trivy": "2026-12-09"
+ },
+ "GHSA-g5c8-w9fp-h5vm": {
+  "dependency-check": "2026-12-13",
+  "grype": "2026-12-13",
+  "npm-audit": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "trivy": "2026-12-13"
  },
  "GHSA-g73g-hqqh-jr95": {
   "dependency-check": "2026-10-28",
@@ -1605,6 +1644,13 @@
   "pip-audit": "2026-12-03",
   "trivy": "2026-12-04"
  },
+ "GHSA-m735-6r63-9h7q": {
+  "dependency-check": "2026-12-13",
+  "grype": "2026-12-13",
+  "npm-audit": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "trivy": "2026-12-13"
+ },
  "GHSA-m9x7-h9px-p447": {
   "dependency-check": "2026-12-11",
   "grype": "2026-12-11",
@@ -1737,6 +1783,13 @@
   "osv-scanner": "2026-11-12",
   "pip-audit": "2026-11-12",
   "trivy": "2026-11-12"
+ },
+ "GHSA-p8mc-r577-q897": {
+  "dependency-check": "2026-12-13",
+  "grype": "2026-12-13",
+  "npm-audit": "2026-12-13",
+  "osv-scanner": "2026-12-13",
+  "trivy": "2026-12-13"
  },
  "GHSA-p9g8-wvh4-2jmx": {
   "grype": "2026-12-05",
@@ -2415,5 +2468,5 @@
   "osv-scanner": "2026-12-11",
   "pip-audit": "2026-12-11"
  },
- "_last_run": "2026-12-12"
+ "_last_run": "2026-12-13"
 }
