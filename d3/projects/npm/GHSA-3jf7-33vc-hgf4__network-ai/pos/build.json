@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "packages": 2,
+  "tree": {
+    "commander": "15.1.0",
+    "network-ai": "5.13.3"
+  }
+}

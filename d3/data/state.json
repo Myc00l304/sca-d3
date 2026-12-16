@@ -39,8 +39,10 @@
  },
  "GHSA-27g4-8gfp-mm2j": {
   "dependency-check": "2026-12-14",
+  "grype": "2026-12-16",
   "npm-audit": "2026-12-14",
-  "osv-scanner": "2026-12-14"
+  "osv-scanner": "2026-12-14",
+  "trivy": "2026-12-16"
  },
  "GHSA-27mw-82g8-phjj": {
   "dependency-check": "2026-10-26",
@@ -88,8 +90,10 @@
  },
  "GHSA-2mw9-3rwf-qwcg": {
   "dependency-check": "2026-12-14",
+  "grype": "2026-12-16",
   "npm-audit": "2026-12-14",
-  "osv-scanner": "2026-12-14"
+  "osv-scanner": "2026-12-14",
+  "trivy": "2026-12-16"
  },
  "GHSA-2qm8-x737-gmw5": {
   "grype": "2026-11-02",
@@ -240,6 +244,12 @@
   "grype": "2026-12-02",
   "osv-scanner": "2026-12-02",
   "trivy": "2026-12-02"
+ },
+ "GHSA-3jf7-33vc-hgf4": {
+  "dependency-check": "2026-12-16",
+  "npm-audit": "2026-12-16",
+  "osv-scanner": "2026-12-16",
+  "trivy": "2026-12-16"
  },
  "GHSA-3mgh-93r5-r7jf": {
   "dependency-check": "2026-11-21",
@@ -788,6 +798,7 @@
  },
  "GHSA-8294-qrgq-r2pw": {
   "dependency-check": "2026-12-14",
+  "grype": "2026-12-16",
   "npm-audit": "2026-12-14",
   "osv-scanner": "2026-12-14",
   "trivy": "2026-12-14"
@@ -971,6 +982,13 @@
   "osv-scanner": "2026-11-01",
   "pip-audit": "2026-11-01",
   "trivy": "2026-11-01"
+ },
+ "GHSA-9mw5-7p28-rvv4": {
+  "dependency-check": "2026-12-16",
+  "grype": "2026-12-16",
+  "npm-audit": "2026-12-16",
+  "osv-scanner": "2026-12-16",
+  "trivy": "2026-12-16"
  },
  "GHSA-9mx8-4j7g-633p": {
   "dependency-check": "2026-11-06",
@@ -2069,6 +2087,11 @@
   "osv-scanner": "2026-11-01",
   "trivy": "2026-11-01"
  },
+ "GHSA-rfgr-cjwv-66j6": {
+  "dependency-check": "2026-12-16",
+  "npm-audit": "2026-12-16",
+  "osv-scanner": "2026-12-16"
+ },
  "GHSA-rm8w-w798-g545": {
   "grype": "2026-11-11",
   "osv-scanner": "2026-11-11",
@@ -2359,6 +2382,7 @@
  },
  "GHSA-x7w9-v9f4-288p": {
   "dependency-check": "2026-12-14",
+  "grype": "2026-12-16",
   "npm-audit": "2026-12-14",
   "osv-scanner": "2026-12-14",
   "trivy": "2026-12-14"
@@ -2497,5 +2521,5 @@
   "osv-scanner": "2026-12-11",
   "pip-audit": "2026-12-11"
  },
- "_last_run": "2026-12-14"
+ "_last_run": "2026-12-16"
 }
