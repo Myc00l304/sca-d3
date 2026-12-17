@@ -247,6 +247,7 @@
  },
  "GHSA-3jf7-33vc-hgf4": {
   "dependency-check": "2026-12-16",
+  "grype": "2026-12-17",
   "npm-audit": "2026-12-16",
   "osv-scanner": "2026-12-16",
   "trivy": "2026-12-16"
@@ -936,6 +937,12 @@
   "npm-audit": "2026-11-11",
   "osv-scanner": "2026-11-11",
   "trivy": "2026-11-11"
+ },
+ "GHSA-984c-w4rc-mv87": {
+  "grype": "2026-12-17",
+  "osv-scanner": "2026-12-17",
+  "pip-audit": "2026-12-17",
+  "trivy": "2026-12-17"
  },
  "GHSA-98hj-9722-w3j8": {
   "dependency-check": "2026-10-25",
@@ -1639,6 +1646,11 @@
   "osv-scanner": "2026-11-17",
   "trivy": "2026-11-17"
  },
+ "GHSA-jrxx-w2m8-5hf5": {
+  "grype": "2026-12-17",
+  "osv-scanner": "2026-12-17",
+  "trivy": "2026-12-17"
+ },
  "GHSA-jv6m-48w5-5rpr": {
   "grype": "2026-11-14",
   "osv-scanner": "2026-11-14",
@@ -1664,6 +1676,13 @@
   "osv-scanner": "2026-10-29",
   "pip-audit": "2026-10-29",
   "trivy": "2026-10-29"
+ },
+ "GHSA-m4jg-6w3q-gm86": {
+  "dependency-check": "2026-12-17",
+  "grype": "2026-12-17",
+  "npm-audit": "2026-12-17",
+  "osv-scanner": "2026-12-17",
+  "trivy": "2026-12-17"
  },
  "GHSA-m5ph-mmg5-6w5h": {
   "dependency-check": "2026-11-06",
@@ -1812,6 +1831,13 @@
   "osv-scanner": "2026-10-23",
   "trivy": "2026-10-23"
  },
+ "GHSA-p4f5-76q4-ffq7": {
+  "dependency-check": "2026-12-17",
+  "grype": "2026-12-17",
+  "npm-audit": "2026-12-17",
+  "osv-scanner": "2026-12-17",
+  "trivy": "2026-12-17"
+ },
  "GHSA-p623-mxf7-qxjm": {
   "grype": "2026-11-12",
   "osv-scanner": "2026-11-12",
@@ -1932,6 +1958,12 @@
   "osv-scanner": "2026-10-31",
   "pip-audit": "2026-10-31",
   "trivy": "2026-10-31"
+ },
+ "GHSA-qc22-rmgc-vg94": {
+  "grype": "2026-12-17",
+  "osv-scanner": "2026-12-17",
+  "pip-audit": "2026-12-17",
+  "trivy": "2026-12-17"
  },
  "GHSA-qfq7-8jgh-2272": {
   "grype": "2026-12-11",
@@ -2089,8 +2121,10 @@
  },
  "GHSA-rfgr-cjwv-66j6": {
   "dependency-check": "2026-12-16",
+  "grype": "2026-12-17",
   "npm-audit": "2026-12-16",
-  "osv-scanner": "2026-12-16"
+  "osv-scanner": "2026-12-16",
+  "trivy": "2026-12-17"
  },
  "GHSA-rm8w-w798-g545": {
   "grype": "2026-11-11",
@@ -2521,5 +2555,5 @@
   "osv-scanner": "2026-12-11",
   "pip-audit": "2026-12-11"
  },
- "_last_run": "2026-12-16"
+ "_last_run": "2026-12-17"
 }
