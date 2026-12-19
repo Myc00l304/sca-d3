@@ -17,6 +17,13 @@
   "pip-audit": "2026-11-17",
   "trivy": "2026-11-17"
  },
+ "GHSA-25pm-c39m-65gr": {
+  "dependency-check": "2026-12-19",
+  "grype": "2026-12-19",
+  "npm-audit": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "trivy": "2026-12-19"
+ },
  "GHSA-25qc-m4pw-2w8r": {
   "dependency-check": "2026-11-21",
   "grype": "2026-11-21",
@@ -434,6 +441,12 @@
   "osv-scanner": "2026-10-30",
   "trivy": "2026-10-30"
  },
+ "GHSA-5948-5q78-cvg6": {
+  "grype": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "pip-audit": "2026-12-19",
+  "trivy": "2026-12-19"
+ },
  "GHSA-5cjw-f85j-cv6r": {
   "grype": "2026-11-14",
   "osv-scanner": "2026-11-14",
@@ -672,6 +685,11 @@
   "npm-audit": "2026-11-12",
   "osv-scanner": "2026-11-12",
   "trivy": "2026-11-12"
+ },
+ "GHSA-7574-87vg-px7c": {
+  "grype": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "trivy": "2026-12-19"
  },
  "GHSA-7589-6fvf-x4pw": {
   "dependency-check": "2026-11-20",
@@ -1671,6 +1689,11 @@
   "osv-scanner": "2026-12-10",
   "trivy": "2026-12-10"
  },
+ "GHSA-m257-f4fp-gr9f": {
+  "grype": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "trivy": "2026-12-19"
+ },
  "GHSA-m462-7rxw-wvpg": {
   "grype": "2026-10-29",
   "osv-scanner": "2026-10-29",
@@ -2112,6 +2135,13 @@
   "pip-audit": "2026-11-20",
   "trivy": "2026-11-20"
  },
+ "GHSA-r86g-382c-jjp2": {
+  "dependency-check": "2026-12-19",
+  "grype": "2026-12-19",
+  "npm-audit": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "trivy": "2026-12-19"
+ },
  "GHSA-r899-h629-j84r": {
   "dependency-check": "2026-11-01",
   "grype": "2026-11-01",
@@ -2414,6 +2444,13 @@
   "pip-audit": "2026-11-13",
   "trivy": "2026-11-13"
  },
+ "GHSA-x786-6gw9-p85p": {
+  "dependency-check": "2026-12-19",
+  "grype": "2026-12-19",
+  "npm-audit": "2026-12-19",
+  "osv-scanner": "2026-12-19",
+  "trivy": "2026-12-19"
+ },
  "GHSA-x7w9-v9f4-288p": {
   "dependency-check": "2026-12-14",
   "grype": "2026-12-16",
@@ -2557,5 +2594,5 @@
   "osv-scanner": "2026-12-11",
   "pip-audit": "2026-12-11"
  },
- "_last_run": "2026-12-18"
+ "_last_run": "2026-12-19"
 }

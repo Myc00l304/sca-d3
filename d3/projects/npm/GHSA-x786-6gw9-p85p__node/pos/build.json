@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "packages": 2,
+  "tree": {
+    "node": "26.15.0",
+    "node-bin-setup": "1.1.4"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "packages": 1,
+  "tree": {
+    "io.github.ndsev:zserio-runtime": "2.18.1"
+  },
+  "jars": [
+    "zserio-runtime-2.18.1.jar"
+  ]
+}
