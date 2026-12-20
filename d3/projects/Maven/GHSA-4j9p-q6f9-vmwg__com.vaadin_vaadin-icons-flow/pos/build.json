@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "packages": 2,
+  "tree": {
+    "com.vaadin:vaadin-icons-flow": "24.2.12",
+    "com.vaadin:vaadin-flow-components-base": "24.2.12"
+  },
+  "jars": [
+    "vaadin-flow-components-base-24.2.12.jar",
+    "vaadin-icons-flow-24.2.12.jar"
+  ]
+}
