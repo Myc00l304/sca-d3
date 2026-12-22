@@ -522,6 +522,13 @@
   "osv-scanner": "2026-10-22",
   "trivy": "2026-10-22"
  },
+ "GHSA-5v8x-rm7w-m4c7": {
+  "dependency-check": "2026-12-22",
+  "grype": "2026-12-22",
+  "npm-audit": "2026-12-22",
+  "osv-scanner": "2026-12-22",
+  "trivy": "2026-12-22"
+ },
  "GHSA-5wg4-q3ww-283h": {
   "dependency-check": "2026-11-15",
   "grype": "2026-11-15",
@@ -681,6 +688,7 @@
   "trivy": "2026-11-17"
  },
  "GHSA-7356-3q55-jvxm": {
+  "npm-audit": "2026-12-22",
   "osv-scanner": "2026-12-06",
   "trivy": "2026-12-06"
  },
@@ -1168,6 +1176,13 @@
   "pip-audit": "2026-12-04",
   "trivy": "2026-12-04"
  },
+ "GHSA-cfx6-c7xx-c77g": {
+  "dependency-check": "2026-12-22",
+  "grype": "2026-12-22",
+  "npm-audit": "2026-12-22",
+  "osv-scanner": "2026-12-22",
+  "trivy": "2026-12-22"
+ },
  "GHSA-cg26-4c6j-2x8h": {
   "grype": "2026-11-21",
   "osv-scanner": "2026-11-21",
@@ -1285,6 +1300,13 @@
   "osv-scanner": "2026-12-13",
   "pip-audit": "2026-12-13",
   "trivy": "2026-12-13"
+ },
+ "GHSA-f763-mv98-7rv9": {
+  "dependency-check": "2026-12-22",
+  "grype": "2026-12-22",
+  "npm-audit": "2026-12-22",
+  "osv-scanner": "2026-12-22",
+  "trivy": "2026-12-22"
  },
  "GHSA-f858-585q-v7xp": {
   "grype": "2026-12-03",
@@ -1680,6 +1702,12 @@
   "npm-audit": "2026-11-17",
   "osv-scanner": "2026-11-17",
   "trivy": "2026-11-17"
+ },
+ "GHSA-jqc8-qjfv-5m6r": {
+  "grype": "2026-12-22",
+  "osv-scanner": "2026-12-22",
+  "pip-audit": "2026-12-22",
+  "trivy": "2026-12-22"
  },
  "GHSA-jrxx-w2m8-5hf5": {
   "grype": "2026-12-17",
@@ -2166,6 +2194,13 @@
   "osv-scanner": "2026-11-01",
   "trivy": "2026-11-01"
  },
+ "GHSA-r9w7-75q6-r884": {
+  "dependency-check": "2026-12-22",
+  "grype": "2026-12-22",
+  "npm-audit": "2026-12-22",
+  "osv-scanner": "2026-12-22",
+  "trivy": "2026-12-22"
+ },
  "GHSA-rfgr-cjwv-66j6": {
   "dependency-check": "2026-12-16",
   "grype": "2026-12-17",
@@ -2604,12 +2639,14 @@
  "PYSEC-2026-4404": {
   "grype": "2026-12-18",
   "osv-scanner": "2026-12-12",
-  "pip-audit": "2026-12-12"
+  "pip-audit": "2026-12-12",
+  "trivy": "2026-12-22"
  },
  "PYSEC-2026-4405": {
   "grype": "2026-12-18",
   "osv-scanner": "2026-12-11",
-  "pip-audit": "2026-12-11"
+  "pip-audit": "2026-12-11",
+  "trivy": "2026-12-22"
  },
- "_last_run": "2026-12-21"
+ "_last_run": "2026-12-22"
 }

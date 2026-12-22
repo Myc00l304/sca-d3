@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "packages": 9,
+  "tree": {
+    "debug": "2.6.9",
+    "iconv-lite": "0.4.24",
+    "lodash.merge": "4.6.2",
+    "ms": "2.0.0",
+    "needle": "2.9.1",
+    "probe-image-size": "7.4.0",
+    "safer-buffer": "2.1.2",
+    "sax": "1.8.1",
+    "stream-parser": "0.3.1"
+  }
+}
