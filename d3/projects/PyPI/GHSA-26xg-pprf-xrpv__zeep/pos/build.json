@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "python": "python312",
+  "resolution": "full",
+  "f2": true,
+  "packages": 12,
+  "tree": {
+    "attrs": "26.1.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "idna": "3.22",
+    "isodate": "0.7.2",
+    "lxml": "6.2.1",
+    "platformdirs": "4.16.0",
+    "requests": "2.34.2",
+    "requests-file": "3.0.1",
+    "requests-toolbelt": "1.0.0",
+    "urllib3": "2.8.1",
+    "zeep": "4.3.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "packages": 3,
+  "tree": {
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "vm2": "3.12.0"
+  }
+}

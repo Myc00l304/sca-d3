@@ -37,6 +37,12 @@
   "pip-audit": "2026-11-01",
   "trivy": "2026-11-01"
  },
+ "GHSA-26xg-pprf-xrpv": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "pip-audit": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-2756-j7rr-9464": {
   "dependency-check": "2026-12-08",
   "grype": "2026-12-08",
@@ -352,6 +358,11 @@
   "osv-scanner": "2026-11-20",
   "trivy": "2026-11-20"
  },
+ "GHSA-4cw7-9wf6-5536": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-4fpj-g9jf-9rgg": {
   "grype": "2026-10-21",
   "osv-scanner": "2026-10-21",
@@ -367,6 +378,13 @@
   "grype": "2026-12-20",
   "osv-scanner": "2026-12-20",
   "trivy": "2026-12-20"
+ },
+ "GHSA-4pqj-3c56-5fqq": {
+  "dependency-check": "2026-12-23",
+  "grype": "2026-12-23",
+  "npm-audit": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
  },
  "GHSA-4pxc-9x5p-39fc": {
   "dependency-check": "2026-12-12",
@@ -556,6 +574,13 @@
   "osv-scanner": "2026-12-09",
   "trivy": "2026-12-09"
  },
+ "GHSA-6454-5x88-m6jw": {
+  "dependency-check": "2026-12-23",
+  "grype": "2026-12-23",
+  "npm-audit": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-647v-fx48-f595": {
   "dependency-check": "2026-12-08",
   "grype": "2026-12-08",
@@ -580,6 +605,13 @@
   "osv-scanner": "2026-11-12",
   "pip-audit": "2026-11-12",
   "trivy": "2026-11-12"
+ },
+ "GHSA-6746-99mh-37fc": {
+  "dependency-check": "2026-12-23",
+  "grype": "2026-12-23",
+  "npm-audit": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
  },
  "GHSA-6757-hggm-hp2w": {
   "dependency-check": "2026-10-30",
@@ -688,6 +720,7 @@
   "trivy": "2026-11-17"
  },
  "GHSA-7356-3q55-jvxm": {
+  "grype": "2026-12-23",
   "npm-audit": "2026-12-22",
   "osv-scanner": "2026-12-06",
   "trivy": "2026-12-06"
@@ -1201,11 +1234,20 @@
   "pip-audit": "2026-10-25",
   "trivy": "2026-10-25"
  },
+ "GHSA-cj6c-8r52-wgg4": {
+  "osv-scanner": "2026-12-23"
+ },
  "GHSA-cjhf-76h2-4hwg": {
   "grype": "2026-12-03",
   "osv-scanner": "2026-12-02",
   "pip-audit": "2026-12-02",
   "trivy": "2026-12-02"
+ },
+ "GHSA-cmj4-5g24-pp37": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "pip-audit": "2026-12-23",
+  "trivy": "2026-12-23"
  },
  "GHSA-cp25-j9x5-p5xm": {
   "grype": "2026-11-10",
@@ -1257,6 +1299,13 @@
   "npm-audit": "2026-10-22",
   "osv-scanner": "2026-10-22",
   "trivy": "2026-10-22"
+ },
+ "GHSA-f3h5-h6ch-chp2": {
+  "dependency-check": "2026-12-23",
+  "grype": "2026-12-23",
+  "npm-audit": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
  },
  "GHSA-f42p-ffpq-jh5c": {
   "dependency-check": "2026-12-08",
@@ -1985,6 +2034,12 @@
   "osv-scanner": "2026-12-09",
   "trivy": "2026-12-09"
  },
+ "GHSA-q57w-g8rw-8595": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "pip-audit": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-q686-2qmg-hqc7": {
   "dependency-check": "2026-10-31",
   "grype": "2026-10-29",
@@ -2226,6 +2281,11 @@
   "osv-scanner": "2026-10-21",
   "pip-audit": "2026-10-21",
   "trivy": "2026-10-21"
+ },
+ "GHSA-rv4q-c6mr-wxp7": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
  },
  "GHSA-rvfr-cqwq-rc4j": {
   "dependency-check": "2026-11-19",
@@ -2490,6 +2550,13 @@
   "osv-scanner": "2026-10-21",
   "trivy": "2026-10-21"
  },
+ "GHSA-x439-jhfh-v9x2": {
+  "dependency-check": "2026-12-23",
+  "grype": "2026-12-23",
+  "npm-audit": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-x585-4vv8-2mh2": {
   "grype": "2026-11-14",
   "osv-scanner": "2026-11-13",
@@ -2580,6 +2647,12 @@
   "pip-audit": "2026-10-26",
   "trivy": "2026-10-26"
  },
+ "GHSA-xmww-55xg-h3vc": {
+  "grype": "2026-12-23",
+  "osv-scanner": "2026-12-23",
+  "pip-audit": "2026-12-23",
+  "trivy": "2026-12-23"
+ },
  "GHSA-xqc2-xf4c-x3h3": {
   "dependency-check": "2026-11-13",
   "grype": "2026-11-13",
@@ -2648,5 +2721,5 @@
   "pip-audit": "2026-12-11",
   "trivy": "2026-12-22"
  },
- "_last_run": "2026-12-22"
+ "_last_run": "2026-12-23"
 }
