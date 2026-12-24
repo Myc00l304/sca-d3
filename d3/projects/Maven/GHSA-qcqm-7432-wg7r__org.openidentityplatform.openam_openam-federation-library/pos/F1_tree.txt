@@ -1,0 +1,150 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- org.openidentityplatform.openam:openam-federation-library:jar:16.1.2:compile
+   +- org.openidentityplatform.commons.guice:core:jar:3.1.2:compile
+   |  \- org.slf4j:slf4j-api:jar:2.0.17:compile
+   +- org.openidentityplatform.openam:openam-xacml3-schema:jar:16.1.2:compile
+   |  +- org.glassfish.metro:wsit-impl:jar:3.0.3:compile
+   |  |  +- org.glassfish.metro:wsit-api:jar:3.0.3:compile
+   |  |  +- com.sun.activation:jakarta.activation:jar:2.0.1:compile
+   |  |  +- jakarta.annotation:jakarta.annotation-api:jar:2.0.0:compile
+   |  |  +- jakarta.authentication:jakarta.authentication-api:jar:2.0.0:compile
+   |  |  +- jakarta.jws:jakarta.jws-api:jar:3.0.0:compile
+   |  |  +- com.sun.mail:jakarta.mail:jar:2.0.1:compile
+   |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:2.0.1:compile
+   |  |  +- jakarta.xml.ws:jakarta.xml.ws-api:jar:3.0.1:compile
+   |  |  +- com.sun.xml.ws:rt:jar:3.0.2:compile
+   |  |  |  +- org.glassfish.external:management-api:jar:3.2.3:compile
+   |  |  |  +- org.jvnet.mimepull:mimepull:jar:1.9.15:compile
+   |  |  |  \- com.sun.xml.messaging.saaj:saaj-impl:jar:2.0.1:runtime
+   |  |  +- org.glassfish.gmbal:gmbal:jar:4.0.3:compile
+   |  |  |  +- org.glassfish.pfl:pfl-basic:jar:4.1.2:compile
+   |  |  |  +- org.glassfish.pfl:pfl-tf:jar:4.1.2:compile
+   |  |  |  |  +- org.ow2.asm:asm:jar:9.1:compile
+   |  |  |  |  +- org.glassfish.pfl:pfl-dynamic:jar:4.1.2:compile
+   |  |  |  |  \- org.ow2.asm:asm-util:jar:9.1:compile
+   |  |  |  |     +- org.ow2.asm:asm-tree:jar:9.1:compile
+   |  |  |  |     \- org.ow2.asm:asm-analysis:jar:9.1:compile
+   |  |  |  +- org.glassfish.pfl:pfl-basic-tools:jar:4.1.2:compile
+   |  |  |  \- org.glassfish.pfl:pfl-tf-tools:jar:4.1.2:compile
+   |  |  |     \- org.ow2.asm:asm-commons:jar:7.3.1:compile
+   |  |  +- com.sun.xml.ws:rt-fi:jar:3.0.2:compile
+   |  |  +- com.sun.istack:istack-commons-runtime:jar:4.0.1:compile
+   |  |  +- com.sun.xml.ws:policy:jar:3.0.2:compile
+   |  |  +- com.sun.xml.stream.buffer:streambuffer:jar:2.0.2:compile
+   |  |  +- org.glassfish.jaxb:jaxb-core:jar:3.0.2:compile
+   |  |  +- org.glassfish.jaxb:jaxb-runtime:jar:3.0.2:compile
+   |  |  +- org.glassfish.jaxb:txw2:jar:3.0.2:compile
+   |  |  +- org.jvnet.staxex:stax-ex:jar:2.0.1:compile
+   |  |  +- org.glassfish.ha:ha-api:jar:3.1.13:compile
+   |  |  \- com.sun.xml.fastinfoset:FastInfoset:jar:2.0.0:compile
+   |  +- javax.xml.bind:jaxb-api:jar:2.3.1:compile
+   |  |  \- javax.activation:javax.activation-api:jar:1.2.0:compile
+   |  +- com.sun.xml.bind:jaxb-core:jar:2.3.0.1:compile
+   |  \- com.sun.xml.bind:jaxb-impl:jar:2.3.2:compile
+   +- org.openidentityplatform.openam:openam-saml2-schema:jar:16.1.2:compile
+   |  \- com.sun.xml.bind:jaxb1-impl:jar:2.2.5.1:compile
+   +- org.openidentityplatform.openam:openam-wsfederation-schema:jar:16.1.2:compile
+   +- org.openidentityplatform.openam:openam-liberty-schema:jar:16.1.2:compile
+   |  \- com.sun.msv.datatype.xsd:xsdlib:jar:20060615:compile
+   |     +- isorelax:isorelax:jar:20030108:compile
+   |     \- relaxngDatatype:relaxngDatatype:jar:20020414:compile
+   +- org.openidentityplatform.openam:openam-shared:jar:16.1.2:compile
+   |  +- org.openidentityplatform.openam:openam-audit-context:jar:16.1.2:compile
+   |  +- com.google.inject.extensions:guice-multibindings:jar:4.2.3:compile
+   |  +- org.apache.commons:commons-lang3:jar:3.20.0:compile
+   |  +- org.openidentityplatform.commons.http-framework:core:jar:3.1.2:compile
+   |  |  \- io.swagger:swagger-models:jar:1.6.11:compile
+   |  +- org.openidentityplatform.commons:json-resource-http:jar:3.1.2:compile
+   |  |  +- org.openidentityplatform.commons:json-resource:jar:3.1.2:compile
+   |  |  |  \- org.openidentityplatform.commons:api-descriptor:jar:3.1.2:compile
+   |  |  |     \- com.fasterxml.jackson.module:jackson-module-jsonSchema:jar:2.18.6:compile
+   |  |  |        \- javax.validation:validation-api:jar:1.1.0.Final:compile
+   |  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.6:compile
+   |  |  \- com.fasterxml.jackson.core:jackson-core:jar:2.18.6:compile
+   |  +- org.json:json:jar:20231013:compile
+   |  +- org.openidentityplatform.opendj:opendj-core:jar:5.1.2:compile
+   |  |  +- org.openidentityplatform.commons.i18n-framework:core:jar:3.1.2:compile
+   |  |  +- org.reactivestreams:reactive-streams:jar:1.0.4:compile
+   |  |  +- io.reactivex.rxjava3:rxjava:jar:3.1.10:compile
+   |  |  +- org.openidentityplatform.commons.i18n-framework:slf4j:jar:3.1.2:compile
+   |  |  +- com.io7m.jcip:com.io7m.jcip.annotations:jar:2.0.0:compile
+   |  |  +- org.bouncycastle:bc-fips:jar:2.1.2:compile
+   |  |  +- org.bouncycastle:bctls-fips:jar:2.1.23:compile
+   |  |  |  \- org.bouncycastle:bcutil-fips:jar:2.1.8:compile
+   |  |  \- org.bouncycastle:bcpkix-fips:jar:2.1.11:compile
+   |  +- org.openidentityplatform.opendj:opendj-grizzly:jar:5.1.2:compile
+   |  |  \- org.glassfish.grizzly:grizzly-framework:jar:3.0.1:compile
+   |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.18.6:compile
+   |  +- org.openidentityplatform.commons:util:jar:3.1.2:compile
+   |  |  +- org.mozilla:rhino:jar:1.7.15.1:compile
+   |  |  \- org.mozilla:rhino-engine:jar:1.7.15.1:compile
+   |  +- com.googlecode.java-ipv6:java-ipv6:jar:0.17:compile
+   |  \- joda-time:joda-time:jar:2.10.5:compile
+   +- org.openidentityplatform.openam:openam-ldap-utils:jar:16.1.2:compile
+   +- commons-logging:commons-logging-api:jar:1.1:compile
+   +- javax.xml:jaxrpc-api:jar:1.1:compile
+   +- org.glassfish.jersey.bundles:jaxrs-ri:jar:3.1.10:compile
+   |  +- org.glassfish.jersey.inject:jersey-hk2:jar:3.1.10:compile
+   |  |  +- org.glassfish.hk2:hk2-locator:jar:3.0.6:compile
+   |  |  |  +- org.glassfish.hk2.external:aopalliance-repackaged:jar:3.0.6:compile
+   |  |  |  +- org.glassfish.hk2:hk2-api:jar:3.0.6:compile
+   |  |  |  \- org.glassfish.hk2:hk2-utils:jar:3.0.6:compile
+   |  |  \- org.javassist:javassist:jar:3.30.2-GA:compile
+   |  +- org.glassfish.jersey.core:jersey-common:jar:3.1.10:compile
+   |  |  +- jakarta.ws.rs:jakarta.ws.rs-api:jar:3.1.0:compile
+   |  |  \- org.glassfish.hk2:osgi-resource-locator:jar:1.0.3:compile
+   |  +- org.glassfish.jersey.media:jersey-media-jaxb:jar:3.1.10:compile
+   |  +- org.glassfish.jersey.media:jersey-media-json-binding:jar:3.1.10:compile
+   |  |  +- jakarta.json:jakarta.json-api:jar:2.1.3:compile
+   |  |  +- jakarta.json.bind:jakarta.json.bind-api:jar:3.0.1:compile
+   |  |  +- org.eclipse.parsson:parsson:jar:1.1.7:compile
+   |  |  \- org.eclipse:yasson:jar:3.0.4:compile
+   |  +- org.glassfish.jersey.core:jersey-client:jar:3.1.10:compile
+   |  +- org.glassfish.jersey.core:jersey-server:jar:3.1.10:compile
+   |  |  \- jakarta.validation:jakarta.validation-api:jar:3.0.2:compile
+   |  +- org.glassfish.jersey.containers:jersey-container-servlet-core:jar:3.1.10:compile
+   |  +- org.glassfish.jersey.containers:jersey-container-servlet:jar:3.1.10:compile
+   |  +- org.glassfish.jersey.media:jersey-media-sse:jar:3.1.10:compile
+   |  \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2:compile
+   |     \- jakarta.activation:jakarta.activation-api:jar:2.1.3:compile
+   +- org.owasp.esapi:esapi:jar:jakarta:2.7.0.0:compile
+   |  +- xom:xom:jar:1.3.9:compile
+   |  +- commons-configuration:commons-configuration:jar:1.10:compile
+   |  +- commons-lang:commons-lang:jar:2.6:compile
+   |  +- commons-fileupload:commons-fileupload:jar:1.6.0:compile
+   |  +- org.apache.commons:commons-collections4:jar:4.5.0-M2:compile
+   |  +- org.apache-extras.beanshell:bsh:jar:2.0b6:compile
+   |  +- org.owasp.antisamy:antisamy:jar:1.7.8:compile
+   |  |  +- commons-io:commons-io:jar:2.19.0:compile
+   |  |  +- org.apache.httpcomponents.client5:httpclient5:jar:5.4.4:compile
+   |  |  |  \- org.apache.httpcomponents.core5:httpcore5-h2:jar:5.3.4:compile
+   |  |  +- org.apache.httpcomponents.core5:httpcore5:jar:5.3.4:compile
+   |  |  +- org.apache.xmlgraphics:batik-css:jar:1.19:compile
+   |  |  |  +- org.apache.xmlgraphics:batik-shared-resources:jar:1.19:compile
+   |  |  |  +- org.apache.xmlgraphics:batik-util:jar:1.19:compile
+   |  |  |  |  +- org.apache.xmlgraphics:batik-constants:jar:1.19:compile
+   |  |  |  |  \- org.apache.xmlgraphics:batik-i18n:jar:1.19:compile
+   |  |  |  \- org.apache.xmlgraphics:xmlgraphics-commons:jar:2.11:compile
+   |  |  +- org.htmlunit:neko-htmlunit:jar:4.11.0:compile
+   |  |  +- xerces:xercesImpl:jar:2.12.2:compile
+   |  |  \- xml-apis:xml-apis-ext:jar:1.3.04:compile
+   |  \- xml-apis:xml-apis:jar:1.4.01:compile
+   +- org.openidentityplatform.openam.jakarta:jaxrpc-impl:jar:16.1.2:compile
+   +- org.openidentityplatform.openam:openam-idpdiscovery:jar:16.1.2:compile
+   +- com.google.inject:guice:jar:7.0.0:compile
+   |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:compile
+   |  \- aopalliance:aopalliance:jar:1.0:compile
+   +- org.openidentityplatform.openam:openam-certs:jar:16.1.2:compile
+   +- com.google.guava:guava:jar:33.4.8-jre:compile
+   |  +- com.google.guava:failureaccess:jar:1.0.3:compile
+   |  +- org.jspecify:jspecify:jar:1.0.0:compile
+   |  \- com.google.errorprone:error_prone_annotations:jar:2.36.0:compile
+   +- org.openidentityplatform.openam:openam-audit-core:jar:16.1.2:compile
+   |  +- org.openidentityplatform.openam:openam-i18n:jar:16.1.2:compile
+   |  +- org.openidentityplatform.commons.audit:core:jar:3.1.2:compile
+   |  |  \- org.openidentityplatform.commons:security:jar:3.1.2:compile
+   |  \- com.google.inject.extensions:guice-assistedinject:jar:7.0.0:compile
+   \- org.apache.santuario:xmlsec:jar:3.0.4:compile
+      +- commons-codec:commons-codec:jar:1.16.1:compile
+      \- com.fasterxml.woodstox:woodstox-core:jar:6.5.1:runtime
+         \- org.codehaus.woodstox:stax2-api:jar:4.2.1:runtime

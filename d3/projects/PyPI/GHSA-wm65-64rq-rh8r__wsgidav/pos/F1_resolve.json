@@ -1,0 +1,514 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/54/00/8919618436890721633dd9f1ad39dbf0e060918d6b8e021a840b0a4ce176/wsgidav-4.3.4-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=7c3d0614d9603ad33066b02254f0597922497aaa21823e1e3f77ba88fb11d529",
+          "hashes": {
+            "sha256": "7c3d0614d9603ad33066b02254f0597922497aaa21823e1e3f77ba88fb11d529"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "wsgidav",
+        "version": "4.3.4",
+        "summary": "Generic and extendable WebDAV server based on WSGI",
+        "description": "# ![logo](https://raw.githubusercontent.com/mar10/wsgidav/master/docs/source/logo.png) WsgiDAV\r\n\r\n[![Tests](https://github.com/mar10/wsgidav/actions/workflows/tests.yml/badge.svg)](https://github.com/mar10/wsgidav/actions/workflows/tests.yml)\r\n[![Latest Version](https://img.shields.io/pypi/v/wsgidav.svg)](https://pypi.python.org/pypi/WsgiDAV/)\r\n[![License](https://img.shields.io/pypi/l/wsgidav.svg)](https://github.com/mar10/wsgidav/blob/master/LICENSE)\r\n[![Documentation Status](https://readthedocs.org/projects/wsgidav/badge/?version=latest)](http://wsgidav.readthedocs.io/)\r\n[![codecov](https://codecov.io/gh/mar10/wsgidav/graph/badge.svg?token=0hNADSIxDz)](https://codecov.io/gh/mar10/wsgidav)\r\n[![Released with: Yabs](https://img.shields.io/badge/released%20with-yabs-yellowgreen)](https://github.com/mar10/yabs)\r\n[![Downloads](https://img.shields.io/pypi/dm/wsgidav.svg)](https://pypi.python.org/pypi/WsgiDAV/)\r\n\r\n<!-- [![StackOverflow: WsgiDAV](https://img.shields.io/badge/StackOverflow-WsgiDAV-blue.svg)](https://stackoverflow.com/questions/tagged/WsgiDAV) -->\r\n<!-- [![Edit online in vscode.dev](https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20Visual%20Studio%20Code&labelColor=2c2c32&color=007acc&logoColor=007acc) ](https://vscode.dev/github/mar10/wsgidav) -->\r\n\r\nA generic and extendable [WebDAV](http://www.ietf.org/rfc/rfc4918.txt) server\r\nwritten in Python and based on [WSGI](http://www.python.org/dev/peps/pep-3333/).\r\n\r\nMain features:\r\n\r\n- WsgiDAV is a stand-alone WebDAV server with SSL support, that can be\r\n  installed and run as Python command line script on Linux, OSX, and Windows:<br>\r\n\r\n  ```log\r\n  $ pip install wsgidav cheroot\r\n  $ wsgidav --host=0.0.0.0 --port=80 --root=/tmp --auth=anonymous\r\n  Running without configuration file.\r\n  10:54:16.597 - INFO    : WsgiDAV/4.0.0-a1 Python/3.9.1 macOS-12.0.1-x86_64-i386-64bit\r\n  10:54:16.598 - INFO    : Registered DAV providers by route:\r\n  10:54:16.598 - INFO    :   - '/:dir_browser': FilesystemProvider for path '/Users/martin/prj/git/wsgidav/wsgidav/dir_browser/htdocs' (Read-Only) (anonymous)\r\n  10:54:16.599 - INFO    :   - '/': FilesystemProvider for path '/tmp' (Read-Write) (anonymous)\r\n  10:54:16.599 - WARNING : Basic authentication is enabled: It is highly recommended to enable SSL.\r\n  10:54:16.599 - WARNING : Share '/' will allow anonymous write access.\r\n  10:54:16.813 - INFO    : Running WsgiDAV/4.0.0-a1 Cheroot/8.5.2 Python 3.9.1\r\n  10:54:16.813 - INFO    : Serving on http://0.0.0.0:80 ...\r\n  ```\r\n\r\n  Run `wsgidav --help` for a list of available options.<br>\r\n\r\n- The [python-pam](https://github.com/FirefighterBlu3/python-pam) library is\r\n  needed as extra requirement if pam-login authentication is used on Linux\r\n  or OSX:\r\n\r\n  ```bash\r\n  $ pip install wsgidav[pam]\r\n  $ wsgidav --host=0.0.0.0 --port=8080 --root=/tmp --auth=pam-login\r\n  ```\r\n\r\n- Windows users may prefer the\r\n  [MSI Installer](https://github.com/mar10/wsgidav/releases/latest)\r\n  (see <kbd>Assets</kbd> section), or use _winget_:\r\n\r\n  ```ps1\r\n  > winget install wsgidav\r\n  ```\r\n\r\n- Use with [Docker](https://hub.docker.com/r/mar10/wsgidav/): <br>\r\n  An experimental Docker image that exposes a local directory using WebDAV\r\n  is available here:\r\n\r\n  ```bash\r\n  $ docker pull mar10/wsgidav\r\n  $ docker run --rm -it -p <PORT>:8080 -v <ROOT_FOLDER>:/var/wsgidav-root mar10/wsgidav\r\n  ```\r\n\r\n  for example::\r\n\r\n  ```bash\r\n  $ docker run --rm -it -p 8080:8080 -v /tmp:/var/wsgidav-root mar10/wsgidav\r\n  ```\r\n\r\n- WebDAV is a superset of HTTP, so WsgiDAV is also a performant, multi-threaded\r\n  web server with SSL support.\r\n\r\n- WsgiDAV is also a Python library that implements the WSGI protocol and can\r\n  be run behind any WSGI compliant web server.<br>\r\n\r\n- WsgiDAV is implemented as a configurable stack of WSGI middleware\r\n  applications.<br>\r\n  Its open architecture allows to extend the functionality and integrate\r\n  WebDAV services into your project.<br>\r\n  Typical use cases are:\r\n  - Expose data structures as virtual, editable file systems.\r\n  - Allow online editing of MS Office documents.\r\n\r\n## Status\r\n\r\n[![Latest Version](https://img.shields.io/pypi/v/wsgidav.svg)](https://pypi.python.org/pypi/WsgiDAV/)\r\nSee the ([change log](https://github.com/mar10/wsgidav/blob/master/CHANGELOG.md)) for details.\r\n\r\n**Note:** Release 4.0 introduces some refactorings and breaking changes.<br>\r\nSee the ([change log](https://github.com/mar10/wsgidav/blob/master/CHANGELOG.md)) for details.\r\n\r\n## More info\r\n\r\n- [Read The Docs](http://wsgidav.rtfd.org) for details.\r\n- [Discussion Group](https://github.com/mar10/wsgidav/discussions)\r\n- [Stackoverflow](http://stackoverflow.com/questions/tagged/wsgidav)\r\n\r\n## Credits\r\n\r\nContributors:\r\n\r\n- WsgiDAV is a [refactored version](https://github.com/mar10/wsgidav/blob/master/docs/source/changelog04.md)\r\n  of [PyFileServer 0.2](https://github.com/cwho/pyfileserver),\r\n  Copyright (c) 2005 Ho Chun Wei.<br>\r\n  Chun gave his approval to change the license from LGPL to MIT-License for\r\n  this project.\r\n- <https://github.com/mar10/wsgidav/contributors>\r\n- Markus Majer for providing the logo (a mixture of the international\r\n  maritime signal flag for 'W (Whiskey)' and a dove.)\r\n\r\nAny kind of feedback is very welcome!<br>\r\nHave fun :-)<br>\r\nMartin\r\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "web",
+          "wsgi",
+          "webdav",
+          "application",
+          "server"
+        ],
+        "home_page": "https://github.com/mar10/wsgidav",
+        "author": "Martin Wendt",
+        "author_email": "wsgidav@wwwendt.de",
+        "maintainer": "Martin Wendt",
+        "maintainer_email": "wsgidav@wwwendt.de",
+        "license": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Console",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Information Technology",
+          "Intended Audience :: System Administrators",
+          "License :: OSI Approved :: MIT License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Topic :: Internet :: WWW/HTTP",
+          "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Internet :: WWW/HTTP :: WSGI",
+          "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+          "Topic :: Internet :: WWW/HTTP :: WSGI :: Server",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "requires_dist": [
+          "defusedxml",
+          "Jinja2",
+          "json5",
+          "PyYAML",
+          "passlib",
+          "bcrypt<5,>=4.0",
+          "python-pam; extra == \"pam\""
+        ],
+        "project_url": [
+          "Bug Tracker, https://github.com/mar10/wsgidav/issues",
+          "Source Code, https://github.com/mar10/wsgidav",
+          "Documentation, https://wsgidav.readthedocs.io",
+          "Download, https://github.com/mar10/wsgidav/releases/latest",
+          "Discussions, https://github.com/mar10/wsgidav/discussions"
+        ],
+        "provides_extra": [
+          "pam"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/dc/7f/1e36379e169a7df3a14a1c160a49b7b918600a6008de43ff20d479e6f4b5/bcrypt-4.3.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=531457e5c839d8caea9b589a1bcfe3756b0547d7814e9ce3d437f17da75c32b0",
+          "hashes": {
+            "sha256": "531457e5c839d8caea9b589a1bcfe3756b0547d7814e9ce3d437f17da75c32b0"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.2",
+        "name": "bcrypt",
+        "version": "4.3.0",
+        "summary": "Modern password hashing for your software and your servers",
+        "description": "bcrypt\n======\n\n.. image:: https://img.shields.io/pypi/v/bcrypt.svg\n    :target: https://pypi.org/project/bcrypt/\n    :alt: Latest Version\n\n.. image:: https://github.com/pyca/bcrypt/workflows/CI/badge.svg?branch=main\n    :target: https://github.com/pyca/bcrypt/actions?query=workflow%3ACI+branch%3Amain\n\nAcceptable password hashing for your software and your servers (but you should\nreally use argon2id or scrypt)\n\n\nInstallation\n============\n\nTo install bcrypt, simply:\n\n.. code:: console\n\n    $ pip install bcrypt\n\nNote that bcrypt should build very easily on Linux provided you have a C\ncompiler and a Rust compiler (the minimum supported Rust version is 1.56.0).\n\nFor Debian and Ubuntu, the following command will ensure that the required dependencies are installed:\n\n.. code:: console\n\n    $ sudo apt-get install build-essential cargo\n\nFor Fedora and RHEL-derivatives, the following command will ensure that the required dependencies are installed:\n\n.. code:: console\n\n    $ sudo yum install gcc cargo\n\nFor Alpine, the following command will ensure that the required dependencies are installed:\n\n.. code:: console\n\n    $ apk add --update musl-dev gcc cargo\n\n\nAlternatives\n============\n\nWhile bcrypt remains an acceptable choice for password storage, depending on your specific use case you may also want to consider using scrypt (either via `standard library`_ or `cryptography`_) or argon2id via `argon2_cffi`_.\n\nChangelog\n=========\n\nUnreleased\n----------\n\n* Dropped support for Python 3.7.\n* We now support free-threaded Python 3.13.\n* We now support PyPy 3.11.\n* We now publish wheels for free-threaded Python 3.13, for PyPy 3.11 on\n  ``manylinux``, and for ARMv7l on ``manylinux``.\n\n4.2.1\n-----\n\n* Bump Rust dependency versions - this should resolve crashes on Python 3.13\n  free-threaded builds.\n* We no longer build ``manylinux`` wheels for PyPy 3.9.\n\n4.2.0\n-----\n\n* Bump Rust dependency versions\n* Removed the ``BCRYPT_ALLOW_RUST_163`` environment variable.\n\n4.1.3\n-----\n\n* Bump Rust dependency versions\n\n4.1.2\n-----\n\n* Publish both ``py37`` and ``py39`` wheels. This should resolve some errors\n  relating to initializing a module multiple times per process.\n\n4.1.1\n-----\n\n* Fixed the type signature on the ``kdf`` method.\n* Fixed packaging bug on Windows.\n* Fixed incompatibility with passlib package detection assumptions.\n\n4.1.0\n-----\n\n* Dropped support for Python 3.6.\n* Bumped MSRV to 1.64. (Note: Rust 1.63 can be used by setting the ``BCRYPT_ALLOW_RUST_163`` environment variable)\n\n4.0.1\n-----\n\n* We now build PyPy ``manylinux`` wheels.\n* Fixed a bug where passing an invalid ``salt`` to ``checkpw`` could result in\n  a ``pyo3_runtime.PanicException``. It now correctly raises a ``ValueError``.\n\n4.0.0\n-----\n\n* ``bcrypt`` is now implemented in Rust. Users building from source will need\n  to have a Rust compiler available. Nothing will change for users downloading\n  wheels.\n* We no longer ship ``manylinux2010`` wheels. Users should upgrade to the latest\n  ``pip`` to ensure this doesn’t cause issues downloading wheels on their\n  platform. We now ship ``manylinux_2_28`` wheels for users on new enough platforms.\n* ``NUL`` bytes are now allowed in inputs.\n\n\n3.2.2\n-----\n\n* Fixed packaging of ``py.typed`` files in wheels so that ``mypy`` works.\n\n3.2.1\n-----\n\n* Added support for compilation on z/OS\n* The next release of ``bcrypt`` with be 4.0 and it will require Rust at\n  compile time, for users building from source. There will be no additional\n  requirement for users who are installing from wheels. Users on most\n  platforms will be able to obtain a wheel by making sure they have an up to\n  date ``pip``. The minimum supported Rust version will be 1.56.0.\n* This will be the final release for which we ship ``manylinux2010`` wheels.\n  Going forward the minimum supported manylinux ABI for our wheels will be\n  ``manylinux2014``. The vast majority of users will continue to receive\n  ``manylinux`` wheels provided they have an up to date ``pip``.\n\n\n3.2.0\n-----\n\n* Added typehints for library functions.\n* Dropped support for Python versions less than 3.6 (2.7, 3.4, 3.5).\n* Shipped ``abi3`` Windows wheels (requires pip >= 20).\n\n3.1.7\n-----\n\n* Set a ``setuptools`` lower bound for PEP517 wheel building.\n* We no longer distribute 32-bit ``manylinux1`` wheels. Continuing to produce\n  them was a maintenance burden.\n\n3.1.6\n-----\n\n* Added support for compilation on Haiku.\n\n3.1.5\n-----\n\n* Added support for compilation on AIX.\n* Dropped Python 2.6 and 3.3 support.\n* Switched to using ``abi3`` wheels for Python 3. If you are not getting a\n  wheel on a compatible platform please upgrade your ``pip`` version.\n\n3.1.4\n-----\n\n* Fixed compilation with mingw and on illumos.\n\n3.1.3\n-----\n* Fixed a compilation issue on Solaris.\n* Added a warning when using too few rounds with ``kdf``.\n\n3.1.2\n-----\n* Fixed a compile issue affecting big endian platforms.\n* Fixed invalid escape sequence warnings on Python 3.6.\n* Fixed building in non-UTF8 environments on Python 2.\n\n3.1.1\n-----\n* Resolved a ``UserWarning`` when used with ``cffi`` 1.8.3.\n\n3.1.0\n-----\n* Added support for ``checkpw``, a convenience method for verifying a password.\n* Ensure that you get a ``$2y$`` hash when you input a ``$2y$`` salt.\n* Fixed a regression where ``$2a`` hashes were vulnerable to a wraparound bug.\n* Fixed compilation under Alpine Linux.\n\n3.0.0\n-----\n* Switched the C backend to code obtained from the OpenBSD project rather than\n  openwall.\n* Added support for ``bcrypt_pbkdf`` via the ``kdf`` function.\n\n2.0.0\n-----\n* Added support for an adjustible prefix when calling ``gensalt``.\n* Switched to CFFI 1.0+\n\nUsage\n-----\n\nPassword Hashing\n~~~~~~~~~~~~~~~~\n\nHashing and then later checking that a password matches the previous hashed\npassword is very simple:\n\n.. code:: pycon\n\n    >>> import bcrypt\n    >>> password = b\"super secret password\"\n    >>> # Hash a password for the first time, with a randomly-generated salt\n    >>> hashed = bcrypt.hashpw(password, bcrypt.gensalt())\n    >>> # Check that an unhashed password matches one that has previously been\n    >>> # hashed\n    >>> if bcrypt.checkpw(password, hashed):\n    ...     print(\"It Matches!\")\n    ... else:\n    ...     print(\"It Does not Match :(\")\n\nKDF\n~~~\n\nAs of 3.0.0 ``bcrypt`` now offers a ``kdf`` function which does ``bcrypt_pbkdf``.\nThis KDF is used in OpenSSH's newer encrypted private key format.\n\n.. code:: pycon\n\n    >>> import bcrypt\n    >>> key = bcrypt.kdf(\n    ...     password=b'password',\n    ...     salt=b'salt',\n    ...     desired_key_bytes=32,\n    ...     rounds=100)\n\n\nAdjustable Work Factor\n~~~~~~~~~~~~~~~~~~~~~~\nOne of bcrypt's features is an adjustable logarithmic work factor. To adjust\nthe work factor merely pass the desired number of rounds to\n``bcrypt.gensalt(rounds=12)`` which defaults to 12):\n\n.. code:: pycon\n\n    >>> import bcrypt\n    >>> password = b\"super secret password\"\n    >>> # Hash a password for the first time, with a certain number of rounds\n    >>> hashed = bcrypt.hashpw(password, bcrypt.gensalt(14))\n    >>> # Check that a unhashed password matches one that has previously been\n    >>> #   hashed\n    >>> if bcrypt.checkpw(password, hashed):\n    ...     print(\"It Matches!\")\n    ... else:\n    ...     print(\"It Does not Match :(\")\n\n\nAdjustable Prefix\n~~~~~~~~~~~~~~~~~\n\nAnother one of bcrypt's features is an adjustable prefix to let you define what\nlibraries you'll remain compatible with. To adjust this, pass either ``2a`` or\n``2b`` (the default) to ``bcrypt.gensalt(prefix=b\"2b\")`` as a bytes object.\n\nAs of 3.0.0 the ``$2y$`` prefix is still supported in ``hashpw`` but deprecated.\n\nMaximum Password Length\n~~~~~~~~~~~~~~~~~~~~~~~\n\nThe bcrypt algorithm only handles passwords up to 72 characters, any characters\nbeyond that are ignored. To work around this, a common approach is to hash a\npassword with a cryptographic hash (such as ``sha256``) and then base64\nencode it to prevent NULL byte problems before hashing the result with\n``bcrypt``:\n\n.. code:: pycon\n\n    >>> password = b\"an incredibly long password\" * 10\n    >>> hashed = bcrypt.hashpw(\n    ...     base64.b64encode(hashlib.sha256(password).digest()),\n    ...     bcrypt.gensalt()\n    ... )\n\nCompatibility\n-------------\n\nThis library should be compatible with py-bcrypt and it will run on Python\n3.8+ (including free-threaded builds), and PyPy 3.\n\nSecurity\n--------\n\n``bcrypt`` follows the `same security policy as cryptography`_, if you\nidentify a vulnerability, we ask you to contact us privately.\n\n.. _`same security policy as cryptography`: https://cryptography.io/en/latest/security.html\n.. _`standard library`: https://docs.python.org/3/library/hashlib.html#hashlib.scrypt\n.. _`argon2_cffi`: https://argon2-cffi.readthedocs.io\n.. _`cryptography`: https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/#cryptography.hazmat.primitives.kdf.scrypt.Scrypt\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "The Python Cryptographic Authority developers <cryptography-dev@python.org>",
+        "license": "Apache-2.0",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "License :: OSI Approved :: Apache Software License",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13"
+        ],
+        "requires_dist": [
+          "pytest!=3.3.0,>=3.2.1; extra == \"tests\"",
+          "mypy; extra == \"typecheck\""
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "homepage, https://github.com/pyca/bcrypt/"
+        ],
+        "provides_extra": [
+          "tests",
+          "typecheck"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+          "hashes": {
+            "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "defusedxml",
+        "version": "0.7.1",
+        "platform": [
+          "all"
+        ],
+        "summary": "XML bomb protection for Python stdlib modules",
+        "description": "===================================================\ndefusedxml -- defusing XML bombs and other exploits\n===================================================\n\n.. image:: https://img.shields.io/pypi/v/defusedxml.svg\n    :target: https://pypi.org/project/defusedxml/\n    :alt: Latest Version\n\n.. image:: https://img.shields.io/pypi/pyversions/defusedxml.svg\n    :target: https://pypi.org/project/defusedxml/\n    :alt: Supported Python versions\n\n.. image:: https://travis-ci.org/tiran/defusedxml.svg?branch=master\n    :target: https://travis-ci.org/tiran/defusedxml\n    :alt: Travis CI\n\n.. image:: https://codecov.io/github/tiran/defusedxml/coverage.svg?branch=master\n    :target: https://codecov.io/github/tiran/defusedxml?branch=master\n    :alt: codecov\n\n.. image:: https://img.shields.io/pypi/dm/defusedxml.svg\n    :target: https://pypistats.org/packages/defusedxml\n    :alt: PyPI downloads\n\n.. image:: https://img.shields.io/badge/code%20style-black-000000.svg\n    :target: https://github.com/psf/black\n    :alt: Code style: black\n\n..\n\n    \"It's just XML, what could probably go wrong?\"\n\nChristian Heimes <christian@python.org>\n\nSynopsis\n========\n\nThe results of an attack on a vulnerable XML library can be fairly dramatic.\nWith just a few hundred **Bytes** of XML data an attacker can occupy several\n**Gigabytes** of memory within **seconds**. An attacker can also keep\nCPUs busy for a long time with a small to medium size request. Under some\ncircumstances it is even possible to access local files on your\nserver, to circumvent a firewall, or to abuse services to rebound attacks to\nthird parties.\n\nThe attacks use and abuse less common features of XML and its parsers. The\nmajority of developers are unacquainted with features such as processing\ninstructions and entity expansions that XML inherited from SGML. At best\nthey know about ``<!DOCTYPE>`` from experience with HTML but they are not\naware that a document type definition (DTD) can generate an HTTP request\nor load a file from the file system.\n\nNone of the issues is new. They have been known for a long time. Billion\nlaughs was first reported in 2003. Nevertheless some XML libraries and\napplications are still vulnerable and even heavy users of XML are\nsurprised by these features. It's hard to say whom to blame for the\nsituation. It's too short sighted to shift all blame on XML parsers and\nXML libraries for using insecure default settings. After all they\nproperly implement XML specifications. Application developers must not rely\nthat a library is always configured for security and potential harmful data\nby default.\n\n\n.. contents:: Table of Contents\n   :depth: 2\n\n\nAttack vectors\n==============\n\nbillion laughs / exponential entity expansion\n---------------------------------------------\n\nThe `Billion Laughs`_ attack -- also known as exponential entity expansion --\nuses multiple levels of nested entities. The original example uses 9 levels\nof 10 expansions in each level to expand the string ``lol`` to a string of\n3 * 10 :sup:`9` bytes, hence the name \"billion laughs\". The resulting string\noccupies 3 GB (2.79 GiB) of memory; intermediate strings require additional\nmemory. Because most parsers don't cache the intermediate step for every\nexpansion it is repeated over and over again. It increases the CPU load even\nmore.\n\nAn XML document of just a few hundred bytes can disrupt all services on a\nmachine within seconds.\n\nExample XML::\n\n    <!DOCTYPE xmlbomb [\n    <!ENTITY a \"1234567890\" >\n    <!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;\">\n    <!ENTITY c \"&b;&b;&b;&b;&b;&b;&b;&b;\">\n    <!ENTITY d \"&c;&c;&c;&c;&c;&c;&c;&c;\">\n    ]>\n    <bomb>&d;</bomb>\n\n\nquadratic blowup entity expansion\n---------------------------------\n\nA quadratic blowup attack is similar to a `Billion Laughs`_ attack; it abuses\nentity expansion, too. Instead of nested entities it repeats one large entity\nwith a couple of thousand chars over and over again. The attack isn't as\nefficient as the exponential case but it avoids triggering countermeasures of\nparsers against heavily nested entities. Some parsers limit the depth and\nbreadth of a single entity but not the total amount of expanded text\nthroughout an entire XML document.\n\nA medium-sized XML document with a couple of hundred kilobytes can require a\ncouple of hundred MB to several GB of memory. When the attack is combined\nwith some level of nested expansion an attacker is able to achieve a higher\nratio of success.\n\n::\n\n    <!DOCTYPE bomb [\n    <!ENTITY a \"xxxxxxx... a couple of ten thousand chars\">\n    ]>\n    <bomb>&a;&a;&a;... repeat</bomb>\n\n\nexternal entity expansion (remote)\n----------------------------------\n\nEntity declarations can contain more than just text for replacement. They can\nalso point to external resources by public identifiers or system identifiers.\nSystem identifiers are standard URIs. When the URI is a URL (e.g. a\n``http://`` locator) some parsers download the resource from the remote\nlocation and embed them into the XML document verbatim.\n\nSimple example of a parsed external entity::\n\n    <!DOCTYPE external [\n    <!ENTITY ee SYSTEM \"http://www.python.org/some.xml\">\n    ]>\n    <root>&ee;</root>\n\nThe case of parsed external entities works only for valid XML content. The\nXML standard also supports unparsed external entities with a\n``NData declaration``.\n\nExternal entity expansion opens the door to plenty of exploits. An attacker\ncan abuse a vulnerable XML library and application to rebound and forward\nnetwork requests with the IP address of the server. It highly depends\non the parser and the application what kind of exploit is possible. For\nexample:\n\n* An attacker can circumvent firewalls and gain access to restricted\n  resources as all the requests are made from an internal and trustworthy\n  IP address, not from the outside.\n* An attacker can abuse a service to attack, spy on or DoS your servers but\n  also third party services. The attack is disguised with the IP address of\n  the server and the attacker is able to utilize the high bandwidth of a big\n  machine.\n* An attacker can exhaust additional resources on the machine, e.g. with\n  requests to a service that doesn't respond or responds with very large\n  files.\n* An attacker may gain knowledge, when, how often and from which IP address\n  an XML document is accessed.\n* An attacker could send mail from inside your network if the URL handler\n  supports ``smtp://`` URIs.\n\n\nexternal entity expansion (local file)\n--------------------------------------\n\nExternal entities with references to local files are a sub-case of external\nentity expansion. It's listed as an extra attack because it deserves extra\nattention. Some XML libraries such as lxml disable network access by default\nbut still allow entity expansion with local file access by default. Local\nfiles are either referenced with a ``file://`` URL or by a file path (either\nrelative or absolute).\n\nAn attacker may be able to access and download all files that can be read by\nthe application process. This may include critical configuration files, too.\n\n::\n\n    <!DOCTYPE external [\n    <!ENTITY ee SYSTEM \"file:///PATH/TO/simple.xml\">\n    ]>\n    <root>&ee;</root>\n\n\nDTD retrieval\n-------------\n\nThis case is similar to external entity expansion, too. Some XML libraries\nlike Python's xml.dom.pulldom retrieve document type definitions from remote\nor local locations. Several attack scenarios from the external entity case\napply to this issue as well.\n\n::\n\n    <?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n      \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n    <html>\n        <head/>\n        <body>text</body>\n    </html>\n\n\nPython XML Libraries\n====================\n\n.. csv-table:: vulnerabilities and features\n   :header: \"kind\", \"sax\", \"etree\", \"minidom\", \"pulldom\", \"xmlrpc\", \"lxml\", \"genshi\"\n   :widths: 24, 7, 8, 8, 7, 8, 8, 8\n   :stub-columns: 0\n\n   \"billion laughs\", \"**True**\", \"**True**\", \"**True**\", \"**True**\", \"**True**\", \"False (1)\", \"False (5)\"\n   \"quadratic blowup\", \"**True**\", \"**True**\", \"**True**\", \"**True**\", \"**True**\", \"**True**\", \"False (5)\"\n   \"external entity expansion (remote)\", \"**True**\", \"False (3)\", \"False (4)\", \"**True**\", \"false\", \"False (1)\", \"False (5)\"\n   \"external entity expansion (local file)\", \"**True**\", \"False (3)\", \"False (4)\", \"**True**\", \"false\", \"**True**\", \"False (5)\"\n   \"DTD retrieval\", \"**True**\", \"False\", \"False\", \"**True**\", \"false\", \"False (1)\", \"False\"\n   \"gzip bomb\", \"False\", \"False\", \"False\", \"False\", \"**True**\", \"**partly** (2)\", \"False\"\n   \"xpath support (7)\", \"False\", \"False\", \"False\", \"False\", \"False\", \"**True**\", \"False\"\n   \"xsl(t) support (7)\", \"False\", \"False\", \"False\", \"False\", \"False\", \"**True**\", \"False\"\n   \"xinclude support (7)\", \"False\", \"**True** (6)\", \"False\", \"False\", \"False\", \"**True** (6)\", \"**True**\"\n   \"C library\", \"expat\", \"expat\", \"expat\", \"expat\", \"expat\", \"libxml2\", \"expat\"\n\n1. Lxml is protected against billion laughs attacks and doesn't do network\n   lookups by default.\n2. libxml2 and lxml are not directly vulnerable to gzip decompression bombs\n   but they don't protect you against them either.\n3. xml.etree doesn't expand entities and raises a ParserError when an entity\n   occurs.\n4. minidom doesn't expand entities and simply returns the unexpanded entity\n   verbatim.\n5. genshi.input of genshi 0.6 doesn't support entity expansion and raises a\n   ParserError when an entity occurs.\n6. Library has (limited) XInclude support but requires an additional step to\n   process inclusion.\n7. These are features but they may introduce exploitable holes, see\n   `Other things to consider`_\n\n\nSettings in standard library\n----------------------------\n\n\nxml.sax.handler Features\n........................\n\nfeature_external_ges (http://xml.org/sax/features/external-general-entities)\n  disables external entity expansion\n\nfeature_external_pes (http://xml.org/sax/features/external-parameter-entities)\n  the option is ignored and doesn't modify any functionality\n\nDOM xml.dom.xmlbuilder.Options\n..............................\n\nexternal_parameter_entities\n  ignored\n\nexternal_general_entities\n  ignored\n\nexternal_dtd_subset\n  ignored\n\nentities\n  unsure\n\n\ndefusedxml\n==========\n\nThe `defusedxml package`_ (`defusedxml on PyPI`_)\ncontains several Python-only workarounds and fixes\nfor denial of service and other vulnerabilities in Python's XML libraries.\nIn order to benefit from the protection you just have to import and use the\nlisted functions / classes from the right defusedxml module instead of the\noriginal module. Merely `defusedxml.xmlrpc`_ is implemented as monkey patch.\n\nInstead of::\n\n   >>> from xml.etree.ElementTree import parse\n   >>> et = parse(xmlfile)\n\nalter code to::\n\n   >>> from defusedxml.ElementTree import parse\n   >>> et = parse(xmlfile)\n\nAdditionally the package has an **untested** function to monkey patch\nall stdlib modules with ``defusedxml.defuse_stdlib()``.\n\nAll functions and parser classes accept three additional keyword arguments.\nThey return either the same objects as the original functions or compatible\nsubclasses.\n\nforbid_dtd (default: False)\n  disallow XML with a ``<!DOCTYPE>`` processing instruction and raise a\n  *DTDForbidden* exception when a DTD processing instruction is found.\n\nforbid_entities (default: True)\n  disallow XML with ``<!ENTITY>`` declarations inside the DTD and raise an\n  *EntitiesForbidden* exception when an entity is declared.\n\nforbid_external (default: True)\n  disallow any access to remote or local resources in external entities\n  or DTD and raising an *ExternalReferenceForbidden* exception when a DTD\n  or entity references an external resource.\n\n\ndefusedxml (package)\n--------------------\n\nDefusedXmlException, DTDForbidden, EntitiesForbidden,\nExternalReferenceForbidden, NotSupportedError\n\ndefuse_stdlib() (*experimental*)\n\n\ndefusedxml.cElementTree\n-----------------------\n\n**NOTE** ``defusedxml.cElementTree`` is deprecated and will be removed in a\nfuture release. Import from ``defusedxml.ElementTree`` instead.\n\nparse(), iterparse(), fromstring(), XMLParser\n\n\ndefusedxml.ElementTree\n-----------------------\n\nparse(), iterparse(), fromstring(), XMLParser\n\n\ndefusedxml.expatreader\n----------------------\n\ncreate_parser(), DefusedExpatParser\n\n\ndefusedxml.sax\n--------------\n\nparse(), parseString(), make_parser()\n\n\ndefusedxml.expatbuilder\n-----------------------\n\nparse(), parseString(), DefusedExpatBuilder, DefusedExpatBuilderNS\n\n\ndefusedxml.minidom\n------------------\n\nparse(), parseString()\n\n\ndefusedxml.pulldom\n------------------\n\nparse(), parseString()\n\n\ndefusedxml.xmlrpc\n-----------------\n\nThe fix is implemented as monkey patch for the stdlib's xmlrpc package (3.x)\nor xmlrpclib module (2.x). The function `monkey_patch()` enables the fixes,\n`unmonkey_patch()` removes the patch and puts the code in its former state.\n\nThe monkey patch protects against XML related attacks as well as\ndecompression bombs and excessively large requests or responses. The default\nsetting is 30 MB for requests, responses and gzip decompression. You can\nmodify the default by changing the module variable `MAX_DATA`. A value of\n`-1` disables the limit.\n\n\ndefusedxml.lxml\n---------------\n\n**DEPRECATED** The module is deprecated and will be removed in a future\nrelease.\n\nThe module acts as an *example* how you could protect code that uses\nlxml.etree. It implements a custom Element class that filters out\nEntity instances, a custom parser factory and a thread local storage for\nparser instances. It also has a check_docinfo() function which inspects\na tree for internal or external DTDs and entity declarations. In order to\ncheck for entities lxml > 3.0 is required.\n\nparse(), fromstring()\nRestrictedElement, GlobalParserTLS, getDefaultParser(), check_docinfo()\n\n\ndefusedexpat\n============\n\nThe `defusedexpat package`_ (`defusedexpat on PyPI`_)\ncomes with binary extensions and a\n`modified expat`_ library instead of the standard `expat parser`_. It's\nbasically a stand-alone version of the patches for Python's standard\nlibrary C extensions.\n\nModifications in expat\n----------------------\n\nnew definitions::\n\n  XML_BOMB_PROTECTION\n  XML_DEFAULT_MAX_ENTITY_INDIRECTIONS\n  XML_DEFAULT_MAX_ENTITY_EXPANSIONS\n  XML_DEFAULT_RESET_DTD\n\nnew XML_FeatureEnum members::\n\n  XML_FEATURE_MAX_ENTITY_INDIRECTIONS\n  XML_FEATURE_MAX_ENTITY_EXPANSIONS\n  XML_FEATURE_IGNORE_DTD\n\nnew XML_Error members::\n\n  XML_ERROR_ENTITY_INDIRECTIONS\n  XML_ERROR_ENTITY_EXPANSION\n\nnew API functions::\n\n  int XML_GetFeature(XML_Parser parser,\n                     enum XML_FeatureEnum feature,\n                     long *value);\n  int XML_SetFeature(XML_Parser parser,\n                     enum XML_FeatureEnum feature,\n                     long value);\n  int XML_GetFeatureDefault(enum XML_FeatureEnum feature,\n                            long *value);\n  int XML_SetFeatureDefault(enum XML_FeatureEnum feature,\n                            long value);\n\nXML_FEATURE_MAX_ENTITY_INDIRECTIONS\n   Limit the amount of indirections that are allowed to occur during the\n   expansion of a nested entity. A counter starts when an entity reference\n   is encountered. It resets after the entity is fully expanded. The limit\n   protects the parser against exponential entity expansion attacks (aka\n   billion laughs attack). When the limit is exceeded the parser stops and\n   fails with `XML_ERROR_ENTITY_INDIRECTIONS`.\n   A value of 0 disables the protection.\n\n   Supported range\n     0 .. UINT_MAX\n   Default\n     40\n\nXML_FEATURE_MAX_ENTITY_EXPANSIONS\n   Limit the total length of all entity expansions throughout the entire\n   document. The lengths of all entities are accumulated in a parser variable.\n   The setting protects against quadratic blowup attacks (lots of expansions\n   of a large entity declaration). When the sum of all entities exceeds\n   the limit, the parser stops and fails with `XML_ERROR_ENTITY_EXPANSION`.\n   A value of 0 disables the protection.\n\n   Supported range\n     0 .. UINT_MAX\n   Default\n     8 MiB\n\nXML_FEATURE_RESET_DTD\n   Reset all DTD information after the <!DOCTYPE> block has been parsed. When\n   the flag is set (default: false) all DTD information after the\n   endDoctypeDeclHandler has been called. The flag can be set inside the\n   endDoctypeDeclHandler. Without DTD information any entity reference in\n   the document body leads to `XML_ERROR_UNDEFINED_ENTITY`.\n\n   Supported range\n     0, 1\n   Default\n     0\n\n\nHow to avoid XML vulnerabilities\n================================\n\nBest practices\n--------------\n\n* Don't allow DTDs\n* Don't expand entities\n* Don't resolve externals\n* Limit parse depth\n* Limit total input size\n* Limit parse time\n* Favor a SAX or iterparse-like parser for potential large data\n* Validate and properly quote arguments to XSL transformations and\n  XPath queries\n* Don't use XPath expression from untrusted sources\n* Don't apply XSL transformations that come untrusted sources\n\n(based on Brad Hill's `Attacking XML Security`_)\n\n\nOther things to consider\n========================\n\nXML, XML parsers and processing libraries have more features and possible\nissue that could lead to DoS vulnerabilities or security exploits in\napplications. I have compiled an incomplete list of theoretical issues that\nneed further research and more attention. The list is deliberately pessimistic\nand a bit paranoid, too. It contains things that might go wrong under daffy\ncircumstances.\n\n\nattribute blowup / hash collision attack\n----------------------------------------\n\nXML parsers may use an algorithm with quadratic runtime O(n :sup:`2`) to\nhandle attributes and namespaces. If it uses hash tables (dictionaries) to\nstore attributes and namespaces the implementation may be vulnerable to\nhash collision attacks, thus reducing the performance to O(n :sup:`2`) again.\nIn either case an attacker is able to forge a denial of service attack with\nan XML document that contains thousands upon thousands of attributes in\na single node.\n\nI haven't researched yet if expat, pyexpat or libxml2 are vulnerable.\n\n\ndecompression bomb\n------------------\n\nThe issue of decompression bombs (aka `ZIP bomb`_) apply to all XML libraries\nthat can parse compressed XML stream like gzipped HTTP streams or LZMA-ed\nfiles. For an attacker it can reduce the amount of transmitted data by three\nmagnitudes or more. Gzip is able to compress 1 GiB zeros to roughly 1 MB,\nlzma is even better::\n\n    $ dd if=/dev/zero bs=1M count=1024 | gzip > zeros.gz\n    $ dd if=/dev/zero bs=1M count=1024 | lzma -z > zeros.xy\n    $ ls -sh zeros.*\n    1020K zeros.gz\n     148K zeros.xy\n\nNone of Python's standard XML libraries decompress streams except for\n``xmlrpclib``. The module is vulnerable <https://bugs.python.org/issue16043>\nto decompression bombs.\n\nlxml can load and process compressed data through libxml2 transparently.\nlibxml2 can handle even very large blobs of compressed data efficiently\nwithout using too much memory. But it doesn't protect applications from\ndecompression bombs. A carefully written SAX or iterparse-like approach can\nbe safe.\n\n\nProcessing Instruction\n----------------------\n\n`PI`_'s like::\n\n  <?xml-stylesheet type=\"text/xsl\" href=\"style.xsl\"?>\n\nmay impose more threats for XML processing. It depends if and how a\nprocessor handles processing instructions. The issue of URL retrieval with\nnetwork or local file access apply to processing instructions, too.\n\n\nOther DTD features\n------------------\n\n`DTD`_ has more features like ``<!NOTATION>``. I haven't researched how\nthese features may be a security threat.\n\n\nXPath\n-----\n\nXPath statements may introduce DoS vulnerabilities. Code should never execute\nqueries from untrusted sources. An attacker may also be able to create an XML\ndocument that makes certain XPath queries costly or resource hungry.\n\n\nXPath injection attacks\n-----------------------\n\nXPath injeciton attacks pretty much work like SQL injection attacks.\nArguments to XPath queries must be quoted and validated properly, especially\nwhen they are taken from the user. The page `Avoid the dangers of XPath injection`_\nlist some ramifications of XPath injections.\n\nPython's standard library doesn't have XPath support. Lxml supports\nparameterized XPath queries which does proper quoting. You just have to use\nits xpath() method correctly::\n\n   # DON'T\n   >>> tree.xpath(\"/tag[@id='%s']\" % value)\n\n   # instead do\n   >>> tree.xpath(\"/tag[@id=$tagid]\", tagid=name)\n\n\nXInclude\n--------\n\n`XML Inclusion`_ is another way to load and include external files::\n\n   <root xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n     <xi:include href=\"filename.txt\" parse=\"text\" />\n   </root>\n\nThis feature should be disabled when XML files from an untrusted source are\nprocessed. Some Python XML libraries and libxml2 support XInclude but don't\nhave an option to sandbox inclusion and limit it to allowed directories.\n\n\nXMLSchema location\n------------------\n\nA validating XML parser may download schema files from the information in a\n``xsi:schemaLocation`` attribute.\n\n::\n\n  <ead xmlns=\"urn:isbn:1-931666-22-9\"\n       xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"urn:isbn:1-931666-22-9 http://www.loc.gov/ead/ead.xsd\">\n  </ead>\n\n\nXSL Transformation\n------------------\n\nYou should keep in mind that XSLT is a Turing complete language. Never\nprocess XSLT code from unknown or untrusted source! XSLT processors may\nallow you to interact with external resources in ways you can't even imagine.\nSome processors even support extensions that allow read/write access to file\nsystem, access to JRE objects or scripting with Jython.\n\nExample from `Attacking XML Security`_ for Xalan-J::\n\n    <xsl:stylesheet version=\"1.0\"\n     xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n     xmlns:rt=\"http://xml.apache.org/xalan/java/java.lang.Runtime\"\n     xmlns:ob=\"http://xml.apache.org/xalan/java/java.lang.Object\"\n     exclude-result-prefixes= \"rt ob\">\n     <xsl:template match=\"/\">\n       <xsl:variable name=\"runtimeObject\" select=\"rt:getRuntime()\"/>\n       <xsl:variable name=\"command\"\n         select=\"rt:exec($runtimeObject, &apos;c:\\Windows\\system32\\cmd.exe&apos;)\"/>\n       <xsl:variable name=\"commandAsString\" select=\"ob:toString($command)\"/>\n       <xsl:value-of select=\"$commandAsString\"/>\n     </xsl:template>\n    </xsl:stylesheet>\n\n\nRelated CVEs\n============\n\nCVE-2013-1664\n  Unrestricted entity expansion induces DoS vulnerabilities in Python XML\n  libraries (XML bomb)\n\nCVE-2013-1665\n  External entity expansion in Python XML libraries inflicts potential\n  security flaws and DoS vulnerabilities\n\n\nOther languages / frameworks\n=============================\n\nSeveral other programming languages and frameworks are vulnerable as well. A\ncouple of them are affected by the fact that libxml2 up to 2.9.0 has no\nprotection against quadratic blowup attacks. Most of them have potential\ndangerous default settings for entity expansion and external entities, too.\n\nPerl\n----\n\nPerl's XML::Simple is vulnerable to quadratic entity expansion and external\nentity expansion (both local and remote).\n\n\nRuby\n----\n\nRuby's REXML document parser is vulnerable to entity expansion attacks\n(both quadratic and exponential) but it doesn't do external entity\nexpansion by default. In order to counteract entity expansion you have to\ndisable the feature::\n\n  REXML::Document.entity_expansion_limit = 0\n\nlibxml-ruby and hpricot don't expand entities in their default configuration.\n\n\nPHP\n---\n\nPHP's SimpleXML API is vulnerable to quadratic entity expansion and loads\nentities from local and remote resources. The option ``LIBXML_NONET`` disables\nnetwork access but still allows local file access. ``LIBXML_NOENT`` seems to\nhave no effect on entity expansion in PHP 5.4.6.\n\n\nC# / .NET / Mono\n----------------\n\nInformation in `XML DoS and Defenses (MSDN)`_ suggest that .NET is\nvulnerable with its default settings. The article contains code snippets\nhow to create a secure XML reader::\n\n  XmlReaderSettings settings = new XmlReaderSettings();\n  settings.ProhibitDtd = false;\n  settings.MaxCharactersFromEntities = 1024;\n  settings.XmlResolver = null;\n  XmlReader reader = XmlReader.Create(stream, settings);\n\n\nJava\n----\n\nUntested. The documentation of Xerces and its `Xerces SecurityMananger`_\nsounds like Xerces is also vulnerable to billion laugh attacks with its\ndefault settings. It also does entity resolving when an\n``org.xml.sax.EntityResolver`` is configured. I'm not yet sure about the\ndefault setting here.\n\nJava specialists suggest to have a custom builder factory::\n\n  DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();\n  builderFactory.setXIncludeAware(False);\n  builderFactory.setExpandEntityReferences(False);\n  builderFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, True);\n  # either\n  builderFactory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", True);\n  # or if you need DTDs\n  builderFactory.setFeature(\"http://xml.org/sax/features/external-general-entities\", False);\n  builderFactory.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", False);\n  builderFactory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", False);\n  builderFactory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-dtd-grammar\", False);\n\n\nTODO\n====\n\n* DOM: Use xml.dom.xmlbuilder options for entity handling\n* SAX: take feature_external_ges and feature_external_pes (?) into account\n* test experimental monkey patching of stdlib modules\n* improve documentation\n\n\nLicense\n=======\n\nCopyright (c) 2013-2017 by Christian Heimes <christian@python.org>\n\nLicensed to PSF under a Contributor Agreement.\n\nSee https://www.python.org/psf/license for licensing details.\n\n\nAcknowledgements\n================\n\nBrett Cannon (Python Core developer)\n  review and code cleanup\n\nAntoine Pitrou (Python Core developer)\n  code review\n\nAaron Patterson, Ben Murphy and Michael Koziarski (Ruby community)\n  Many thanks to Aaron, Ben and Michael from the Ruby community for their\n  report and assistance.\n\nThierry Carrez (OpenStack)\n  Many thanks to Thierry for his report to the Python Security Response\n  Team on behalf of the OpenStack security team.\n\nCarl Meyer (Django)\n  Many thanks to Carl for his report to PSRT on behalf of the Django security\n  team.\n\nDaniel Veillard (libxml2)\n  Many thanks to Daniel for his insight and assistance with libxml2.\n\nsemantics GmbH (https://www.semantics.de/)\n  Many thanks to my employer semantics for letting me work on the issue\n  during working hours as part of semantics's open source initiative.\n\n\nReferences\n==========\n\n* `XML DoS and Defenses (MSDN)`_\n* `Billion Laughs`_ on Wikipedia\n* `ZIP bomb`_ on Wikipedia\n* `Configure SAX parsers for secure processing`_\n* `Testing for XML Injection`_\n\n.. _defusedxml package: https://github.com/tiran/defusedxml\n.. _defusedxml on PyPI: https://pypi.python.org/pypi/defusedxml\n.. _defusedexpat package: https://github.com/tiran/defusedexpat\n.. _defusedexpat on PyPI: https://pypi.python.org/pypi/defusedexpat\n.. _modified expat: https://github.com/tiran/expat\n.. _expat parser: http://expat.sourceforge.net/\n.. _Attacking XML Security: https://www.isecpartners.com/media/12976/iSEC-HILL-Attacking-XML-Security-bh07.pdf\n.. _Billion Laughs: https://en.wikipedia.org/wiki/Billion_laughs\n.. _XML DoS and Defenses (MSDN): https://msdn.microsoft.com/en-us/magazine/ee335713.aspx\n.. _ZIP bomb: https://en.wikipedia.org/wiki/Zip_bomb\n.. _DTD: https://en.wikipedia.org/wiki/Document_Type_Definition\n.. _PI: https://en.wikipedia.org/wiki/Processing_Instruction\n.. _Avoid the dangers of XPath injection: http://www.ibm.com/developerworks/xml/library/x-xpathinjection/index.html\n.. _Configure SAX parsers for secure processing: http://www.ibm.com/developerworks/xml/library/x-tipcfsx/index.html\n.. _Testing for XML Injection: https://www.owasp.org/index.php/Testing_for_XML_Injection_(OWASP-DV-008)\n.. _Xerces SecurityMananger: https://xerces.apache.org/xerces2-j/javadocs/xerces2/org/apache/xerces/util/SecurityManager.html\n.. _XML Inclusion: https://www.w3.org/TR/xinclude/#include_element\n\nChangelog\n=========\n\ndefusedxml 0.7.1\n---------------------\n\n*Release date: 08-Mar-2021*\n\n- Fix regression ``defusedxml.ElementTree.ParseError`` (#63)\n  The ``ParseError`` exception is now the same class object as\n  ``xml.etree.ElementTree.ParseError`` again.\n\n\ndefusedxml 0.7.0\n----------------\n\n*Release date: 4-Mar-2021*\n\n- No changes\n\n\ndefusedxml 0.7.0rc2\n-------------------\n\n*Release date: 12-Jan-2021*\n\n- Re-add and deprecate ``defusedxml.cElementTree``\n- Use GitHub Actions instead of TravisCI\n- Restore ``ElementTree`` attribute of ``xml.etree`` module after patching\n\ndefusedxml 0.7.0rc1\n-------------------\n\n*Release date: 04-May-2020*\n\n- Add support for Python 3.9\n- ``defusedxml.cElementTree`` is not available with Python 3.9.\n- Python 2 is deprecate. Support for Python 2 will be removed in 0.8.0.\n\n\ndefusedxml 0.6.0\n----------------\n\n*Release date: 17-Apr-2019*\n\n- Increase test coverage.\n- Add badges to README.\n\n\ndefusedxml 0.6.0rc1\n-------------------\n\n*Release date: 14-Apr-2019*\n\n- Test on Python 3.7 stable and 3.8-dev\n- Drop support for Python 3.4\n- No longer pass *html* argument to XMLParse. It has been deprecated and\n  ignored for a long time. The DefusedXMLParser still takes a html argument.\n  A deprecation warning is issued when the argument is False and a TypeError\n  when it's True.\n- defusedxml now fails early when pyexpat stdlib module is not available or\n  broken.\n- defusedxml.ElementTree.__all__ now lists ParseError as public attribute.\n- The defusedxml.ElementTree and defusedxml.cElementTree modules had a typo\n  and used XMLParse instead of XMLParser as an alias for DefusedXMLParser.\n  Both the old and fixed name are now available.\n\n\ndefusedxml 0.5.0\n----------------\n\n*Release date: 07-Feb-2017*\n\n- No changes\n\n\ndefusedxml 0.5.0.rc1\n--------------------\n\n*Release date: 28-Jan-2017*\n\n- Add compatibility with Python 3.6\n- Drop support for Python 2.6, 3.1, 3.2, 3.3\n- Fix lxml tests (XMLSyntaxError: Detected an entity reference loop)\n\n\ndefusedxml 0.4.1\n----------------\n\n*Release date: 28-Mar-2013*\n\n- Add more demo exploits, e.g. python_external.py and Xalan XSLT demos.\n- Improved documentation.\n\n\ndefusedxml 0.4\n--------------\n\n*Release date: 25-Feb-2013*\n\n- As per http://seclists.org/oss-sec/2013/q1/340 please REJECT\n  CVE-2013-0278, CVE-2013-0279 and CVE-2013-0280 and use CVE-2013-1664,\n  CVE-2013-1665 for OpenStack/etc.\n- Add missing parser_list argument to sax.make_parser(). The argument is\n  ignored, though. (thanks to Florian Apolloner)\n- Add demo exploit for external entity attack on Python's SAX parser, XML-RPC\n  and WebDAV.\n\n\ndefusedxml 0.3\n--------------\n\n*Release date: 19-Feb-2013*\n\n- Improve documentation\n\n\ndefusedxml 0.2\n--------------\n\n*Release date: 15-Feb-2013*\n\n- Rename ExternalEntitiesForbidden to ExternalReferenceForbidden\n- Rename defusedxml.lxml.check_dtd() to check_docinfo()\n- Unify argument names in callbacks\n- Add arguments and formatted representation to exceptions\n- Add forbid_external argument to all functions and classes\n- More tests\n- LOTS of documentation\n- Add example code for other languages (Ruby, Perl, PHP) and parsers (Genshi)\n- Add protection against XML and gzip attacks to xmlrpclib\n\ndefusedxml 0.1\n--------------\n\n*Release date: 08-Feb-2013*\n\n- Initial and internal release for PSRT review\n\n\n",
+        "keywords": [
+          "xml",
+          "bomb",
+          "DoS"
+        ],
+        "home_page": "https://github.com/tiran/defusedxml",
+        "download_url": "https://pypi.python.org/pypi/defusedxml",
+        "author": "Christian Heimes",
+        "author_email": "christian@python.org",
+        "maintainer": "Christian Heimes",
+        "maintainer_email": "christian@python.org",
+        "license": "PSFL",
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: Python Software Foundation License",
+          "Natural Language :: English",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 2",
+          "Programming Language :: Python :: 2.7",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.5",
+          "Programming Language :: Python :: 3.6",
+          "Programming Language :: Python :: 3.7",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Topic :: Text Processing :: Markup :: XML"
+        ],
+        "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*"
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+          "hashes": {
+            "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "Jinja2",
+        "version": "3.1.6",
+        "summary": "A very fast and expressive template engine.",
+        "description": "# Jinja\n\nJinja is a fast, expressive, extensible templating engine. Special\nplaceholders in the template allow writing code similar to Python\nsyntax. Then the template is passed data to render the final document.\n\nIt includes:\n\n-   Template inheritance and inclusion.\n-   Define and import macros within templates.\n-   HTML templates can use autoescaping to prevent XSS from untrusted\n    user input.\n-   A sandboxed environment can safely render untrusted templates.\n-   AsyncIO support for generating templates and calling async\n    functions.\n-   I18N support with Babel.\n-   Templates are compiled to optimized Python code just-in-time and\n    cached, or can be compiled ahead-of-time.\n-   Exceptions point to the correct line in templates to make debugging\n    easier.\n-   Extensible filters, tests, functions, and even syntax.\n\nJinja's philosophy is that while application logic belongs in Python if\npossible, it shouldn't make the template designer's job difficult by\nrestricting functionality too much.\n\n\n## In A Nutshell\n\n```jinja\n{% extends \"base.html\" %}\n{% block title %}Members{% endblock %}\n{% block content %}\n  <ul>\n  {% for user in users %}\n    <li><a href=\"{{ user.url }}\">{{ user.username }}</a></li>\n  {% endfor %}\n  </ul>\n{% endblock %}\n```\n\n## Donate\n\nThe Pallets organization develops and supports Jinja and other popular\npackages. In order to grow the community of contributors and users, and\nallow the maintainers to devote more time to the projects, [please\ndonate today][].\n\n[please donate today]: https://palletsprojects.com/donate\n\n## Contributing\n\nSee our [detailed contributing documentation][contrib] for many ways to\ncontribute, including reporting issues, requesting features, asking or answering\nquestions, and making PRs.\n\n[contrib]: https://palletsprojects.com/contributing/\n\n",
+        "description_content_type": "text/markdown",
+        "maintainer_email": "Pallets <contact@palletsprojects.com>",
+        "license_file": [
+          "LICENSE.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: BSD License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Text Processing :: Markup :: HTML",
+          "Typing :: Typed"
+        ],
+        "requires_dist": [
+          "MarkupSafe>=2.0",
+          "Babel>=2.7 ; extra == \"i18n\""
+        ],
+        "requires_python": ">=3.7",
+        "project_url": [
+          "Changes, https://jinja.palletsprojects.com/changes/",
+          "Chat, https://discord.gg/pallets",
+          "Documentation, https://jinja.palletsprojects.com/",
+          "Donate, https://palletsprojects.com/donate",
+          "Source, https://github.com/pallets/jinja/"
+        ],
+        "provides_extra": [
+          "i18n"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a",
+          "hashes": {
+            "sha256": "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "json5",
+        "version": "0.17.3",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "A Python implementation of the JSON5 data format.",
+        "description": "# pyjson5\n\nA Python implementation of the JSON5 data format.\n\n[JSON5](https://json5.org) extends the\n[JSON](http://www.json.org) data interchange format to make it\nslightly more usable as a configuration language:\n\n* JavaScript-style comments (both single and multi-line) are legal.\n\n* Object keys may be unquoted if they are legal ECMAScript identifiers\n\n* Objects and arrays may end with trailing commas.\n\n* Strings can be single-quoted, and multi-line string literals are allowed.\n\nThere are a few other more minor extensions to JSON; see the above page for\nthe full details.\n\nThis project implements a reader and writer implementation for Python;\nwhere possible, it mirrors the\n[standard Python JSON API](https://docs.python.org/library/json.html)\npackage for ease of use.\n\nThere is one notable difference from the JSON api: the `load()` and\n`loads()` methods support optionally checking for (and rejecting) duplicate\nobject keys; pass `allow_duplicate_keys=False` to do so (duplicates are\nallowed by default).\n\nThis is an early release. It has been reasonably well-tested, but it is\n**SLOW**. It can be 1000-6000x slower than the C-optimized JSON module,\nand is 200x slower (or more) than the pure Python JSON module.\n\n**Please Note:** This library only handles JSON5 documents, it does not\nallow you to read arbitrary JavaScript. For example, bare integers can\nbe legal object keys in JavaScript, but they aren't in JSON5.\n\n***One more note:*** It's long past time to declare this a 1.0 stable\nproduct and move on, so I am preparing to do so. If the latest version\nproves to be stable (e.g., no bug reports for a month or so), I plan to\nswitch the directory layout to move `json5` under a `src` directory\n(i.e., use a src-layout to avoid accidentally importing an unpackaged\nversion of the code), bake that for a month or so as well, and then\nrelease this as 1.0.\n\n## Known issues\n\n* Did I mention that it is **SLOW**?\n\n* The implementation is based on recursive descent parsing and relies on the\n  runtime stack for recursion; this means that really deeply nested data\n  might trigger a `RecursionError`, but this doesn't seem to be a problem in\n  normal practice. If it is, please report it and I can raise the priority\n  of fixing this properly :).\n\n* The implementation follows Python3's `json` implementation where\n  possible. This means that the `encoding` method to `dump()` is\n  ignored, and unicode strings are always returned. There is a slight\n  difference to the `strict` argument to `load()`/`loads()` in order\n  to be JSON5-compliant.\n\n* The `cls` keyword argument that `json.load()`/`json.loads()` accepts\n  to specify a custom subclass of ``JSONDecoder`` is not and will not be\n  supported, because this implementation uses a completely different\n  approach to parsing strings and doesn't have anything like the\n  `JSONDecoder` class.\n\n* The `cls` keyword argument that `json.dump()`/`json.dumps()` accepts\n  is also not supported, for consistency with `json5.load()`. The `default`\n  keyword *is* supported, though, and might be able to serve as a\n  workaround.\n\n## Contributing:\n\n`json5` has no runtime dependencies and it is supported on Python version\n**3.8** or later.\n\nHowever, in order to develop, test, build and publish the package you need a\nbunch of extra tools that are only supported on **3.11** or newer; on older\nversions, you can run the test, but not do anything else.\n\nWhen changing the code, do not add anything that only runs on 3.9 or later\nversions, and do not rely on `from __future__ import annotations`.\n\nUse a 79-character line and prefer single quotes to double; otherwise follow\nPEP-8 and the normal `ruff format` coding style.\n\n### On Mac\n\nThe easiest thing to do is to install [`uv`](https://docs.astral.sh/uv) and\nuse `uv` and the `//run` script to develop things. See `./run --help` for\nthe various commands that are supported.\n```\n$ brew install uv\n$ git clone https://github.com/dpranke/pyjson5\n$ cd pyjson5\n$ source $(./run devenv)  # To activate a venv w/ all the needed dev tools.\n```\n\n### On other platforms\n\nInstall `uv` via whatever mechanism is appropriate.\n\n### Creating a venv\n\nYou do not have to create a venv to do anything, if you use the `run`\nscript, but if you want to invoke tools like `ruff` directly, you \ncan do so as follows:\n\n```\n$ ./run devenv  # which really just calls `uv sync`.\n$ source .venv/bin/activate\n```\n\n### Run tests and other checks\n\n```\n$ ./run presubmit\n```\n\n`//run` supports a number of other commands:\n\n* `regen` will regenerate the parser when the grammar is updated; in order\n  to run this you need `glop` to be available as described above.\n\n* `format` will format all the code using `ruff format` for the Python code\n  and `pyproject-fmt` for the `pyproject.toml` file; `format --check` will\n  report whether the code is formatted properly without actually changing\n  anything. It checks for the coding style described above.\n\n* `checks` checks the code for problems without actually executing the code.\n  It runs:\n  * `ruff check`\n  * `pylint`\n  * `mypy`\n\n* `tests` runs all of the tests. Write tests using either `doctest` or\n  `unittest`. Aim for 100% line coverage in tests (see next bullet).\n\n* `coverage` runs all of the tests using the `coverage` tool in order to\n  collect code coverage. You can pass `-b/--branch` to collect branch\n  coverage. You should target 100% line coverage on any changes, as there\n  shouldn't be a reason you can't do this, and actually ensuring that you\n  execute every line can catch problems in Python that might otherwise be\n  caught earlier in statically-typed languages (though the `checks` go\n  a long way to accomplishing the same thing).\n\n* `build` builds the package to get it ready to publish\n\n* `publish` tries to publish the package. You must specify `--dev` or `--prod`\n  to indicate which PyPI repository you want to publish to; explicitly having\n  to mention one or the other helps ensure that you don't try to publish\n  something by accident. You can run `publish --check` in order to ensure\n  that the package is built correctly without actually trying to publish it.\n  You can only actually publish the package if you have permission to do so,\n  of course.\n\n`presubmit` just runs all of the above commands at once (though not `regen`\nat the moment, because you might not have `glop` installed; this'll change\nwhen `glop` is properly packaged and installed in the venv.\n\nOther `run` commands:\n\n* `devenv` creates a virtual environ using `uv` and echoes the command needed\nto activate it.\n\n* `clean` will remove any unversioned files from the repo.\n\n* `help` prints usage.\n\n## Releasing a new version:\n\n1. Update the version in `json5/version.py` to $VERSION, which should be\n   of the form X.Y.Z, where X, Y, and Z are numbers. Use\n   [semantic versioning](https://semver.org/) when increasing the numbers:\n   * X increases only when making backwards-incompatible or other very\n     significant changes. Try very hard to avoid this.\n   * Y increases when adding functionality in a backwards-compatible way.\n   * Z increases when you are fixing bugs in a backwards-compatible way.\n\n   In between releases, the version *may* be set to `X.Y.Z.dev0' to indicate\n   that this is not an officially released version.\n\n2. `./run presubmit` once more and make sure everything passes.\n\n3. `git commit -a -m \"Bump the version to $VERSION\"`\n\n4. `git tag \"v$VERSION\"`\n\n5. `git push origin`\n\n6. `git push --tags origin`\n\n7. `./run publish --prod` (which will build the package if need be first)\n\n(Assuming you have upload privileges to PyPI and the GitHub repo, of course.)\n\n## Version History / Release Notes:\n\n* v0.17.3 (2026-10-09)\n    * Bump the indirect dependency on `urllib3` to 2.8.0 to pick up a\n      security fix.\n\n* v0.17.2 (2026-10-09)\n    * Commit, then release :(.\n\n* v0.17.1 (2026-10-09)\n    * I screwed up the release and published a package from my dev\n      fork rather than the main repo as v0.17.0; the package should be\n      fine, but for reproducibility purposes I needed to redo it and\n      get the tags right.\n\n* v0.17.0 (2026-10-09)\n    * Use a packaged version of `glop`, rather than relying on it\n      being checked out alongside this repo. This should make the\n      package properly self-contained, and now we can enforce that\n      the grammar is up-to-date in presubmit.\n    * Rework the project dependencies. As before, the module still has\n      no runtime dependencies. However, we will now only support doing\n      most development on Python 3.11 or newer; older versions will only\n      support running the tests. This means the `dev` venv config will\n      only install the dev packages in that newer environment; this\n      should make Dependabot happier.\n    * Rework how the `//run` script works;\n      the previous `pylint` and `mypy` checks have been moved into\n      the `checks` command, which will now run all of the static\n      analyzers, not just `ruff check`. The script also now consistently\n      supports `-f/--failfast` across the commands, not just during `tests`.\n    * There are no code changes in this release other than bumping the\n      version numbers.\n\n* v0.16.0 (2026-10-07)\n    * Document the `RecursionError` issue.\n    * Fix an issue w/ spec compliance where \\u2028 and \\u2029 were not\n      being allowed in string literals.\n    * \"Fix\" an issue w/ spec compliance in how control characters\n      (\\x00 - 0x1f) were being handled in string literals; in JSON,\n      they are not allowed, and the Python library has the `strict=False`\n      option to allow them. In JSON5, they *are* allowed (except for \\r\n      and \\n). json5 also has the `strict` option, and was initially\n      supposed to match json here (I think), but due to a bug only \\r and\n      \\n were being disallowed. However, this behavior is actually correct\n      (they should always be allowed), and now `strict=False` will just\n      control whether \\r and \\n will be allowed. This isn't a behavior\n      change, but it might change what you expected the behavior to be.\n      I've updated the docs.\n    * Fix an issue where `start` wasn't being handled properly in the\n      `load`() call.\n    * Fix an issue where the error message was misformatted for illegal\n      NaN values.\n    * [Fix #92](https://github.com/dpranke/pyjson5/issues/92) and\n      [#115](https://github.com/dpranke/pyjson5/pull/115), and update\n      the type declarations for `load()` and `loads() to reflect that either\n      bytes or strings might be passed in.\n    * Updated all the dev dependencies and fixed all of the issues raised\n      by newer versions of `ruff lint` and `pylint`.\n\n* v0.15.0 (2026-06-19)\n    * [Fix #113](https://github.com/dpranke/pyjson5/issues/113), where parsing\n      of signed hexadecimal literals such as `-0x1f` and `+0xff` was raising\n      a ValueError instead of being allowed.\n    * [Fix #111](https://github.com/dpranke/pyjson5/issues/111), with a slight\n      docstring typo fix/improvement.\n    * upgraded package dependences to their \"latest\" versions (without changing\n      any direct dependencies and not pulling in anything newer than 30 days\n      old). This resolves some potential security issues in a dev environment\n      that Dependabot was warning about; no effect on the production code\n      since the production library has no dependencies.\n\n* v0.14.0 (2026-03-27)\n  This is really just a dependency bump release.\n    * No (non-test) code changes.\n    * Upgraded to latest packages for dev dependencies\n    * Silenced a couple of warnings from the latest pylint where it\n      can't deal with both unreachable code and a bad return value.\n* v0.13.0 (2026-01-01)\n    * No code changes.\n    * Add Python 3.14 to supported version, project config, dependencies\n    * Update dependencies to latest stuff < 2025-12-01\n      * This relaxes the versions specified in pyproject.toml to just\n        use 'newer than' rather than exact matches.\n      * Sets 'uv.tool.exclude-newer' in pyproject.toml to tell uv not\n        to look at packages published within the past 30 days; this will\n        hopefully help prevent dependencies on compromised projects.\n    * Switch to using dependency-groups for 'dev' group.\n\n* v0.12.1 (2025-08-12)\n    * Fix [#94](https://github.com/dpranke/pyjson5/issues/94), where objects\n      returned from a custom encoder were not being indented properly.\n\n* v0.12.0 (2025-04-03)\n    * Roll back pyproject.toml change for licensing so that we can still\n      build the package on 3.8.\n    * Upgrade devenv package dependencies to latest versions; they now need\n      Python 3.9 or newer, though json5 itself still supports 3.8.\n\n* v0.11.0 (2025-04-01)\n    * Add a couple examples to the documentation and run doctest over\n      them.\n    * Fix a typing issue in dump and dumps with the `cls` argument; turns\n      out mypy was right and I was wrong and I didn't realize it :).\n    * Introduce a new `parse` method that can be used to iterate through\n      a string, extracting multiple values.\n    * Add a new `consume_trailing` parameter to `load`/`loads`/`parse`\n      that specifies whether to keep parsing after a valid object is\n      reached. By default, this is True and the string must only contain\n      trailing whitespace. If set to False, parsing will stop when a\n      valid object is reached.\n    * Add a new `start` parameter to `load`/`loads`/`parse` to specify\n      the zero-based offset to start parsing the string or file from.\n    * [GitHub issue #60](https://github.com/dpranke/pyjson5/issues/60).\n      Fix a bug where we were attempting to allow '--4' as a valid number.\n\n* v0.10.0 (2024-11-25)\n    * [GitHub issue #57](https://github.com/dpranke/pyjson5/issues/57).\n      Added a `JSON5Encoder` class that can be overridden to do custom\n      encoding of values. This class is vaguely similar to the `JSONEncoder`\n      class in the standard `json` library, except that it has an\n      `encode()` method that can be overridden to customize *any*\n      value, not just ones the standard encoder doesn't know how to handle.\n      It does also support a `default()` method that can be used to\n      encode things not normally encodable, like the JSONEncoder class.\n      It does not support an `iterencode` method. One could probably\n      be added in the future, although exactly how that would work and\n      interact with `encode` is a little unclear.\n    * Restructured the code to use the new encoder class; doing so actually\n      allowed me to delete a bunch of tediously duplicative code.\n    * Added a new `quote_style` argument to `dump()`/`dumps()` to control\n      how strings are encoded by default. For compatibility with older\n      versions of the json5 library and the standard json library, it\n      uses `QuoteStyle.ALWAYS_DOUBLE` which encodes all strings with double\n      quotes all the time. You can also configure it to use single quotes\n      all the time (`ALWAYS_SINGLE`), and to switch between single and double\n      when doing so eliminates a need to escape quotes (`PREFER_SINGLE` and\n      `PREFER_DOUBLE`). This also adds a `--quote-style` argument to\n      `python -m json5`.\n    * This release has a fair number of changes, but is intended to be\n      completely backwards-compatible. Code without changes should run exactly\n      as it did before.\n* v0.9.28 (2024-11-11)\n    * Fix GitHub CI to install `uv` so `./run tests` works properly.\n    * Mark Python3.13 as supported in package metadata.\n    * Update dev package dependencies (note that the latest versions\n      of coverage and pylint no longer work w/ Python3.8)\n* v0.9.27 (2024-11-10)\n    * Fix typo in //README.md\n* v0.9.26 (2024-11-10)\n    * [GitHub issue #82](https://github.com/dpranke/pyjson5/issues/82)\n      Add support for the `strict` parameter to `load()`/`loads()`.\n    * Significantly rework the infra and the `run` script to be\n      contemporary.\n* v0.9.25 (2024-04-12)\n    * [GitHub issue #81](https://github.com/dpranke/pyjson5/issues/81)\n      Explicitly specify the directory to use for the package in\n      pyproject.toml.\n* v0.9.24 (2024-03-16)\n    * Update GitHub workflow config to remove unnecessary steps and\n      run on pull requests as well as commits.\n    * Added note about removing `hypothesize` in v0.9.23.\n    * No code changes.\n* v0.9.23 (2024-03-16)\n    * Lots of cleanup:\n      * Removed old code needed for Python2 compatibility.\n      * Removed tests using `hypothesize`. This ran model-based checks\n        and didn't really add anything useful in terms of coverage to\n        the test suite, and it introduced dependencies and slowed down\n        the tests significantly. It was a good experiment but I think\n        we're better off without it.\n      * Got everything linting cleanly with pylint 3.1 and `ruff check`\n        using ruff 0.3.3 (Note that commit message in 00d73a3 says pylint\n        3.11, which is a typo).\n      * Code reformatted with `ruff format`\n      * Added missing tests to bring coverage up to 100%.\n      * Lots of minor code changes as the result of linting and coverage\n        testing, but no intentional functional differences.\n* v0.9.22 (2024-03-06)\n    * Attempt to fix the GitHub CI configuration now that setup.py\n      is gone. Also, test on 3.12 instead of 3.11.\n    * No code changes.\n* v0.9.21 (2024-03-06)\n    * Moved the benchmarks/*.json data files' license information\n      to //LICENSE to (hopefully) make the Google linter happy.\n* v0.9.20 (2024-03-03)\n    * Added `json5.__version__` in addition to `json5.VERSION`.\n    * More packaging modernization (no more setup.{cfg,py} files).\n    * Mark Python3.12 as supported in project.classifiers.\n    * Updated the `//run` script to use python3.\n* v0.9.19 (2024-03-03)\n    * Replaced the benchmarking data files that came from chromium.org with\n      three files obtained from other datasets on GitHub. Since this repo\n      is vendored into the chromium/src repo it was occasionally confusing\n      people who thought the data was actually used for non-benchmarking\n      purposes and thus updating it for whatever reason.\n    * No code changes.\n* v0.9.18 (2024-02-29)\n    * Add typing information to the module. This is kind of a big change,\n      but there should be no functional differences.\n* v0.9.17 (2024-02-19)\n    * Move from `setup.py` to `pyproject.toml`.\n    * No code changes (other than the version increasing).\n* v0.9.16 (2024-02-19)\n    * Drop Python2 from `setup.py`\n    * Add minimal packaging instructions to `//README.md`.\n* v0.9.15 (2024-02-19)\n    * Merge in [Pull request #66](https://github.com/dpranke/pyjson5/pull/66)\n      to include the tests and sample file in a source distribution.\n* v0.9.14 (2023-05-14)\n    * [GitHub issue #63](https://github.com/dpranke/pyjson5/issues/63)\n      Handle `+Infinity` as well as `-Infinity` and `Infinity`.\n* v0.9.13 (2023-03-16)\n    * [GitHub PR #64](https://github.com/dpranke/pyjson5/pull/64)\n      Remove a field from one of the JSON benchmark files to\n      reduce confusion in Chromium.\n    * No code changes.\n* v0.9.12 (2023-01-02)\n    * Fix GitHub Actions config file to no longer test against\n      Python 3.6 or 3.7. For now we will only test against an\n      \"oldest\" release (3.8 in this case) and a \"current\"\n      release (3.11 in this case).\n* v0.9.11 (2023-01-02)\n    * [GitHub issue #60](https://github.com/dpranke/pyjson5/issues/60)\n      Fixed minor Python2 compatibility issue by referring to\n      `float(\"inf\")` instead of `math.inf`.\n* v0.9.10 (2022-08-18)\n    * [GitHub issue #58](https://github.com/dpranke/pyjson5/issues/58)\n      Updated the //README.md to be clear that parsing arbitrary JS\n      code may not work.\n    * Otherwise, no code changes.\n* v0.9.9 (2022-08-01)\n    * [GitHub issue #57](https://github.com/dpranke/pyjson5/issues/57)\n      Fixed serialization for objects that subclass `int` or `float`:\n      Previously we would use the objects __str__ implementation, but\n      that might result in an illegal JSON5 value if the object had\n      customized __str__ to return something illegal. Instead,\n      we follow the lead of the `JSON` module and call `int.__repr__`\n      or `float.__repr__` directly.\n    * While I was at it, I added tests for dumps(-inf) and dumps(nan)\n      when those were supposed to be disallowed by `allow_nan=False`.\n* v0.9.8 (2022-05-08)\n    * [GitHub issue #47](https://github.com/dpranke/pyjson5/issues/47)\n      Fixed error reporting in some cases due to how parsing was handling\n      nested rules in the grammar - previously the reported location for\n      the error could be far away from the point where it actually happened.\n\n* v0.9.7 (2022-05-06)\n    * [GitHub issue #52](https://github.com/dpranke/pyjson5/issues/52)\n      Fixed behavior of `default` fn in `dump` and `dumps`. Previously\n      we didn't require the function to return a string, and so we could\n      end up returning something that wasn't actually valid. This change\n      now matches the behavior in the `json` module. *Note: This is a\n      potentially breaking change.*\n* v0.9.6 (2021-06-21)\n    * Bump development status classifier to 5 - Production/Stable, which\n      the library feels like it is at this point. If I do end up significantly\n      reworking things to speed it up and/or to add round-trip editing,\n      that'll likely be a 2.0. If this version has no reported issues,\n      I'll likely promote it to 1.0.\n    * Also bump the tested Python versions to 2.7, 3.8 and 3.9, though\n      earlier Python3 versions will likely continue to work as well.\n    * [GitHub issue #46](https://github.com/dpranke/pyjson5/issues/36)\n      Fix incorrect serialization of custom subtypes\n    * Make it possible to run the tests if `hypothesis` isn't installed.\n\n* v0.9.5 (2020-05-26)\n    * Miscellaneous non-source cleanups in the repo, including setting\n      up GitHub Actions for a CI system. No changes to the library from\n      v0.9.4, other than updating the version.\n\n* v0.9.4 (2020-03-26)\n    * [GitHub pull #38](https://github.com/dpranke/pyjson5/pull/38)\n      Fix from fredrik@fornwall.net for dumps() crashing when passed\n      an empty string as a key in an object.\n\n* v0.9.3 (2020-03-17)\n    * [GitHub pull #35](https://github.com/dpranke/pyjson5/pull/35)\n      Fix from pastelmind@ for dump() not passing the right args to dumps().\n    * Fix from p.skouzos@novafutur.com to remove the tests directory from\n      the setup call, making the package a bit smaller.\n\n* v0.9.2 (2020-03-02)\n    * [GitHub pull #34](https://github.com/dpranke/pyjson5/pull/34)\n      Fix from roosephu@ for a badly formatted nested list.\n\n* v0.9.1 (2020-02-09)\n    * [GitHub issue #33](https://github.com/dpranke/pyjson5/issues/33):\n       Fix stray trailing comma when dumping an object with an invalid key.\n\n* v0.9.0 (2020-01-30)\n    * [GitHub issue #29](https://github.com/dpranke/pyjson5/issues/29):\n       Fix an issue where objects keys that started with a reserved\n       word were incorrectly quoted.\n    * [GitHub issue #30](https://github.com/dpranke/pyjson5/issues/30):\n       Fix an issue where dumps() incorrectly thought a data structure\n       was cyclic in some cases.\n    * [GitHub issue #32](https://github.com/dpranke/pyjson5/issues/32):\n       Allow for non-string keys in dicts passed to ``dump()``/``dumps()``.\n       Add an ``allow_duplicate_keys=False`` to prevent possible\n       ill-formed JSON that might result.\n\n* v0.8.5 (2019-07-04)\n    * [GitHub issue #25](https://github.com/dpranke/pyjson5/issues/25):\n      Add LICENSE and README.md to the dist.\n    * [GitHub issue #26](https://github.com/dpranke/pyjson5/issues/26):\n      Fix printing of empty arrays and objects with indentation, fix\n      misreporting of the position on parse failures in some cases.\n\n* v0.8.4 (2019-06-11)\n    * Updated the version history, too.\n\n* v0.8.3 (2019-06-11)\n    * Tweaked the README, bumped the version, forgot to update the version\n      history :).\n\n* v0.8.2 (2019-06-11)\n    * Actually bump the version properly, to 0.8.2.\n\n* v0.8.1 (2019-06-11)\n    * Fix bug in setup.py that messed up the description. Unfortunately,\n      I forgot to bump the version for this, so this also identifies as 0.8.0.\n\n* v0.8.0 (2019-06-11)\n    * Add `allow_duplicate_keys=True` as a default argument to\n      `json5.load()`/`json5.loads()`. If you set the key to `False`, duplicate\n      keys in a single dict will be rejected. The default is set to `True`\n      for compatibility with `json.load()`, earlier versions of json5, and\n      because it's simply not clear if people would want duplicate checking\n      enabled by default.\n\n* v0.7 (2019-03-31)\n    * Changes dump()/dumps() to not quote object keys by default if they are\n      legal identifiers. Passing `quote_keys=True` will turn that off\n      and always quote object keys.\n    * Changes dump()/dumps() to insert trailing commas after the last item\n      in an array or an object if the object is printed across multiple lines\n      (i.e., if `indent` is not None). Passing `trailing_commas=False` will\n      turn that off.\n    * The `json5.tool` command line tool now supports the `--indent`,\n      `--[no-]quote-keys`, and `--[no-]trailing-commas` flags to allow\n      for more control over the output, in addition to the existing\n      `--as-json` flag.\n    * The `json5.tool` command line tool no longer supports reading from\n      multiple files, you can now only read from a single file or\n      from standard input.\n    * The implementation no longer relies on the standard `json` module\n      for anything. The output should still match the json module (except\n      as noted above) and discrepancies should be reported as bugs.\n\n* v0.6.2 (2019-03-08)\n    * Fix [GitHub issue #23](https://github.com/dpranke/pyjson5/issues/23) and\n      pass through unrecognized escape sequences.\n\n* v0.6.1 (2018-05-22)\n    * Cleaned up a couple minor nits in the package.\n\n* v0.6.0 (2017-11-28)\n    * First implementation that attempted to implement 100% of the spec.\n\n* v0.5.0 (2017-09-04)\n    * First implementation that supported the full set of kwargs that\n      the `json` module supports.\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "json5"
+        ],
+        "author_email": "Dirk Pranke <dpranke@gmail.com>",
+        "license_expression": "Apache-2.0",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14"
+        ],
+        "requires_python": ">=3.8.0",
+        "project_url": [
+          "Changelog, https://github.com/dpranke/pyjson5/blob/master/README.md",
+          "Issues, https://github.com/dpranke/pyjson5/issues",
+          "Repository, https://github.com/dpranke/pyjson5"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/58/ad/cf298368ab5746a49777b1e398010302fd9f360cd542ac74f4ed7e7fedcd/passlib-1.9.6-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=6eb8d453f04020d45c0e3c8004e9a9d3ee3a95a20a4f228cd0ad4ef8f4f04084",
+          "hashes": {
+            "sha256": "6eb8d453f04020d45c0e3c8004e9a9d3ee3a95a20a4f228cd0ad4ef8f4f04084"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "passlib",
+        "version": "1.9.6",
+        "summary": "Comprehensive password hashing framework supporting over 30 schemes",
+        "description": "# Passlib\n\n![PyPI Version](https://img.shields.io/pypi/v/passlib?style=for-the-badge)\n![PyPI Python Version](https://img.shields.io/pypi/pyversions/passlib?style=for-the-badge)\n\n\nThis is the official repository of Passlib, published on PyPI as\n[passlib](https://pypi.org/project/passlib/). It continues the original\nproject at https://foss.heptapod.net/python-libs/passlib (unmaintained since\nits final release, 1.7.4, in 2020).\n\nPasslib is a password hashing library for Python 3, which provides\ncross-platform implementations of over 30 password hashing algorithms, as well\nas a framework for managing existing password hashes. It's designed to be useful\nfor a wide range of tasks, from verifying a hash found in /etc/shadow, to\nproviding full-strength password hashing for multi-user application.\n\nVersions 1.7.5 through 1.9.4 were published on PyPI as\n[libpass](https://pypi.org/project/libpass/); releases from 1.9.5 onward\nare published under `passlib` again.\n\n- See the [documentation](https://notypecheck.github.io/passlib/)\n  for details, installation instructions, and examples.\n- See the [changelog](https://github.com/notypecheck/passlib/blob/main/CHANGELOG.md)\n  for a description of what's new in Passlib.\n- Visit [PyPI](https://pypi.org/project/passlib/) for the latest stable release.\n\n## Installation\n```shell\npip install passlib\n```\n\nAvailable extras:\n```shell\npip install passlib[argon2]\npip install passlib[bcrypt]\npip install passlib[totp]\n```\n\n## Usage\nA quick example of using passlib to integrate into a new application:\n```python\nfrom passlib.context import CryptContext\n\ncontext = CryptContext(schemes=[\"sha512_crypt\"])\n\nhash = context.hash(\"password\")\n# $6$rounds=656000$jFKvvPmUywlqjSs.$iNeK/OWVry7KThNyzR01xzqZzgk/VA75.sR4yXXblsPAoEugtdO3zn/O4VEG3Izp8l5.//lMGpuRCOqvKknHo1\n\n# Verifying a password\nis_valid = context.verify(\"password\", hash)\n# > True\n```\nFor more details and an extended set of examples, see the [full documentation](https://notypecheck.github.io/passlib/)\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "2fa",
+          "apache",
+          "argon2",
+          "bcrypt",
+          "crypt",
+          "hash",
+          "htdigest",
+          "htpasswd",
+          "md5-crypt",
+          "passlib",
+          "password",
+          "pbkdf2",
+          "scrypt",
+          "secret",
+          "security",
+          "sha256-crypt",
+          "sha512-crypt",
+          "totp"
+        ],
+        "author_email": "Eli Collins <elic@assurancetechnologies.com>",
+        "maintainer_email": "Noel <notypecheck@gmail.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Natural Language :: English",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Topic :: Security :: Cryptography",
+          "Topic :: Software Development :: Libraries"
+        ],
+        "requires_dist": [
+          "argon2-cffi>=18.2.0; extra == 'argon2'",
+          "bcrypt>=3.1.0; extra == 'bcrypt'",
+          "cryptography>=43.0.1; extra == 'totp'"
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Homepage, https://github.com/notypecheck/passlib",
+          "Repository, https://github.com/notypecheck/passlib",
+          "Docs, https://notypecheck.github.io/passlib/",
+          "Issues, https://github.com/notypecheck/passlib/issues",
+          "Changelog, https://github.com/notypecheck/passlib/blob/main/CHANGELOG.md"
+        ],
+        "provides_extra": [
+          "argon2",
+          "bcrypt",
+          "totp"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426",
+          "hashes": {
+            "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "PyYAML",
+        "version": "6.0.5",
+        "dynamic": [
+          "author",
+          "author-email",
+          "classifier",
+          "description",
+          "download-url",
+          "home-page",
+          "license",
+          "license-file",
+          "platform",
+          "project-url",
+          "requires-python",
+          "summary"
+        ],
+        "platform": [
+          "Any"
+        ],
+        "summary": "YAML parser and emitter for Python",
+        "description": "YAML is a data serialization format designed for human readability\nand interaction with scripting languages.  PyYAML is a YAML parser\nand emitter for Python.\n\nPyYAML features a complete YAML 1.1 parser, Unicode support, pickle\nsupport, capable extension API, and sensible error messages.  PyYAML\nsupports standard YAML tags and provides Python-specific tags that\nallow to represent an arbitrary Python object.\n\nPyYAML is applicable for a broad range of tasks from complex\nconfiguration files to object serialization and persistence.\n",
+        "home_page": "https://pyyaml.org/",
+        "download_url": "https://pypi.org/project/PyYAML/",
+        "author": "Kirill Simonov",
+        "author_email": "xi@resolvent.net",
+        "license": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: MIT License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Cython",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Software Development :: Libraries :: Python Modules",
+          "Topic :: Text Processing :: Markup"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Bug Tracker, https://github.com/yaml/pyyaml/issues",
+          "CI, https://github.com/yaml/pyyaml/actions",
+          "Documentation, https://pyyaml.org/wiki/PyYAMLDocumentation",
+          "Mailing lists, http://lists.sourceforge.net/lists/listinfo/yaml-core",
+          "Source Code, https://github.com/yaml/pyyaml"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+          "hashes": {
+            "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "MarkupSafe",
+        "version": "3.0.4",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Safely add untrusted strings to HTML/XML markup.",
+        "description": "<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/markupsafe/refs/heads/stable/docs/_static/markupsafe-name.svg\" alt=\"\" height=\"150\"></div>\n\n# MarkupSafe\n\nMarkupSafe implements a text object that escapes characters so it is\nsafe to use in HTML and XML. Characters that have special meanings are\nreplaced so that they display as the actual characters. This mitigates\ninjection attacks, meaning untrusted user input can safely be displayed\non a page.\n\n\n## Examples\n\n```pycon\n>>> from markupsafe import Markup, escape\n\n>>> # escape replaces special characters and wraps in Markup\n>>> escape(\"<script>alert(document.cookie);</script>\")\nMarkup('&lt;script&gt;alert(document.cookie);&lt;/script&gt;')\n\n>>> # wrap in Markup to mark text \"safe\" and prevent escaping\n>>> Markup(\"<strong>Hello</strong>\")\nMarkup('<strong>hello</strong>')\n\n>>> escape(Markup(\"<strong>Hello</strong>\"))\nMarkup('<strong>hello</strong>')\n\n>>> # Markup is a str subclass\n>>> # methods and operators escape their arguments\n>>> template = Markup(\"Hello <em>{name}</em>\")\n>>> template.format(name='\"World\"')\nMarkup('Hello <em>&#34;World&#34;</em>')\n```\n\n## Donate\n\nThe Pallets organization develops and supports MarkupSafe and other\npopular packages. In order to grow the community of contributors and\nusers, and allow the maintainers to devote more time to the projects,\n[please donate today][].\n\n[please donate today]: https://palletsprojects.com/donate\n\n## Contributing\n\nSee our [detailed contributing documentation][contrib] for many ways to\ncontribute, including reporting issues, requesting features, asking or answering\nquestions, and making PRs.\n\n[contrib]: https://palletsprojects.com/contributing/\n",
+        "description_content_type": "text/markdown",
+        "maintainer_email": "Pallets <contact@palletsprojects.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Web Environment",
+          "Intended Audience :: Developers",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+          "Topic :: Text Processing :: Markup :: HTML",
+          "Typing :: Typed"
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Donate, https://palletsprojects.com/donate",
+          "Documentation, https://markupsafe.palletsprojects.com/",
+          "Changes, https://markupsafe.palletsprojects.com/page/changes/",
+          "Source, https://github.com/pallets/markupsafe/",
+          "Chat, https://discord.gg/pallets"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.15",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "7.0.0-1020-azure",
+    "platform_system": "Linux",
+    "platform_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "python_full_version": "3.12.15",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

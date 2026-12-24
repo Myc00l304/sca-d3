@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "python": "python312",
+  "resolution": "full",
+  "f2": true,
+  "packages": 8,
+  "tree": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.4",
+    "PyYAML": "6.0.5",
+    "bcrypt": "4.3.0",
+    "defusedxml": "0.7.1",
+    "json5": "0.17.3",
+    "passlib": "1.9.6",
+    "wsgidav": "4.3.4"
+  }
+}
