@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "packages": 2,
+  "tree": {
+    "@hono/lambda-edge": "1.0.2",
+    "hono": "5.0.5"
+  }
+}

@@ -412,6 +412,13 @@
   "osv-scanner": "2026-10-28",
   "trivy": "2026-10-28"
  },
+ "GHSA-4wvr-f35r-f8w4": {
+  "dependency-check": "2026-12-25",
+  "grype": "2026-12-25",
+  "npm-audit": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "trivy": "2026-12-25"
+ },
  "GHSA-4x64-245j-54h4": {
   "dependency-check": "2026-12-10",
   "grype": "2026-12-10",
@@ -486,6 +493,12 @@
   "osv-scanner": "2026-11-14",
   "pip-audit": "2026-11-14",
   "trivy": "2026-11-14"
+ },
+ "GHSA-5fhc-4v76-7q52": {
+  "grype": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "pip-audit": "2026-12-25",
+  "trivy": "2026-12-25"
  },
  "GHSA-5g9x-qwh5-33x4": {
   "grype": "2026-11-19",
@@ -637,6 +650,13 @@
   "osv-scanner": "2026-10-30",
   "pip-audit": "2026-10-30",
   "trivy": "2026-10-30"
+ },
+ "GHSA-67xj-gfww-g738": {
+  "dependency-check": "2026-12-25",
+  "grype": "2026-12-25",
+  "npm-audit": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "trivy": "2026-12-25"
  },
  "GHSA-6889-vf6x-f3g5": {
   "dependency-check": "2026-11-12",
@@ -1352,6 +1372,13 @@
   "osv-scanner": "2026-12-23",
   "trivy": "2026-12-23"
  },
+ "GHSA-f3vc-4w2g-4762": {
+  "dependency-check": "2026-12-25",
+  "grype": "2026-12-25",
+  "npm-audit": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "trivy": "2026-12-25"
+ },
  "GHSA-f42p-ffpq-jh5c": {
   "dependency-check": "2026-12-08",
   "grype": "2026-12-09",
@@ -1446,6 +1473,13 @@
   "osv-scanner": "2026-10-22",
   "pip-audit": "2026-10-22",
   "trivy": "2026-10-22"
+ },
+ "GHSA-fchq-xxfc-3c5m": {
+  "dependency-check": "2026-12-25",
+  "grype": "2026-12-25",
+  "npm-audit": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "trivy": "2026-12-25"
  },
  "GHSA-fcw5-h6vw-hqqh": {
   "grype": "2026-12-13",
@@ -2098,6 +2132,13 @@
   "osv-scanner": "2026-10-29",
   "pip-audit": "2026-10-30",
   "trivy": "2026-10-29"
+ },
+ "GHSA-q747-mqgr-4gh7": {
+  "dependency-check": "2026-12-25",
+  "grype": "2026-12-25",
+  "npm-audit": "2026-12-25",
+  "osv-scanner": "2026-12-25",
+  "trivy": "2026-12-25"
  },
  "GHSA-q786-2x7v-hqmc": {
   "grype": "2026-12-10",
@@ -2792,5 +2833,5 @@
   "pip-audit": "2026-12-11",
   "trivy": "2026-12-22"
  },
- "_last_run": "2026-12-24"
+ "_last_run": "2026-12-25"
 }
