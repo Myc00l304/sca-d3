@@ -1,0 +1,2 @@
+pl.thesis.d1:d1-case:jar:1.0.0
+\- com.aayushatharva.brotli4j:native-linux-s390x:jar:1.23.0:compile

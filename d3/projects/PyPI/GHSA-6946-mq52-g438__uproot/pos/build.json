@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "python": "python312",
+  "resolution": "full",
+  "f2": true,
+  "packages": 8,
+  "tree": {
+    "awkward": "2.16.0",
+    "awkward_cpp": "60",
+    "cramjam": "2.15.1",
+    "fsspec": "2026.9.0",
+    "numpy": "2.6.0",
+    "packaging": "26.4",
+    "uproot": "5.7.4",
+    "xxhash": "4.1.0"
+  }
+}

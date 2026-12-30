@@ -1,0 +1,660 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/74/03/d426348a5f13514182c1d1afab2285ec25a94bacc8d2f8d2cc627496754a/uproot-5.7.4-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=497b7db1592f62edf05404884ec235f6cb804a50382a62c8df5f885d138c3695",
+          "hashes": {
+            "sha256": "497b7db1592f62edf05404884ec235f6cb804a50382a62c8df5f885d138c3695"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "uproot",
+        "version": "5.7.4",
+        "summary": "ROOT I/O in pure Python and NumPy.",
+        "description": "<img src=\"https://raw.githubusercontent.com/scikit-hep/uproot5/main/docs-img/logo/logo.svg\" width=\"300px\">\n\n[![PyPI version](https://badge.fury.io/py/uproot.svg)](https://pypi.org/project/uproot)\n[![Conda-Forge](https://img.shields.io/conda/vn/conda-forge/uproot)](https://github.com/conda-forge/uproot-feedstock)\n[![Python 3.10‒3.14](https://img.shields.io/badge/python-3.10%E2%80%923.14-blue)](https://www.python.org)\n[![BSD-3 Clause License](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)\n[![Continuous integration tests](https://github.com/scikit-hep/uproot5/actions/workflows/build-test.yml/badge.svg)](https://github.com/scikit-hep/uproot5/actions)\n\n[![Scikit-HEP](https://scikit-hep.org/assets/images/Scikit--HEP-Project-blue.svg)](https://scikit-hep.org/)\n[![DOI 10.5281/zenodo.4340632](https://zenodo.org/badge/DOI/10.5281/zenodo.4340632.svg)](https://doi.org/10.5281/zenodo.4340632)\n[![Documentation](https://img.shields.io/badge/docs-online-success)](https://uproot.readthedocs.io/)\n[![Gitter](https://img.shields.io/badge/chat-online-success)](https://gitter.im/Scikit-HEP/uproot)\n\n[![NSF-1836650](https://img.shields.io/badge/NSF-1836650-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1836650)\n[![NSF-2121686](https://img.shields.io/badge/NSF-2121686-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2121686)\n[![NSF-2323298](https://img.shields.io/badge/NSF-2323298-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2323298)\n\nUproot is a library for reading and writing [ROOT files](https://root.cern/) in pure Python and NumPy.\n\nUnlike the standard C++ ROOT implementation, Uproot is only an I/O library, primarily intended to stream data into machine learning libraries in Python. Unlike PyROOT and root_numpy, Uproot does not depend on C++ ROOT. Instead, it uses Numpy to cast blocks of data from the ROOT file as Numpy arrays.\n\n<p align=\"center\"><img src=\"https://raw.githubusercontent.com/scikit-hep/uproot5/main/docs-img/diagrams/abstraction-layers.svg\" width=\"700px\"></p>\n\n# Installation\n\nUproot can be installed [from PyPI](https://pypi.org/project/uproot) using pip.\n\n```bash\npip install uproot\n```\n\nUproot is also available using [conda](https://anaconda.org/conda-forge/uproot).\n\n```bash\nconda install -c conda-forge uproot\n```\n\nIf you have already added `conda-forge` as a channel, the `-c conda-forge` is unnecessary. Adding the channel is recommended because it ensures that all of your packages use compatible versions (see [conda-forge docs](https://conda-forge.org/docs/user/introduction.html#how-can-i-install-packages-from-conda-forge)):\n\n```bash\nconda config --add channels conda-forge\nconda update --all\n```\n\n## Getting help\n\n**Start with the [tutorials and reference documentation](https://uproot.readthedocs.io/).**\n\n   * Report bugs, request features, and ask for additional documentation on [GitHub Issues](https://github.com/scikit-hep/uproot5/issues).\n   * If you have a \"How do I...?\" question, start a [GitHub Discussion](https://github.com/scikit-hep/uproot5/discussions) with category \"Q&A\".\n   * Alternatively, ask about it on [StackOverflow with the [uproot] tag](https://stackoverflow.com/questions/tagged/uproot). Be sure to include tags for any other libraries that you use, such as Pandas or PyTorch.\n   * To ask questions in real time, try the Gitter [Scikit-HEP/uproot](https://gitter.im/Scikit-HEP/uproot) chat room.\n\n## Installation for developers\n\nUproot is an ordinary Python library; you can get a copy of the code with\n\n```bash\ngit clone https://github.com/scikit-hep/uproot5.git\n```\n\nand install it locally by calling `pip install -e .` in the repository directory.\n\nIf you need to develop Awkward Array as well, see its [installation for developers](https://github.com/scikit-hep/awkward-1.0#installation-for-developers).\n\n# Dependencies\n\n**Uproot's only strict dependencies are Awkward, Cramjam, xxhash, fsspec, NumPy, packaging.** Strict dependencies are automatically installed by pip (or conda).\n\nThe following libraries are also useful in conjunction with Uproot, but are not necessary. If you call a function that needs one, you'll be prompted to install it. (Conda installs most of these automatically.)\n\n**For accessing remote files:**\n\n   * `s3fs`: if reading files with `s3://` URIs.\n   * `xrootd`: if reading files with `root://` URIs.\n   * HTTP/S access is built in (Python standard library).\n\n**For distributed computing with [Dask](https://www.dask.org/):**\n\n   * `dask`: see [uproot.dask](https://uproot.readthedocs.io/en/latest/uproot._dask.dask.html).\n   * `dask-awkward`: for data with irregular structure (\"jagged\" arrays), see [dask-awkward](https://github.com/dask-contrib/dask-awkward).\n\n**For exporting TTrees to [Pandas](https://pandas.pydata.org/):**\n\n   * `pandas`: if `library=\"pd\"`.\n   * `awkward-pandas`: if `library=\"pd\"` and the data have irregular structure (\"jagged\" arrays), see [awkward-pandas](https://github.com/intake/awkward-pandas).\n\n**For exporting histograms:**\n\n   * `boost-histogram`: if converting histograms to [boost-histogram](https://github.com/scikit-hep/boost-histogram) with `histogram.to_boost()`.\n   * `hist`: if converting histograms to [hist](https://github.com/scikit-hep/hist) with `histogram.to_hist()`.\n\n# Acknowledgements\n\nSupport for this work was provided by NSF cooperative agreements [OAC-1836650](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1836650) and [PHY-2323298](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2323298) (IRIS-HEP), grant [OAC-1450377](https://nsf.gov/awardsearch/showAward?AWD_ID=1450377) (DIANA/HEP), and [PHY-2121686](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2121686) (US-CMS LHC Ops).\n\n\nThanks especially to the gracious help of Uproot contributors (including the [original repository](https://github.com/scikit-hep/uproot)).\n\n<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->\n<!-- prettier-ignore-start -->\n<!-- markdownlint-disable -->\n<table>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/jpivarski\"><img src=\"https://avatars0.githubusercontent.com/u/1852447?v=4?s=100\" width=\"100px;\" alt=\"Jim Pivarski\"/><br /><sub><b>Jim Pivarski</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=jpivarski\" title=\"Code\">💻</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=jpivarski\" title=\"Documentation\">📖</a> <a href=\"#infra-jpivarski\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a> <a href=\"#maintenance-jpivarski\" title=\"Maintenance\">🚧</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/reikdas\"><img src=\"https://avatars0.githubusercontent.com/u/11775615?v=4?s=100\" width=\"100px;\" alt=\"Pratyush Das\"/><br /><sub><b>Pratyush Das</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=reikdas\" title=\"Code\">💻</a> <a href=\"#infra-reikdas\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/chrisburr\"><img src=\"https://avatars3.githubusercontent.com/u/5220533?v=4?s=100\" width=\"100px;\" alt=\"Chris Burr\"/><br /><sub><b>Chris Burr</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=chrisburr\" title=\"Code\">💻</a> <a href=\"#infra-chrisburr\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/plexoos\"><img src=\"https://avatars0.githubusercontent.com/u/5005079?v=4?s=100\" width=\"100px;\" alt=\"Dmitri Smirnov\"/><br /><sub><b>Dmitri Smirnov</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=plexoos\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://www.matthewfeickert.com/\"><img src=\"https://avatars3.githubusercontent.com/u/5142394?v=4?s=100\" width=\"100px;\" alt=\"Matthew Feickert\"/><br /><sub><b>Matthew Feickert</b></sub></a><br /><a href=\"#infra-matthewfeickert\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://www.tamasgal.com\"><img src=\"https://avatars1.githubusercontent.com/u/1730350?v=4?s=100\" width=\"100px;\" alt=\"Tamas Gal\"/><br /><sub><b>Tamas Gal</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=tamasgal\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/kreczko\"><img src=\"https://avatars3.githubusercontent.com/u/1213276?v=4?s=100\" width=\"100px;\" alt=\"Luke Kreczko\"/><br /><sub><b>Luke Kreczko</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=kreczko\" title=\"Code\">💻</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=kreczko\" title=\"Tests\">⚠️</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/nsmith-\"><img src=\"https://avatars2.githubusercontent.com/u/6587412?v=4?s=100\" width=\"100px;\" alt=\"Nicholas Smith\"/><br /><sub><b>Nicholas Smith</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=nsmith-\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/nbiederbeck\"><img src=\"https://avatars1.githubusercontent.com/u/15156697?v=4?s=100\" width=\"100px;\" alt=\"Noah Biederbeck\"/><br /><sub><b>Noah Biederbeck</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=nbiederbeck\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/oshadura\"><img src=\"https://avatars2.githubusercontent.com/u/7012420?v=4?s=100\" width=\"100px;\" alt=\"Oksana Shadura\"/><br /><sub><b>Oksana Shadura</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=oshadura\" title=\"Code\">💻</a> <a href=\"#infra-oshadura\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://iscinumpy.gitlab.io\"><img src=\"https://avatars1.githubusercontent.com/u/4616906?v=4?s=100\" width=\"100px;\" alt=\"Henry Schreiner\"/><br /><sub><b>Henry Schreiner</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=henryiii\" title=\"Code\">💻</a> <a href=\"#infra-henryiii\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=henryiii\" title=\"Tests\">⚠️</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/masonproffitt\"><img src=\"https://avatars3.githubusercontent.com/u/32773304?v=4?s=100\" width=\"100px;\" alt=\"Mason Proffitt\"/><br /><sub><b>Mason Proffitt</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=masonproffitt\" title=\"Code\">💻</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=masonproffitt\" title=\"Tests\">⚠️</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://www.linkedin.com/in/jonas-rembser/\"><img src=\"https://avatars2.githubusercontent.com/u/6578603?v=4?s=100\" width=\"100px;\" alt=\"Jonas Rembser\"/><br /><sub><b>Jonas Rembser</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=guitargeek\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/benkrikler\"><img src=\"https://avatars0.githubusercontent.com/u/4083697?v=4?s=100\" width=\"100px;\" alt=\"benkrikler\"/><br /><sub><b>benkrikler</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=benkrikler\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/HDembinski\"><img src=\"https://avatars0.githubusercontent.com/u/2631586?v=4?s=100\" width=\"100px;\" alt=\"Hans Dembinski\"/><br /><sub><b>Hans Dembinski</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=HDembinski\" title=\"Documentation\">📖</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://marcelrieger.com\"><img src=\"https://avatars0.githubusercontent.com/u/1908734?v=4?s=100\" width=\"100px;\" alt=\"Marcel R.\"/><br /><sub><b>Marcel R.</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=riga\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://turra.web.cern.ch/turra/\"><img src=\"https://avatars3.githubusercontent.com/u/143389?v=4?s=100\" width=\"100px;\" alt=\"Ruggero Turra\"/><br /><sub><b>Ruggero Turra</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=wiso\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/jrueb\"><img src=\"https://avatars2.githubusercontent.com/u/30041073?v=4?s=100\" width=\"100px;\" alt=\"Jonas Rübenach\"/><br /><sub><b>Jonas Rübenach</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=jrueb\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/bfis\"><img src=\"https://avatars0.githubusercontent.com/u/15651150?v=4?s=100\" width=\"100px;\" alt=\"bfis\"/><br /><sub><b>bfis</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=bfis\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/raymondEhlers\"><img src=\"https://avatars0.githubusercontent.com/u/1571927?v=4?s=100\" width=\"100px;\" alt=\"Raymond Ehlers\"/><br /><sub><b>Raymond Ehlers</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=raymondEhlers\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://andrzejnovak.github.io/\"><img src=\"https://avatars1.githubusercontent.com/u/13226500?v=4?s=100\" width=\"100px;\" alt=\"Andrzej Novak\"/><br /><sub><b>Andrzej Novak</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=andrzejnovak\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/bendavid\"><img src=\"https://avatars2.githubusercontent.com/u/4920798?v=4?s=100\" width=\"100px;\" alt=\"Josh Bendavid\"/><br /><sub><b>Josh Bendavid</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=bendavid\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://ddavis.io/\"><img src=\"https://avatars2.githubusercontent.com/u/3202090?v=4?s=100\" width=\"100px;\" alt=\"Doug Davis\"/><br /><sub><b>Doug Davis</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=douglasdavis\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/asymmetry\"><img src=\"https://avatars3.githubusercontent.com/u/679529?v=4?s=100\" width=\"100px;\" alt=\"Chao Gu\"/><br /><sub><b>Chao Gu</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=asymmetry\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/ast0815\"><img src=\"https://avatars2.githubusercontent.com/u/5884065?v=4?s=100\" width=\"100px;\" alt=\"Lukas Koch\"/><br /><sub><b>Lukas Koch</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ast0815\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://irfu.cea.fr/dap/\"><img src=\"https://avatars1.githubusercontent.com/u/17836610?v=4?s=100\" width=\"100px;\" alt=\"Michele Peresano\"/><br /><sub><b>Michele Peresano</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=HealthyPear\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/EdoPro98\"><img src=\"https://avatars1.githubusercontent.com/u/57357892?v=4?s=100\" width=\"100px;\" alt=\"Edoardo\"/><br /><sub><b>Edoardo</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=EdoPro98\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/JMSchoeffmann\"><img src=\"https://avatars1.githubusercontent.com/u/26558330?v=4?s=100\" width=\"100px;\" alt=\"JMSchoeffmann\"/><br /><sub><b>JMSchoeffmann</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=JMSchoeffmann\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/alexander-held\"><img src=\"https://avatars1.githubusercontent.com/u/45009355?v=4?s=100\" width=\"100px;\" alt=\"alexander-held\"/><br /><sub><b>alexander-held</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=alexander-held\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://giordonstark.com/\"><img src=\"https://avatars0.githubusercontent.com/u/761483?v=4?s=100\" width=\"100px;\" alt=\"Giordon Stark\"/><br /><sub><b>Giordon Stark</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=kratsg\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://roneil.xyz\"><img src=\"https://avatars.githubusercontent.com/u/56410978?v=4?s=100\" width=\"100px;\" alt=\"Ryunosuke O'Neil\"/><br /><sub><b>Ryunosuke O'Neil</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ryuwd\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://christopherappold.netlify.app/index.html\"><img src=\"https://avatars.githubusercontent.com/u/28101201?v=4?s=100\" width=\"100px;\" alt=\"ChristopheRappold\"/><br /><sub><b>ChristopheRappold</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ChristopheRappold\" title=\"Documentation\">📖</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://cozzyd.net\"><img src=\"https://avatars.githubusercontent.com/u/9206569?v=4?s=100\" width=\"100px;\" alt=\"Cosmin Deaconu\"/><br /><sub><b>Cosmin Deaconu</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=cozzyd\" title=\"Tests\">⚠️</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=cozzyd\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://peguerosdc.github.io/\"><img src=\"https://avatars.githubusercontent.com/u/7889726?v=4?s=100\" width=\"100px;\" alt=\"Carlos Pegueros\"/><br /><sub><b>Carlos Pegueros</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=peguerosdc\" title=\"Documentation\">📖</a> <a href=\"#example-peguerosdc\" title=\"Examples\">💡</a> <a href=\"https://github.com/scikit-hep/uproot5/commits?author=peguerosdc\" title=\"Tests\">⚠️</a> <a href=\"#tutorial-peguerosdc\" title=\"Tutorials\">✅</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/btovar\"><img src=\"https://avatars.githubusercontent.com/u/3081826?v=4?s=100\" width=\"100px;\" alt=\"Benjamin Tovar\"/><br /><sub><b>Benjamin Tovar</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=btovar\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://duncanmmacleod.github.io\"><img src=\"https://avatars.githubusercontent.com/u/1618530?v=4?s=100\" width=\"100px;\" alt=\"Duncan Macleod\"/><br /><sub><b>Duncan Macleod</b></sub></a><br /><a href=\"#infra-duncanmmacleod\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/mpad\"><img src=\"https://avatars.githubusercontent.com/u/1219868?v=4?s=100\" width=\"100px;\" alt=\"mpad\"/><br /><sub><b>mpad</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=mpad\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/pfackeldey\"><img src=\"https://avatars.githubusercontent.com/u/18463582?v=4?s=100\" width=\"100px;\" alt=\"Peter Fackeldey\"/><br /><sub><b>Peter Fackeldey</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=pfackeldey\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://blog.kushkothari.in\"><img src=\"https://avatars.githubusercontent.com/u/53650538?v=4?s=100\" width=\"100px;\" alt=\"Kush Kothari\"/><br /><sub><b>Kush Kothari</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=kkothari2001\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/aryan26roy\"><img src=\"https://avatars.githubusercontent.com/u/50577809?v=4?s=100\" width=\"100px;\" alt=\"Aryan Roy\"/><br /><sub><b>Aryan Roy</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=aryan26roy\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://blog.jling.dev\"><img src=\"https://avatars.githubusercontent.com/u/5306213?v=4?s=100\" width=\"100px;\" alt=\"Jerry Ling\"/><br /><sub><b>Jerry Ling</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=Moelf\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/kakwok\"><img src=\"https://avatars.githubusercontent.com/u/12798013?v=4?s=100\" width=\"100px;\" alt=\"kakwok\"/><br /><sub><b>kakwok</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=kakwok\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/veprbl\"><img src=\"https://avatars.githubusercontent.com/u/245573?v=4?s=100\" width=\"100px;\" alt=\"Dmitry Kalinkin\"/><br /><sub><b>Dmitry Kalinkin</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=veprbl\" title=\"Code\">💻</a> <a href=\"#infra-veprbl\" title=\"Infrastructure (Hosting, Build-Tools, etc)\">🚇</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/nikoladze\"><img src=\"https://avatars.githubusercontent.com/u/3707225?v=4?s=100\" width=\"100px;\" alt=\"Nikolai Hartmann\"/><br /><sub><b>Nikolai Hartmann</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=nikoladze\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://www.lieret.net\"><img src=\"https://avatars.githubusercontent.com/u/13602468?v=4?s=100\" width=\"100px;\" alt=\"Kilian Lieret\"/><br /><sub><b>Kilian Lieret</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=klieret\" title=\"Documentation\">📖</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/dcervenkov\"><img src=\"https://avatars.githubusercontent.com/u/23052054?v=4?s=100\" width=\"100px;\" alt=\"Daniel Cervenkov\"/><br /><sub><b>Daniel Cervenkov</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=dcervenkov\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/beojan\"><img src=\"https://avatars.githubusercontent.com/u/3727925?v=4?s=100\" width=\"100px;\" alt=\"Beojan Stanislaus\"/><br /><sub><b>Beojan Stanislaus</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=beojan\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/agoose77\"><img src=\"https://avatars.githubusercontent.com/u/1248413?v=4?s=100\" width=\"100px;\" alt=\"Angus Hollands\"/><br /><sub><b>Angus Hollands</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=agoose77\" title=\"Code\">💻</a> <a href=\"#maintenance-agoose77\" title=\"Maintenance\">🚧</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/lobis\"><img src=\"https://avatars.githubusercontent.com/u/35803280?v=4?s=100\" width=\"100px;\" alt=\"Luis Antonio Obis Aparicio\"/><br /><sub><b>Luis Antonio Obis Aparicio</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=lobis\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/renyhp\"><img src=\"https://avatars.githubusercontent.com/u/20142663?v=4?s=100\" width=\"100px;\" alt=\"renyhp\"/><br /><sub><b>renyhp</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=renyhp\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/lgray\"><img src=\"https://avatars.githubusercontent.com/u/1068089?v=4?s=100\" width=\"100px;\" alt=\"Lindsey Gray\"/><br /><sub><b>Lindsey Gray</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=lgray\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/ioanaif\"><img src=\"https://avatars.githubusercontent.com/u/9751871?v=4?s=100\" width=\"100px;\" alt=\"ioanaif\"/><br /><sub><b>ioanaif</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ioanaif\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/natsukium\"><img src=\"https://avatars.githubusercontent.com/u/25083790?v=4?s=100\" width=\"100px;\" alt=\"OTABI Tomoya\"/><br /><sub><b>OTABI Tomoya</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=natsukium\" title=\"Tests\">⚠️</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/JostMigenda\"><img src=\"https://avatars.githubusercontent.com/u/16189747?v=4?s=100\" width=\"100px;\" alt=\"Jost Migenda\"/><br /><sub><b>Jost Migenda</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=JostMigenda\" title=\"Documentation\">📖</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://glepage.com\"><img src=\"https://avatars.githubusercontent.com/u/33058747?v=4?s=100\" width=\"100px;\" alt=\"Gaétan Lepage\"/><br /><sub><b>Gaétan Lepage</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=GaetanLepage\" title=\"Tests\">⚠️</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/HaarigerHarald\"><img src=\"https://avatars.githubusercontent.com/u/8050292?v=4?s=100\" width=\"100px;\" alt=\"HaarigerHarald\"/><br /><sub><b>HaarigerHarald</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=HaarigerHarald\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/bnavigator\"><img src=\"https://avatars.githubusercontent.com/u/4623504?v=4?s=100\" width=\"100px;\" alt=\"Ben Greiner\"/><br /><sub><b>Ben Greiner</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=bnavigator\" title=\"Tests\">⚠️</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://tooldev.de\"><img src=\"https://avatars.githubusercontent.com/u/1640386?v=4?s=100\" width=\"100px;\" alt=\"Robin Sonnabend\"/><br /><sub><b>Robin Sonnabend</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=YSelfTool\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/bojohnson5\"><img src=\"https://avatars.githubusercontent.com/u/20647190?v=4?s=100\" width=\"100px;\" alt=\"Bo Johnson\"/><br /><sub><b>Bo Johnson</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=bojohnson5\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/milesgranger\"><img src=\"https://avatars.githubusercontent.com/u/13764397?v=4?s=100\" width=\"100px;\" alt=\"Miles\"/><br /><sub><b>Miles</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=milesgranger\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/djw9497\"><img src=\"https://avatars.githubusercontent.com/u/51672890?v=4?s=100\" width=\"100px;\" alt=\"djw9497\"/><br /><sub><b>djw9497</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=djw9497\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/Pepesob\"><img src=\"https://avatars.githubusercontent.com/u/113636251?v=4?s=100\" width=\"100px;\" alt=\"Piotr Sobczyński\"/><br /><sub><b>Piotr Sobczyński</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=Pepesob\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/giedrius2020\"><img src=\"https://avatars.githubusercontent.com/u/71819123?v=4?s=100\" width=\"100px;\" alt=\"Giedrius Juškevičius\"/><br /><sub><b>Giedrius Juškevičius</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=giedrius2020\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/MatousVozak\"><img src=\"https://avatars.githubusercontent.com/u/33348191?v=4?s=100\" width=\"100px;\" alt=\"MatousVozak\"/><br /><sub><b>MatousVozak</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=MatousVozak\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/rossodisera\"><img src=\"https://avatars.githubusercontent.com/u/46961664?v=4?s=100\" width=\"100px;\" alt=\"Andrea Serafini\"/><br /><sub><b>Andrea Serafini</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=rossodisera\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"http://www.ariostas.com\"><img src=\"https://avatars.githubusercontent.com/u/7596837?v=4?s=100\" width=\"100px;\" alt=\"Andres Rios Tascon\"/><br /><sub><b>Andres Rios Tascon</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ariostas\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/ikrommyd\"><img src=\"https://avatars.githubusercontent.com/u/82155404?v=4?s=100\" width=\"100px;\" alt=\"Iason Krommydas\"/><br /><sub><b>Iason Krommydas</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ikrommyd\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/fstrug\"><img src=\"https://avatars.githubusercontent.com/u/84533949?v=4?s=100\" width=\"100px;\" alt=\"fstrug\"/><br /><sub><b>fstrug</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=fstrug\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/zlmarshall\"><img src=\"https://avatars.githubusercontent.com/u/10702398?v=4?s=100\" width=\"100px;\" alt=\"Zach Marshall\"/><br /><sub><b>Zach Marshall</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=zlmarshall\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/mrzimu\"><img src=\"https://avatars.githubusercontent.com/u/74824770?v=4?s=100\" width=\"100px;\" alt=\"Mingrun Li\"/><br /><sub><b>Mingrun Li</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=mrzimu\" title=\"Code\">💻</a></td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/ianna\"><img src=\"https://avatars.githubusercontent.com/u/1390682?v=4?s=100\" width=\"100px;\" alt=\"Ianna Osborne\"/><br /><sub><b>Ianna Osborne</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=ianna\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/Rachit931\"><img src=\"https://avatars.githubusercontent.com/u/199397286?v=4?s=100\" width=\"100px;\" alt=\"Rachit931\"/><br /><sub><b>Rachit931</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=Rachit931\" title=\"Documentation\">📖</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/wdconinc\"><img src=\"https://avatars.githubusercontent.com/u/4656391?v=4?s=100\" width=\"100px;\" alt=\"Wouter Deconinck\"/><br /><sub><b>Wouter Deconinck</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=wdconinc\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/KaranSinghDev\"><img src=\"https://avatars.githubusercontent.com/u/102300776?v=4?s=100\" width=\"100px;\" alt=\"Karan Singh\"/><br /><sub><b>Karan Singh</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=KaranSinghDev\" title=\"Code\">💻</a></td>\n      <td align=\"center\" valign=\"top\" width=\"14.28%\"><a href=\"https://github.com/nickwp\"><img src=\"https://avatars.githubusercontent.com/u/9571544?v=4?s=100\" width=\"100px;\" alt=\"Nick Prouse\"/><br /><sub><b>Nick Prouse</b></sub></a><br /><a href=\"https://github.com/scikit-hep/uproot5/commits?author=nickwp\" title=\"Code\">💻</a></td>\n    </tr>\n  </tbody>\n</table>\n\n<!-- markdownlint-restore -->\n<!-- prettier-ignore-end -->\n\n<!-- ALL-CONTRIBUTORS-LIST:END -->\n\n💻: code, 📖: documentation, 🚇: infrastructure, 🚧: maintainance, ⚠: tests/feedback, 🤔: foundational ideas.\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Jim Pivarski <jpivarski@gmail.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Information Technology",
+          "Intended Audience :: Science/Research",
+          "Operating System :: MacOS",
+          "Operating System :: POSIX",
+          "Operating System :: Unix",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Topic :: Scientific/Engineering",
+          "Topic :: Scientific/Engineering :: Information Analysis",
+          "Topic :: Scientific/Engineering :: Mathematics",
+          "Topic :: Scientific/Engineering :: Physics",
+          "Topic :: Software Development",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "awkward>=2.8.2",
+          "cramjam>=2.5.0",
+          "fsspec!=2026.2.0",
+          "numpy",
+          "packaging",
+          "typing-extensions>=4.1.0; python_version < '3.11'",
+          "xxhash",
+          "kvikio-cu12; extra == 'gds-cu12'",
+          "nvidia-nvcomp-cu12; extra == 'gds-cu12'",
+          "kvikio-cu13; extra == 'gds-cu13'",
+          "nvidia-nvcomp-cu13; extra == 'gds-cu13'",
+          "aiohttp; extra == 'http'",
+          "s3fs; extra == 's3'",
+          "fsspec-xrootd>=0.5.0; extra == 'xrootd'"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Download, https://github.com/scikit-hep/uproot5/releases",
+          "Homepage, https://github.com/scikit-hep/uproot5"
+        ],
+        "provides_extra": [
+          "gds-cu12",
+          "gds-cu13",
+          "http",
+          "s3",
+          "xrootd"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/f3/a1/9393e4fc970ceb313bcdfd20c59522a55e61dcb7cdc31187989f228d565f/awkward-2.16.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=9747a512bf82f19f03f30beb39815b6d38a1937dc66677d1483698b576d16a49",
+          "hashes": {
+            "sha256": "9747a512bf82f19f03f30beb39815b6d38a1937dc66677d1483698b576d16a49"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "awkward",
+        "version": "2.16.0",
+        "summary": "Manipulate JSON-like data with NumPy-like idioms.",
+        "description": "<a href=\"https://github.com/scikit-hep/awkward\">\n    <img src=\"https://github.com/scikit-hep/awkward/raw/main/docs-img/logo/logo-300px.png\">\n</a>\n\n\n[![PyPI version](https://badge.fury.io/py/awkward.svg)](https://pypi.org/project/awkward)\n[![Conda-Forge](https://img.shields.io/conda/vn/conda-forge/awkward)](https://github.com/conda-forge/awkward-feedstock)\n[![Python 3.11‒3.15](https://img.shields.io/badge/python-3.11%E2%80%923.15-blue)](https://www.python.org)\n[![BSD-3 Clause License](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)\n[![Build Test](https://github.com/scikit-hep/awkward/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/scikit-hep/awkward/actions/workflows/ci.yml)\n[![Property Tests](https://github.com/scikit-hep/awkward/actions/workflows/property-tests.yml/badge.svg?branch=main)](https://github.com/scikit-hep/awkward/actions/workflows/property-tests.yml)\n\n[![Scikit-HEP](https://scikit-hep.org/assets/images/Scikit--HEP-Project-blue.svg)](https://scikit-hep.org/)\n[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4341376.svg)](https://doi.org/10.5281/zenodo.4341376)\n[![Documentation](https://img.shields.io/badge/docs-online-success)](https://awkward-array.org/)\n\n[![NSF-1836650](https://img.shields.io/badge/NSF-1836650-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1836650)\n[![NSF-2103945](https://img.shields.io/badge/NSF-2103945-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2103945)\n[![NSF-2121686](https://img.shields.io/badge/NSF-2121686-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2121686)\n[![NSF-2323298](https://img.shields.io/badge/NSF-2323298-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2323298)\n\nAwkward Array is a library for **nested, variable-sized data**, including arbitrary-length lists, records, mixed types, and missing data, using **NumPy-like idioms**.\n\nArrays are **dynamically typed**, but operations on them are **compiled and fast**. Their behavior coincides with NumPy when array dimensions are regular and generalizes when they're not.\n\n# Motivating example\n\nGiven an array of lists of objects with `x`, `y` fields (with nested lists in the `y` field),\n\n```python\nimport awkward as ak\n\narray = ak.Array([\n    [{\"x\": 1.1, \"y\": [1]}, {\"x\": 2.2, \"y\": [1, 2]}, {\"x\": 3.3, \"y\": [1, 2, 3]}],\n    [],\n    [{\"x\": 4.4, \"y\": [1, 2, 3, 4]}, {\"x\": 5.5, \"y\": [1, 2, 3, 4, 5]}]\n])\n```\n\nthe following slices out the `y` values, drops the first element from each inner list, and runs NumPy's `np.square` function on everything that is left:\n\n```python\noutput = np.square(array[\"y\", ..., 1:])\n```\n\nThe result is\n\n```python\n[\n    [[], [4], [4, 9]],\n    [],\n    [[4, 9, 16], [4, 9, 16, 25]]\n]\n```\n\nThe equivalent using only Python is\n\n```python\noutput = []\nfor sublist in array:\n    tmp1 = []\n    for record in sublist:\n        tmp2 = []\n        for number in record[\"y\"][1:]:\n            tmp2.append(np.square(number))\n        tmp1.append(tmp2)\n    output.append(tmp1)\n```\n\nThe expression using Awkward Arrays is more concise, using idioms familiar from NumPy, and it also has NumPy-like performance. For a similar problem 10 million times larger than the one above (single-threaded on a 2.2 GHz processor),\n\n   * the Awkward Array one-liner takes **1.5 seconds** to run and uses **2.1 GB** of memory,\n   * the equivalent using Python lists and dicts takes **140 seconds** to run and uses **22 GB** of memory.\n\nAwkward Array is even faster when used in [Numba](https://numba.pydata.org/)'s JIT-compiled functions.\n\nSee the [Getting started](https://awkward-array.org/doc/main/getting-started/index.html) documentation on [awkward-array.org](https://awkward-array.org) for an introduction, including a [no-install demo](https://awkward-array.org/doc/main/_static/try-it.html) you can try in your web browser.\n\n# Getting help\n\n   * View the documentation on [awkward-array.org](https://awkward-array.org/).\n   * Report bugs, request features, and ask for additional documentation on [GitHub Issues](https://github.com/scikit-hep/awkward/issues).\n   * If you have a \"How do I...?\" question, start a [GitHub Discussion](https://github.com/scikit-hep/awkward/discussions) with category \"Q&A\".\n\n# Installation\n\nAwkward Array can be installed from [PyPI](https://pypi.org/project/awkward) using pip:\n\n```bash\npip install awkward\n```\n\nThe `awkward` package is pure Python, and it will download the `awkward-cpp` compiled components as a dependency. If there is no `awkward-cpp` binary package (wheel) for your platform and Python version, pip will attempt to compile it from source (which has additional dependencies, such as a C++ compiler).\n\nAwkward Array is also available on [conda-forge](https://conda-forge.org/docs/user/introduction.html#how-can-i-install-packages-from-conda-forge):\n\n```bash\nconda install -c conda-forge awkward\n```\n\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Jim Pivarski <jpivarski@gmail.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Information Technology",
+          "Intended Audience :: Science/Research",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX :: Linux",
+          "Operating System :: Unix",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Free Threading",
+          "Programming Language :: Python :: Free Threading :: 3 - Stable",
+          "Topic :: Scientific/Engineering",
+          "Topic :: Scientific/Engineering :: Information Analysis",
+          "Topic :: Scientific/Engineering :: Mathematics",
+          "Topic :: Scientific/Engineering :: Physics",
+          "Topic :: Software Development",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "awkward-cpp==60",
+          "fsspec>=2022.11.0",
+          "numpy>=2.0.0",
+          "packaging"
+        ],
+        "requires_python": ">=3.11",
+        "project_url": [
+          "Bug Tracker, https://github.com/scikit-hep/awkward/issues",
+          "Discussions, https://github.com/scikit-hep/awkward/discussions",
+          "Documentation, https://awkward-array.org",
+          "Homepage, https://github.com/scikit-hep/awkward",
+          "Releases, https://github.com/scikit-hep/awkward/releases",
+          "Source Code, https://github.com/scikit-hep/awkward"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/b4/48/ab33537afa32eeabaad3de5ab5f5bed9387b09dce9d1033b53c599d0b530/awkward_cpp-60-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=1cae36a440db4d0dbcbe425e9d66f670c98ad9a31cf0ea0f543d9258c1388878",
+          "hashes": {
+            "sha256": "1cae36a440db4d0dbcbe425e9d66f670c98ad9a31cf0ea0f543d9258c1388878"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "awkward_cpp",
+        "version": "60",
+        "summary": "CPU kernels and compiled extensions for Awkward Array",
+        "description": "# `awkward-cpp`\n\n`awkward-cpp` provides precompiled routines for the `awkward` package. It is not useful on its own, only as a dependency for `awkward `.\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Jim Pivarski <jpivarski@gmail.com>",
+        "maintainer_email": "Scikit-HEP <scikit-hep-admins@googlegroups.com>",
+        "license_expression": "BSD-3-Clause AND MIT",
+        "license_file": [
+          "LICENSE",
+          "rapidjson/license.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Information Technology",
+          "Intended Audience :: Science/Research",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX :: Linux",
+          "Operating System :: Unix",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Topic :: Scientific/Engineering",
+          "Topic :: Scientific/Engineering :: Information Analysis",
+          "Topic :: Scientific/Engineering :: Mathematics",
+          "Topic :: Scientific/Engineering :: Physics",
+          "Topic :: Software Development",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "numpy>=2.0.0"
+        ],
+        "requires_python": ">=3.11",
+        "project_url": [
+          "Homepage, https://github.com/scikit-hep/awkward",
+          "Documentation, https://awkward-array.org",
+          "Source Code, https://github.com/scikit-hep/awkward",
+          "Bug Tracker, https://github.com/scikit-hep/awkward/issues",
+          "Discussions, https://github.com/scikit-hep/awkward/discussions",
+          "Releases, https://github.com/scikit-hep/awkward/releases"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/fa/9a/7592dfc3a6758c4926a8bc2c787c124355e58992af4c33d7866de6b7cb45/cramjam-2.15.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=0883ba09452f4f4d493695540c41d94f9fa80702a45c62278bd26471c26ee82d",
+          "hashes": {
+            "sha256": "0883ba09452f4f4d493695540c41d94f9fa80702a45c62278bd26471c26ee82d"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "cramjam",
+        "version": "2.15.1",
+        "description": "# cramjam\n\n---\n\n[![CI](https://github.com/milesgranger/cramjam/actions/workflows/CI.yml/badge.svg)](https://github.com/milesgranger/cramjam/actions/workflows/CI.yml)\n[![Downloads](https://pepy.tech/badge/cramjam/month)](https://pepy.tech/project/cramjam)\n[![PyPI](https://img.shields.io/pypi/v/cramjam.svg)](https://pypi.org/project/cramjam)\n[![Conda Version](https://img.shields.io/conda/vn/conda-forge/cramjam.svg)](https://anaconda.org/conda-forge/cramjam)\n[![NPM Version](https://img.shields.io/npm/v/cramjam)](https://www.npmjs.com/package/cramjam)\n\n[API Documentation](https://milesgranger.github.io/cramjam/cramjam.html)\n\n### Install (Python)\n\n```commandline\npip install --upgrade cramjam  # Requires no Python or system dependencies!\n```\n\n#### Pure-Rust backend\n\nBy default zstd, lz4, bzip2, xz and deflate/gzip/zlib use their C libraries.\nTo use [libcramjam](https://github.com/cramjam/libcramjam)'s pure-Rust\nimplementations instead (same API, no C), install the add-on and select it\nbefore `cramjam` is imported:\n\n```commandline\npip install --upgrade \"cramjam[pure-rust]\"\nexport CRAMJAM_BACKEND=pure-rust  # `cramjam.backend` reports which is active\n```\n\nOutput is interchangeable between backends, but the compressed bytes may differ.\n\n#### Limit decompressed output\n\nThe one-shot `decompress` functions for the standard codecs, plus\n`snappy.decompress_raw` and `lz4.decompress_block`, accept an optional keyword-only\n`max_output_size` in bytes:\n\n```python\ntry:\n    decoded = cramjam.zstd.decompress(compressed, max_output_size=16 * 1024 * 1024)\nexcept cramjam.OutputLimitExceededError:  # a subclass of cramjam.DecompressionError\n    ...\n```\n\nExceeding the limit raises an error; it never returns truncated output. The limit\nis cumulative across all frames decoded by a call. Zero permits only empty\noutput. Omitting the option (or passing `None`) preserves the existing behavior.\n\nThe default backend supports all standard codecs. The pure-Rust backend currently\nsupports bounded Snappy, Brotli and Bzip2; other codecs reject a requested limit\nwith `NotImplementedError`. This limits output storage, not decoder workspace or\ntotal process memory. In particular, pure-Rust Bzip2 may temporarily retain about\n44.5 MiB of decoded block data before writing to the bounded sink.\n\nSee [bounded decompression](docs/index.md#bounded-decompression) for backend\nlimitations, allocation errors and the intentional differences in `output_len`\nsemantics between bounded and unbounded calls.\n\n## Development\n\nInstall the locked development dependencies, build the extension, and run the\ntest suite:\n\n```bash\nmake dev-setup\nmake test\n```\n\nRust checks can be run separately with `cargo test`.\n\n### Install (JavaScript / TypeScript)\n\n```commandline\nnpm install cramjam\n```\n\n### CLI\n\nA CLI interface is available as [`cramjam-cli`](https://github.com/cramjam/cramjam-cli)\n\n### libcramjam\n\nA Rust crate and C friendly library available at [libcramjam](https://github.com/cramjam/libcramjam)\n\n---\n\nExtremely thin and easy-to-install Python bindings to de/compression algorithms in Rust.\nAllows for using algorithms such as Snappy, without any system or other python dependencies.\n\n---\n\n##### Benchmarks\n\nSome basic benchmarks are available [in the benchmarks directory](./benchmarks/README.md)\n\n---\n\nAvailable algorithms:\n\n- [x] Snappy&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.snappy`\n- [x] Brotli&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.brotli`\n- [x] Bzip2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.bzip2`\n- [x] Lz4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.lz4`\n- [x] Gzip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.gzip`\n- [x] Zlib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.zlib`\n- [x] Deflate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.deflate`\n- [x] ZSTD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.zstd`\n- [x] XZ / LZMA&nbsp;&nbsp;`cramjam.xz`\n\nExperimental (Requires build from source enabling each feature):\n\n- [x] Blosc2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.experimental.blosc2`\n- [x] ISA-L backend _(only on 64-bit targets)_\n  - [x] igzip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.experimental.igzip`\n  - [x] ideflate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.experimental.ideflate`\n  - [x] izlib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cramjam.experimental.izlib`\n\nAll available for use as:\n\n```python\n>>> import cramjam\n>>> import numpy as np\n>>> compressed = cramjam.snappy.compress(b\"bytes here\")\n>>> decompressed = cramjam.snappy.decompress(compressed)\n>>> decompressed\ncramjam.Buffer(len=10)  # an object which implements the buffer protocol\n>>> bytes(decompressed)\nb\"bytes here\"\n>>> np.frombuffer(decompressed, dtype=np.uint8)\narray([ 98, 121, 116, 101, 115,  32, 104, 101, 114, 101], dtype=uint8)\n```\n\nWhere the API is `cramjam.<compression-variant>.compress/decompress` and accepts\n`bytes`/`bytearray`/`numpy.array`/`cramjam.File`/`cramjam.Buffer` / `memoryview` objects.\n\n**de/compress_into**\nAdditionally, all variants support `decompress_into` and `compress_into`.\nEx.\n\n```python\n>>> import numpy as np\n>>> from cramjam import snappy, Buffer\n>>>\n>>> data = np.frombuffer(b'some bytes here', dtype=np.uint8)\n>>> data\narray([115, 111, 109, 101,  32,  98, 121, 116, 101, 115,  32, 104, 101,\n       114, 101], dtype=uint8)\n>>>\n>>> compressed = Buffer()\n>>> snappy.compress_into(data, compressed)\n33  # 33 bytes written to compressed buffer\n>>>\n>>> compressed.tell()  # Where is the buffer position?\n33  # goodie!\n>>>\n>>> compressed.seek(0)  # Go back to the start of the buffer so we can prepare to decompress\n>>> decompressed = b'0' * len(data)  # let's write to `bytes` as output\n>>> decompressed\nb'000000000000000'\n>>>\n>>> snappy.decompress_into(compressed, decompressed)\n15  # 15 bytes written to decompressed\n>>> decompressed\nb'some bytes here'\n```\n\n[TypeScript](./cramjam-js/README.md):\n\n```typescript\nimport {Compress, Decompress} from 'cramjam';\n\nconst decoder = new TextDecoder();\nconst encoder = new TextEncoder();\n\nconst str = 'hello, world';\nconst encoded = encoder.encode(str);\n\nconst compressed = Compress.brotli(encoded);\nconst decompressed = Decompress.brotli(compressed);\n\nconst decoded = decoder.decode(decompressed);\n```\n\n",
+        "description_content_type": "text/markdown; charset=UTF-8; variant=GFM",
+        "keywords": [
+          "compression",
+          "decompression",
+          "snappy",
+          "zstd",
+          "bz2",
+          "gzip",
+          "lz4",
+          "brotli",
+          "deflate",
+          "blosc2"
+        ],
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Typing :: Typed"
+        ],
+        "requires_dist": [
+          "black==26.10.1 ; extra == 'dev'",
+          "numpy ; extra == 'dev'",
+          "pytest>=9.0.3 ; extra == 'dev'",
+          "pytest-xdist ; extra == 'dev'",
+          "pytest-benchmark ; extra == 'dev'",
+          "hypothesis>=6.165.10 ; extra == 'dev'",
+          "cramjam-pure-rust==2.15.1 ; extra == 'pure-rust'"
+        ],
+        "requires_python": ">=3.11",
+        "project_url": [
+          "documentation, https://docs.rs/cramjam/latest/cramjam",
+          "homepage, https://github.com/milesgranger/pyrus-cramjam",
+          "repository, https://github.com/milesgranger/pyrus-cramjam"
+        ],
+        "provides_extra": [
+          "dev",
+          "pure-rust"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+          "hashes": {
+            "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "fsspec",
+        "version": "2026.9.0",
+        "summary": "File-system specification",
+        "description": "# filesystem_spec\n\n[![PyPI version](https://badge.fury.io/py/fsspec.svg)](https://pypi.python.org/pypi/fsspec/)\n[![Anaconda-Server Badge](https://anaconda.org/conda-forge/fsspec/badges/version.svg)](https://anaconda.org/conda-forge/fsspec)\n![Build](https://github.com/fsspec/filesystem_spec/workflows/CI/badge.svg)\n[![Docs](https://readthedocs.org/projects/filesystem-spec/badge/?version=latest)](https://filesystem-spec.readthedocs.io/en/latest/?badge=latest)\n\nA specification for pythonic filesystems.\n\n## Install\n\n```bash\npip install fsspec\n```\n\nwould install the base fsspec. Various optionally supported features might require specification of custom\nextra require, e.g. `pip install fsspec[ssh]` will install dependencies for `ssh` backends support.\nUse `pip install fsspec[full]` for installation of all known extra dependencies.\n\nUp-to-date package also provided through conda-forge distribution:\n\n```bash\nconda install -c conda-forge fsspec\n```\n\n\n## Purpose\n\nTo produce a template or specification for a file-system interface, that specific implementations should follow,\nso that applications making use of them can rely on a common behaviour and not have to worry about the specific\ninternal implementation decisions with any given backend. Many such implementations are included in this package,\nor in sister projects such as `s3fs` and `gcsfs`.\n\nIn addition, if this is well-designed, then additional functionality, such as a key-value store or FUSE\nmounting of the file-system implementation may be available for all implementations \"for free\".\n\n## Documentation\n\nPlease refer to [RTD](https://filesystem-spec.readthedocs.io/en/latest/?badge=latest)\n\n## Develop\n\nfsspec uses GitHub Actions for CI. Environment files can be found\nin the \"ci/\" directory. Note that the main environment is called \"py38\",\nbut it is expected that the version of python installed be adjustable at\nCI runtime. For local use, pick a version suitable for you.\n\n```bash\n# For a new environment (mamba / conda).\nmamba create -n fsspec -c conda-forge  python=3.10 -y\nconda activate fsspec\n\n# Standard dev install with docs and tests.\npip install -e \".[dev,doc,test]\"\n\n# Full tests except for downstream\npip install s3fs\npip uninstall s3fs\npip install -e .[dev,doc,test_full]\npip install s3fs --no-deps\npytest -v\n\n# Downstream tests.\nsh install_s3fs.sh\n# Windows powershell.\ninstall_s3fs.sh\n```\n\n### Testing\n\nTests can be run in the dev environment, if activated, via ``pytest fsspec``.\n\nThe full fsspec suite requires a system-level docker, docker-compose, and fuse\ninstallation. If only making changes to one backend implementation, it is\nnot generally necessary to run all tests locally.\n\nIt is expected that contributors ensure that any change to fsspec does not\ncause issues or regressions for either other fsspec-related packages such\nas gcsfs and s3fs, nor for downstream users of fsspec. The \"downstream\" CI\nrun and corresponding environment file run a set of tests from the dask\ntest suite, and very minimal tests against pandas and zarr from the\ntest_downstream.py module in this repo.\n\n### Code Formatting\n\nfsspec uses [Black](https://black.readthedocs.io/en/stable) to ensure\na consistent code format throughout the project.\nRun ``black fsspec`` from the root of the filesystem_spec repository to\nauto-format your code. Additionally, many editors have plugins that will apply\n``black`` as you edit files. ``black`` is included in the ``tox`` environments.\n\nOptionally, you may wish to setup [pre-commit hooks](https://pre-commit.com) to\nautomatically run ``black`` when you make a git commit.\nRun ``pre-commit install --install-hooks`` from the root of the\nfilesystem_spec repository to setup pre-commit hooks. ``black`` will now be run\nbefore you commit, reformatting any changed files. You can format without\ncommitting via ``pre-commit run`` or skip these checks with ``git commit\n--no-verify``.\n\n## Support\n\nWork on this repository is supported in part by:\n\n\"Anaconda, Inc. - Advancing AI through open source.\"\n\n<a href=\"https://anaconda.com/\"><img src=\"https://camo.githubusercontent.com/b8555ef2222598ed37ce38ac86955febbd25de7619931bb7dd3c58432181d3b6/68747470733a2f2f626565776172652e6f72672f636f6d6d756e6974792f6d656d626572732f616e61636f6e64612f616e61636f6e64612d6c617267652e706e67\" alt=\"anaconda logo\" width=\"40%\"/></a>\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "file"
+        ],
+        "maintainer_email": "Martin Durant <mdurant@anaconda.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Intended Audience :: Developers",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14"
+        ],
+        "requires_dist": [
+          "adlfs; extra == 'abfs'",
+          "adlfs; extra == 'adl'",
+          "pyarrow>=1; extra == 'arrow'",
+          "dask; extra == 'dask'",
+          "distributed; extra == 'dask'",
+          "pre-commit; extra == 'dev'",
+          "ruff>=0.5; extra == 'dev'",
+          "numpydoc; extra == 'doc'",
+          "sphinx; extra == 'doc'",
+          "sphinx-design; extra == 'doc'",
+          "sphinx-rtd-theme; extra == 'doc'",
+          "yarl; extra == 'doc'",
+          "dropbox; extra == 'dropbox'",
+          "dropboxdrivefs; extra == 'dropbox'",
+          "requests; extra == 'dropbox'",
+          "adlfs; extra == 'full'",
+          "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'full'",
+          "dask; extra == 'full'",
+          "distributed; extra == 'full'",
+          "dropbox; extra == 'full'",
+          "dropboxdrivefs; extra == 'full'",
+          "fusepy; extra == 'full'",
+          "gcsfs>=2026.4.0; extra == 'full'",
+          "libarchive-c; extra == 'full'",
+          "ocifs; extra == 'full'",
+          "panel; extra == 'full'",
+          "paramiko; extra == 'full'",
+          "pyarrow>=1; extra == 'full'",
+          "pygit2; extra == 'full'",
+          "requests; extra == 'full'",
+          "s3fs>=2026.6.0; extra == 'full'",
+          "smbprotocol; extra == 'full'",
+          "tqdm; extra == 'full'",
+          "fusepy; extra == 'fuse'",
+          "gcsfs>=2026.4.0; extra == 'gcs'",
+          "pygit2; extra == 'git'",
+          "requests; extra == 'github'",
+          "gcsfs>=2026.4.0; extra == 'gs'",
+          "panel; extra == 'gui'",
+          "pyarrow>=1; extra == 'hdfs'",
+          "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'http'",
+          "libarchive-c; extra == 'libarchive'",
+          "ocifs; extra == 'oci'",
+          "s3fs>=2026.6.0; extra == 's3'",
+          "paramiko; extra == 'sftp'",
+          "smbprotocol; extra == 'smb'",
+          "paramiko; extra == 'ssh'",
+          "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test'",
+          "numpy; extra == 'test'",
+          "pytest; extra == 'test'",
+          "pytest-asyncio!=0.22.0; extra == 'test'",
+          "pytest-benchmark; extra == 'test'",
+          "pytest-cov; extra == 'test'",
+          "pytest-mock; extra == 'test'",
+          "pytest-recording; extra == 'test'",
+          "pytest-rerunfailures; extra == 'test'",
+          "requests; extra == 'test'",
+          "aiobotocore<3.0.0,>=2.5.4; extra == 'test-downstream'",
+          "dask[dataframe,test]; extra == 'test-downstream'",
+          "moto[server]<5,>4; extra == 'test-downstream'",
+          "pytest-timeout; extra == 'test-downstream'",
+          "xarray; extra == 'test-downstream'",
+          "zarr; extra == 'test-downstream'",
+          "adlfs; extra == 'test-full'",
+          "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test-full'",
+          "backports-zstd; (python_version < '3.14') and extra == 'test-full'",
+          "cloudpickle; extra == 'test-full'",
+          "dask; extra == 'test-full'",
+          "distributed; extra == 'test-full'",
+          "dropbox; extra == 'test-full'",
+          "dropboxdrivefs; extra == 'test-full'",
+          "fastparquet; extra == 'test-full'",
+          "fusepy; extra == 'test-full'",
+          "gcsfs>=2026.4.0; extra == 'test-full'",
+          "jinja2; extra == 'test-full'",
+          "kerchunk; extra == 'test-full'",
+          "libarchive-c; extra == 'test-full'",
+          "lz4; extra == 'test-full'",
+          "notebook; extra == 'test-full'",
+          "numpy; extra == 'test-full'",
+          "ocifs; extra == 'test-full'",
+          "pandas<3.0.0; extra == 'test-full'",
+          "panel; extra == 'test-full'",
+          "paramiko; extra == 'test-full'",
+          "pyarrow>=1; extra == 'test-full'",
+          "pyftpdlib; extra == 'test-full'",
+          "pygit2; extra == 'test-full'",
+          "pytest; extra == 'test-full'",
+          "pytest-asyncio!=0.22.0; extra == 'test-full'",
+          "pytest-benchmark; extra == 'test-full'",
+          "pytest-cov; extra == 'test-full'",
+          "pytest-mock; extra == 'test-full'",
+          "pytest-recording; extra == 'test-full'",
+          "pytest-rerunfailures; extra == 'test-full'",
+          "python-snappy; extra == 'test-full'",
+          "requests; extra == 'test-full'",
+          "s3fs>=2026.6.0; extra == 'test-full'",
+          "smbprotocol; extra == 'test-full'",
+          "tqdm; extra == 'test-full'",
+          "urllib3; extra == 'test-full'",
+          "zarr<3.2.0; extra == 'test-full'",
+          "zstandard; (python_version < '3.14') and extra == 'test-full'",
+          "tqdm; extra == 'tqdm'"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Changelog, https://filesystem-spec.readthedocs.io/en/latest/changelog.html",
+          "Documentation, https://filesystem-spec.readthedocs.io/en/latest/",
+          "Homepage, https://github.com/fsspec/filesystem_spec"
+        ],
+        "provides_extra": [
+          "abfs",
+          "adl",
+          "arrow",
+          "dask",
+          "dev",
+          "doc",
+          "dropbox",
+          "entrypoints",
+          "full",
+          "fuse",
+          "gcs",
+          "git",
+          "github",
+          "gs",
+          "gui",
+          "hdfs",
+          "http",
+          "libarchive",
+          "oci",
+          "s3",
+          "sftp",
+          "smb",
+          "ssh",
+          "test",
+          "test-downstream",
+          "test-full",
+          "tqdm"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/5d/fe/d2987a3ed1ea262dd5aeaea3d2cfd3a9901d1abbb77b27ee024ce7135dd6/numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=9c1737987e8ec612b39a357447e3a6a4d5dbb385b05aa234ea913b2dacd3ecf4",
+          "hashes": {
+            "sha256": "9c1737987e8ec612b39a357447e3a6a4d5dbb385b05aa234ea913b2dacd3ecf4"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "numpy",
+        "version": "2.6.0",
+        "summary": "Fundamental package for array computing in Python",
+        "description": "<h1 align=\"center\">\n<img src=\"https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.svg\" width=\"300\">\n</h1><br>\n\n\n[![Powered by NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](\nhttps://numfocus.org)\n[![PyPI Downloads](https://img.shields.io/pypi/dm/numpy.svg?label=PyPI%20downloads)](\nhttps://pypi.org/project/numpy/)\n[![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/numpy.svg?label=Conda%20downloads)](\nhttps://anaconda.org/conda-forge/numpy)\n[![Stack Overflow](https://img.shields.io/badge/stackoverflow-Ask%20questions-blue.svg)](\nhttps://stackoverflow.com/questions/tagged/numpy)\n[![Nature Paper](https://img.shields.io/badge/DOI-10.1038%2Fs41586--020--2649--2-blue)](\nhttps://doi.org/10.1038/s41586-020-2649-2)\n[![LFX Health Score](https://insights.linuxfoundation.org/api/badge/health-score?project=numpy)](https://insights.linuxfoundation.org/project/numpy)\n[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/numpy/numpy/badge)](https://securityscorecards.dev/viewer/?uri=github.com/numpy/numpy)\n[![Typing](https://img.shields.io/pypi/types/numpy)](https://pypi.org/project/numpy/)\n\n\nNumPy is the fundamental package for scientific computing with Python.\n\n- **Website:** https://numpy.org\n- **Documentation:** https://numpy.org/doc\n- **Mailing list:** https://mail.python.org/mailman/listinfo/numpy-discussion\n- **Source code:** https://github.com/numpy/numpy\n- **Contributing:** https://numpy.org/devdocs/dev/index.html\n- **Bug reports:** https://github.com/numpy/numpy/issues\n- **Report a security vulnerability:** https://github.com/numpy/numpy/security/policy (via Tidelift)\n\nIt provides:\n\n- a powerful N-dimensional array object\n- sophisticated (broadcasting) functions\n- tools for integrating C/C++ and Fortran code\n- useful linear algebra, Fourier transform, and random number capabilities\n\nTesting:\n\nNumPy requires `pytest`. In addition, there are a number of optional test\ndependencies, like Meson for testing the NumPy C API, Cython for testing the\nNumPy Cython API, and Hypothesis for additional property-based tests.\n\nTests can then be run after installation with:\n\n    python -c \"import numpy, sys; sys.exit(numpy.test() is False)\"\n\nCode of Conduct\n----------------------\n\nNumPy is a community-driven open source project developed by a diverse group of\n[contributors](https://numpy.org/teams/). The NumPy leadership has made a strong\ncommitment to creating an open, inclusive, and positive community. Please read the\n[NumPy Code of Conduct](https://numpy.org/code-of-conduct/) for guidance on how to interact\nwith others in a way that makes our community thrive.\n\nCall for Contributions\n----------------------\n\nThe NumPy project welcomes your expertise and enthusiasm!\n\nSmall improvements or fixes are always appreciated. If you are considering larger contributions\nto the source code, please contact us through the [mailing\nlist](https://mail.python.org/mailman/listinfo/numpy-discussion) first.\n\nWriting code isn’t the only way to contribute to NumPy. You can also:\n- review pull requests\n- help us stay on top of new and old issues\n- develop tutorials, presentations, and other educational materials\n- maintain and improve [our website](https://github.com/numpy/numpy.org)\n- develop graphic design for our brand assets and promotional materials\n- translate website content\n- help with outreach and onboard new contributors\n- write grant proposals and help with other fundraising efforts\n\nFor more information about the ways you can contribute to NumPy, visit [our website](https://numpy.org/contribute/). \nIf you’re unsure where to start or how your skills fit in, reach out! You can\nask on the mailing list or here, on GitHub, by opening a new issue or leaving a\ncomment on a relevant issue that is already open.\n\nOur preferred channels of communication are all public, but if you’d like to\nspeak to us in private first, contact our community coordinators at\nnumpy-team@googlegroups.com or on Slack (write numpy-team@googlegroups.com for\nan invitation).\n\nWe also have a biweekly community call, details of which are announced on the\nmailing list. You are very welcome to join.\n\nIf you are new to contributing to open source, [this\nguide](https://opensource.guide/how-to-contribute/) helps explain why, what,\nand how to successfully get involved.\n",
+        "description_content_type": "text/markdown",
+        "author": "Travis E. Oliphant et al.",
+        "maintainer_email": "NumPy Developers <numpy-discussion@python.org>",
+        "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0",
+        "license_file": [
+          "LICENSE.txt",
+          "numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "numpy/_core/src/highway/LICENSE",
+          "numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "numpy/_core/src/umath/svml/LICENSE",
+          "numpy/fft/pocketfft/LICENSE.md",
+          "numpy/linalg/lapack_lite/LICENSE.txt",
+          "numpy/ma/LICENSE",
+          "numpy/random/LICENSE.md",
+          "numpy/random/src/distributions/LICENSE.md",
+          "numpy/random/src/mt19937/LICENSE.md",
+          "numpy/random/src/pcg64/LICENSE.md",
+          "numpy/random/src/philox/LICENSE.md",
+          "numpy/random/src/sfc64/LICENSE.md",
+          "numpy/random/src/splitmix64/LICENSE.md"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Science/Research",
+          "Intended Audience :: Developers",
+          "Programming Language :: C",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Topic :: Software Development",
+          "Topic :: Scientific/Engineering",
+          "Typing :: Typed",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX",
+          "Operating System :: Unix",
+          "Operating System :: MacOS"
+        ],
+        "requires_python": ">=3.12",
+        "project_url": [
+          "homepage, https://numpy.org",
+          "documentation, https://numpy.org/doc/",
+          "source, https://github.com/numpy/numpy",
+          "download, https://pypi.org/project/numpy/#files",
+          "tracker, https://github.com/numpy/numpy/issues",
+          "release notes, https://numpy.org/doc/stable/release",
+          "changelog, https://github.com/numpy/numpy/tree/main/doc/changelog"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "hashes": {
+            "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.5",
+        "name": "packaging",
+        "version": "26.4",
+        "summary": "Core utilities for Python packages",
+        "description": "packaging\n=========\n\n.. start-intro\n\nReusable core utilities for various Python Packaging\n`interoperability specifications <https://packaging.python.org/specifications/>`_.\n\nThis library provides utilities that implement the interoperability\nspecifications which have clearly one correct behaviour (eg: :pep:`440`)\nor benefit greatly from having a single shared implementation (eg: :pep:`425`).\n\n.. end-intro\n\nThe ``packaging`` project includes the following: version handling, specifiers,\nmarkers, requirements, tags, metadata, lockfiles, utilities.\n\nDocumentation\n-------------\n\nThe `documentation`_ provides information and the API for the following:\n\n- Version Handling\n- Specifiers\n- Markers\n- Licenses\n- Requirements\n- Metadata\n- Tags\n- Lockfiles (pylock)\n- Direct URL helpers\n- Dependency groups\n- Errors\n- Utilities\n\nInstallation\n------------\n\nUse ``pip`` to install these utilities::\n\n    pip install packaging\n\nThe ``packaging`` library uses calendar-based versioning (``YY.N``).\n\nDiscussion\n----------\n\nIf you run into bugs, you can file them in our `issue tracker`_.\n\nYou can also ask questions or get involved in the `Packaging category`_ on\ndiscuss.python.org.\n\n.. _`documentation`: https://packaging.pypa.io/\n.. _`issue tracker`: https://github.com/pypa/packaging/issues\n.. _`Packaging category`: https://discuss.python.org/c/packaging/14\n\n\nCode of Conduct\n---------------\n\nEveryone interacting in the packaging project's codebases, issue trackers, chat\nrooms, and mailing lists is expected to follow the `PSF Code of Conduct`_.\n\n.. _PSF Code of Conduct: https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md\n\nContributing\n------------\n\nThe ``CONTRIBUTING.rst`` file outlines how to contribute to this project as\nwell as how to report a potential security issue. The documentation for this\nproject also covers information about `project development`_ and `security`_.\n\n.. _`project development`: https://packaging.pypa.io/en/latest/development/\n.. _`security`: https://packaging.pypa.io/en/latest/security/\n\nProject History\n---------------\n\nPlease review the ``CHANGELOG.rst`` file or the `Changelog documentation`_ for\nrecent changes and project history.\n\n.. _`Changelog documentation`: https://packaging.pypa.io/en/latest/changelog/\n\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Donald Stufft <donald@stufft.io>",
+        "license_expression": "Apache-2.0 OR BSD-2-Clause",
+        "license_file": [
+          "LICENSE",
+          "LICENSE.APACHE",
+          "LICENSE.BSD"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Programming Language :: Python :: Free Threading :: 4 - Resilient",
+          "Typing :: Typed"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Documentation, https://packaging.pypa.io/",
+          "Source, https://github.com/pypa/packaging"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/c8/6e/fafa2dad5450701c525c27c05f2d93228af263679959bf4ed552840f1d04/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac",
+          "hashes": {
+            "sha256": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "xxhash",
+        "version": "4.1.0",
+        "dynamic": [
+          "author",
+          "author-email",
+          "classifier",
+          "description",
+          "description-content-type",
+          "home-page",
+          "license",
+          "license-file",
+          "requires-python",
+          "summary"
+        ],
+        "summary": "Python binding for xxHash",
+        "description": "python-xxhash\n=============\n\n.. image:: https://github.com/ifduyue/python-xxhash/actions/workflows/test.yml/badge.svg\n    :target: https://github.com/ifduyue/python-xxhash/actions/workflows/test.yml\n    :alt: Github Actions Status\n\n.. image:: https://img.shields.io/pypi/v/xxhash.svg\n    :target: https://pypi.org/project/xxhash/\n    :alt: Latest Version\n\n.. image:: https://img.shields.io/pypi/pyversions/xxhash.svg\n    :target: https://pypi.org/project/xxhash/\n    :alt: Supported Python versions\n\n.. image:: https://img.shields.io/pypi/l/xxhash.svg\n    :target: https://pypi.org/project/xxhash/\n    :alt: License\n\n.. image:: https://img.shields.io/endpoint?url=https://codspeed.io/badge.json\n    :target: https://codspeed.io/ifduyue/python-xxhash?utm_source=badge\n    :alt: CodSpeed\n\n\n.. _HMAC: http://en.wikipedia.org/wiki/Hash-based_message_authentication_code\n.. _xxHash: https://github.com/Cyan4973/xxHash\n.. _Cyan4973: https://github.com/Cyan4973\n\n\nxxhash is a Python binding for the xxHash_ library by `Yann Collet`__.\n\n__ Cyan4973_\n\nInstallation\n------------\n\n.. code-block:: bash\n\n   $ pip install xxhash\n   \nYou can also install using conda:\n\n.. code-block:: bash\n\n   $ conda install -c conda-forge python-xxhash\n\n\nInstalling From Source\n~~~~~~~~~~~~~~~~~~~~~~~\n\n.. code-block:: bash\n\n   $ pip install --no-binary xxhash xxhash\n\nPrerequisites\n++++++++++++++\n\nOn Debian/Ubuntu:\n\n.. code-block:: bash\n\n   $ apt-get install python-dev gcc\n\nOn CentOS/Fedora:\n\n.. code-block:: bash\n\n   $ yum install python-devel gcc redhat-rpm-config\n\nLinking to libxxhash.so\n~~~~~~~~~~~~~~~~~~~~~~~~\n\nBy default python-xxhash will use bundled xxHash,\nwe can change this by specifying ENV var ``XXHASH_LINK_SO``:\n\n.. code-block:: bash\n\n   $ XXHASH_LINK_SO=1 pip install --no-binary xxhash xxhash\n\nUsage\n--------\n\nModule version and its backend xxHash library version can be retrieved using\nthe module properties ``VERSION`` AND ``XXHASH_VERSION`` respectively.\n\n.. code-block:: python\n\n    >>> import xxhash\n    >>> xxhash.VERSION\n    '4.1.0'\n    >>> xxhash.XXHASH_VERSION\n    '0.8.4'\n\nThis module is hashlib-compliant, which means you can use it in the same way as ``hashlib.md5``.\n\n    | update() -- update the current digest with an additional string\n    | digest() -- return the current digest value\n    | hexdigest() -- return the current digest as a string of hexadecimal digits\n    | intdigest() -- return the current digest as an integer\n    | copy() -- return a copy of the current xxhash object\n    | reset() -- reset state\n\nmd5 digest returns bytes, but the original xxh32 and xxh64 C APIs return integers.\nWhile this module is made hashlib-compliant, ``intdigest()`` is also provided to\nget the integer digest.\n\nConstructors for hash algorithms provided by this module are ``xxh32()`` and ``xxh64()``.\n\nFor example, to obtain the digest of the byte string ``b'Nobody inspects the spammish repetition'``:\n\n.. code-block:: python\n\n    >>> import xxhash\n    >>> x = xxhash.xxh32()\n    >>> x.update(b'Nobody inspects')\n    >>> x.update(b' the spammish repetition')\n    >>> x.digest()\n    b'\\xe2);/'\n    >>> x.digest_size\n    4\n    >>> x.block_size\n    16\n\nMore condensed:\n\n.. code-block:: python\n\n    >>> xxhash.xxh32(b'Nobody inspects the spammish repetition').hexdigest()\n    'e2293b2f'\n    >>> xxhash.xxh32(b'Nobody inspects the spammish repetition').digest() == x.digest()\n    True\n\nAn optional seed (default is 0) can be used to alter the result predictably:\n\n.. code-block:: python\n\n    >>> import xxhash\n    >>> xxhash.xxh64(b'xxhash').hexdigest()\n    '32dd38952c4bc720'\n    >>> xxhash.xxh64(b'xxhash', seed=20141025).hexdigest()\n    'b559b98d844e0635'\n    >>> x = xxhash.xxh64(seed=20141025)\n    >>> x.update(b'xxhash')\n    >>> x.hexdigest()\n    'b559b98d844e0635'\n    >>> x.intdigest()\n    13067679811253438005\n\nBe careful that xxh32 takes an unsigned 32-bit integer as seed, while xxh64\ntakes an unsigned 64-bit integer. Although unsigned integer overflow is\ndefined behavior, it's better not to make it happen:\n\n.. code-block:: python\n\n    >>> xxhash.xxh32(b'I want an unsigned 32-bit seed!', seed=0).hexdigest()\n    'f7a35af8'\n    >>> xxhash.xxh32(b'I want an unsigned 32-bit seed!', seed=2**32).hexdigest()\n    'f7a35af8'\n    >>> xxhash.xxh32(b'I want an unsigned 32-bit seed!', seed=1).hexdigest()\n    'd8d4b4ba'\n    >>> xxhash.xxh32(b'I want an unsigned 32-bit seed!', seed=2**32+1).hexdigest()\n    'd8d4b4ba'\n    >>>\n    >>> xxhash.xxh64(b'I want an unsigned 64-bit seed!', seed=0).hexdigest()\n    'd4cb0a70a2b8c7c1'\n    >>> xxhash.xxh64(b'I want an unsigned 64-bit seed!', seed=2**64).hexdigest()\n    'd4cb0a70a2b8c7c1'\n    >>> xxhash.xxh64(b'I want an unsigned 64-bit seed!', seed=1).hexdigest()\n    'ce5087f12470d961'\n    >>> xxhash.xxh64(b'I want an unsigned 64-bit seed!', seed=2**64+1).hexdigest()\n    'ce5087f12470d961'\n\n\n``digest()`` returns bytes of the **big-endian** representation of the integer\ndigest:\n\n.. code-block:: python\n\n    >>> import xxhash\n    >>> h = xxhash.xxh64()\n    >>> h.digest()\n    b'\\xefF\\xdb7Q\\xd8\\xe9\\x99'\n    >>> h.intdigest().to_bytes(8, 'big')\n    b'\\xefF\\xdb7Q\\xd8\\xe9\\x99'\n    >>> h.hexdigest()\n    'ef46db3751d8e999'\n    >>> format(h.intdigest(), '016x')\n    'ef46db3751d8e999'\n    >>> h.intdigest()\n    17241709254077376921\n    >>> int(h.hexdigest(), 16)\n    17241709254077376921\n\nBesides xxh32/xxh64 mentioned above, oneshot functions are also provided,\nso we can avoid allocating XXH32/64 state on heap:\n\n    | xxh32_digest(bytes, seed=0)\n    | xxh32_intdigest(bytes, seed=0)\n    | xxh32_hexdigest(bytes, seed=0)\n    | xxh64_digest(bytes, seed=0)\n    | xxh64_intdigest(bytes, seed=0)\n    | xxh64_hexdigest(bytes, seed=0)\n\n.. code-block:: python\n\n    >>> import xxhash\n    >>> xxhash.xxh64(b'a').digest() == xxhash.xxh64_digest(b'a')\n    True\n    >>> xxhash.xxh64(b'a').intdigest() == xxhash.xxh64_intdigest(b'a')\n    True\n    >>> xxhash.xxh64(b'a').hexdigest() == xxhash.xxh64_hexdigest(b'a')\n    True\n    >>> xxhash.xxh64_hexdigest(b'xxhash', seed=20141025)\n    'b559b98d844e0635'\n    >>> xxhash.xxh64_intdigest(b'xxhash', seed=20141025)\n    13067679811253438005\n    >>> xxhash.xxh64_digest(b'xxhash', seed=20141025)\n    b'\\xb5Y\\xb9\\x8d\\x84N\\x065'\n\n.. code-block:: python\n\n    In [1]: import xxhash\n\n    In [2]: %timeit xxhash.xxh64_hexdigest(b'xxhash')\n    268 ns ± 24.1 ns per loop (mean ± std. dev. of 7 runs, 1000000 loops each)\n\n    In [3]: %timeit xxhash.xxh64(b'xxhash').hexdigest()\n    416 ns ± 17.3 ns per loop (mean ± std. dev. of 7 runs, 1000000 loops each)\n\n\nXXH3 hashes are available since v2.0.0 (xxHash v0.8.0), they are:\n\nStreaming classes:\n\n    | xxh3_64\n    | xxh3_128\n\nOneshot functions:\n\n    | xxh3_64_digest(bytes, seed=0)\n    | xxh3_64_intdigest(bytes, seed=0)\n    | xxh3_64_hexdigest(bytes, seed=0)\n    | xxh3_128_digest(bytes, seed=0)\n    | xxh3_128_intdigest(bytes, seed=0)\n    | xxh3_128_hexdigest(bytes, seed=0)\n\nAnd aliases:\n\n    | xxh128 = xxh3_128\n    | xxh128_digest = xxh3_128_digest\n    | xxh128_intdigest = xxh3_128_intdigest\n    | xxh128_hexdigest = xxh3_128_hexdigest\n\nThread safety\n-------------\n\nStreaming hash objects (``xxh32``, ``xxh64``, ``xxh3_64``, ``xxh3_128`` /\n``xxh128``) are thread-safe: each object carries a per-object lock that\nserializes access to its internal xxHash state, so concurrent ``update()``,\n``digest()``, ``copy()``, and ``reset()`` calls on the same object never\ncorrupt state or crash.\n\nOne-shot functions (``xxh32_digest``, ``xxh64_hexdigest``, ``xxh3_128_digest``,\netc.) are stateless and always safe to call concurrently.\n\nOn Python 3.13+ the lock is always active. On Python 3.9-3.12 the lock is\ncreated on the first ``update()`` of more than 64KB; operations of 64KB or\nless never release the GIL, so they are serialized by the GIL itself.\n\nSharing a streaming hash object across threads is still discouraged: even\nwith locking, the order in which concurrent updates are applied (and hence\nthe final digest) is nondeterministic. Prefer one-shot functions or one hash\nobject per thread.\n\nCaveats\n-------\n\nSEED OVERFLOW\n~~~~~~~~~~~~~~\n\nxxh32 takes an unsigned 32-bit integer as seed, and xxh64 takes\nan unsigned 64-bit integer as seed. Make sure that the seed is greater than\nor equal to ``0``.\n\nENDIANNESS\n~~~~~~~~~~~\n\nAs of python-xxhash 0.3.0, ``digest()`` returns bytes of the\n**big-endian** representation of the integer digest. It used\nto be little-endian.\n\nDONT USE XXHASH IN HMAC\n~~~~~~~~~~~~~~~~~~~~~~~\nThough you can use xxhash as an HMAC_ hash function, but it's\nhighly recommended not to.\n\nxxhash is **NOT** a cryptographic hash function, it is a\nnon-cryptographic hash algorithm aimed at speed and quality.\nDo not put xxhash in any position where cryptographic hash\nfunctions are required.\n\n\nCopyright and License\n---------------------\n\nCopyright (c) 2014-2026 Yue Du - https://github.com/ifduyue\n\nLicensed under `BSD 2-Clause License <http://opensource.org/licenses/BSD-2-Clause>`_\n\nCHANGELOG\n-----------\n\nv4.1.0 2026-11-09\n~~~~~~~~~~~~~~~~~\n\n- Dispatch XXH3 on x86 targets at runtime: link ``xxh_x86dispatch.c``\n  into vendored x86 and x86_64 builds so one baseline wheel selects\n  SSE2, AVX2, or AVX512 for ``xxh3_64`` and ``xxh3_128`` inputs\n  longer than 240 bytes, including streaming ``update()``. On AVX2\n  those inputs are about 1.5x faster.\n- Upgrade bundled xxHash from v0.8.3 to v0.8.4.\n\n\nv4.0.2 2026-10-19\n~~~~~~~~~~~~~~~~~\n\n- Improve type annotation compatibility with ``hashlib``\n\n\nv4.0.1 2026-08-17\n~~~~~~~~~~~~~~~~~\n\n- Clean up ``_parse_init_args`` keyword handling so the defensive check\n  for a duplicate ``data`` keyword raises a proper error message\n- Add ``_xxhash`` module docstring\n\n\nv4.0.0 2026-08-12\n~~~~~~~~~~~~~~~~~\n\n- **Breaking change**: Drop support for Python 3.8, require Python >= 3.9\n- **Breaking change**: Remove deprecated ``xxhash.VERSION_TUPLE``\n- **Breaking change**: The ``input`` keyword argument is renamed to ``data``\n  in constructors and one-shot functions. ``update()`` additionally gains a\n  ``data`` keyword argument (it accepted no keyword arguments before).\n- **Breaking change**: ``str`` input is no longer accepted and raises\n  ``TypeError: Strings must be encoded before hashing``; encode to\n  ``bytes`` before hashing\n- Upgrade xxHash from v0.8.2 to v0.8.3. Note: on GCC/Clang source builds\n  that target AVX2 (e.g. ``-march=x86-64-v3``), upstream v0.8.3\n  autovectorizes ``XXH64_update()`` and makes the xxh64 streaming path\n  about 2x slower. The shipped wheels are built for baseline x86-64 and\n  are unaffected. Source builds can work around it by adding\n  ``-fno-tree-vectorize`` to the compiler flags.\n- Add per-object locking for thread safety, with sub-interpreter and\n  free-threaded (no-GIL) Python support. The GIL is now released only\n  while hashing inputs larger than 64 KiB; previously ``update()``\n  released it unconditionally and one-shot functions always held it.\n- Speed up hash constructors by switching them to ``tp_vectorcall``.\n- Build pyodide wasm32 wheels\n- Add s390x big-endian test job\n- Add Python 3.15 classifier\n- CI: shard the PyPI upload into parallel groups and create the GitHub\n  Release automatically\n\nv3.8.2 2026-10-18\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.15\n\n\nv3.8.1 2026-07-06\n~~~~~~~~~~~~~~~~~\n\n- Register the \"benchmark\" pytest mark to avoid PytestUnknownMarkWarning\n- Update C extension docstrings and remove stale comments\n\n\nv3.8.0 2026-06-27\n~~~~~~~~~~~~~~~~~\n\n- Speed up module-level one-shot ``digest()``, ``intdigest()``, and\n  ``hexdigest()`` functions by switching them to ``METH_FASTCALL``.\n- Keep one-shot argument handling consistent with hash constructors, including\n  positional and keyword ``input``/``seed`` arguments, duplicate argument\n  errors, and oversized seed wrapping.\n- Fix error handling in the ``xxh3_128`` integer digest path so allocation\n  failures are reported cleanly.\n- Fix Python 3.8 builds by adding a ``PyModule_AddType`` compatibility\n  fallback with correct reference counting.\n- Correct type stubs for ``xxh64_digest()``, ``xxh64_hexdigest()``, and\n  ``xxh64_intdigest()``, they were incorrectly aliased to xxh3_64 functions.\n\n\nv3.7.3 2026-10-18\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.15\n\n\nv3.7.2 2026-07-06\n~~~~~~~~~~~~~~~~~\n\n- Register the \"benchmark\" pytest mark to avoid PytestUnknownMarkWarning\n- Update C extension docstrings and remove stale comments\n\n\nv3.7.1 2026-06-24\n~~~~~~~~~~~~~~~~~\n\n- Fix memory leak in copy() and new() when memory allocation fails (rare edge case)\n- Fix seed/reset state initialization in xxh32 and xxh64 (unlikely to affect normal usage)\n- Replace Py_BuildValue with PyLong_FromUnsignedLong/LongLong for performance\n- Update README examples to use bytes literals\n- Add CodSpeed performance benchmarks and CI workflow\n- Build aarch64/armv7l on native Arm runners; test against Python 3.15.0-beta.2\n\nv3.7.0 2025-04-25\n~~~~~~~~~~~~~~~~~\n\n- Drop support for Python 3.7\n- Build armv7l manylinux/musllinux wheels\n- Build riscv64 manylinux/musllinux wheels\n- Build android and ios wheels\n\nv3.6.1 2026-10-21\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.15\n\nv3.6.0 2025-10-02\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.14\n- Python free-threading support\n- Typing: Use Buffer type stubs\n- Deprecate xxhash.VERSION_TUPLE, it will be removed in the next major release\n\nv3.5.1 2026-10-21\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.14 and 3.15\n\nv3.5.0 2024-08-17\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.13\n\nv3.4.2 2026-10-21\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.13, 3.14 and 3.15\n\nv3.4.1 2023-10-05\n~~~~~~~~~~~~~~~~~\n\n- Build wheels for Python 3.12\n- Remove setuptools_scm\n\nv3.4.0 2023-10-05\n~~~~~~~~~~~~~~~~~\n\n*Yanked* due to wheels building problem.\n\nv3.3.0 2023-07-29\n~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.8.2\n- Drop support for Python 3.6\n\nv3.2.0 2022-12-28\n~~~~~~~~~~~~~~~~~\n\nThis is the last version to support Python 3.6\n\n- Build Python 3.11 wheels.\n- Remove setup.py test_suites, call unittest directly\n\nv3.1.0 2022-10-19\n~~~~~~~~~~~~~~~~~\n\n- Type annotations.\n- Enabled muslinux wheels building.\n\nv3.0.0 2022-02-25\n~~~~~~~~~~~~~~~~~\n\n- New set `algorithms_available` lists all implemented algorithms in `xxhash`\n  package.\n- Upgrade xxHash to v0.8.1.\n- Drop support for EOL Python versions, require python >= 3.6 from now on.\n- Migrate to github actions and build arm64 wheels for macOS.\n- Always release GIL.\n\n\nv2.0.2 2021-04-15\n~~~~~~~~~~~~~~~~~\n\n- Fix Travis CI OSX dpl python2.7 get-pip.py error\n\nv2.0.1 2021-04-15\n~~~~~~~~~~~~~~~~~\n\n- Only to trigger Python 3.9 wheels building.\n\nv2.0.0 2020-08-03\n~~~~~~~~~~~~~~~~~\n\n- **Require xxHash version >= v0.8.0**\n- Upgrade xxHash to v0.8.0\n- XXH3 hashes: `xxh3_64`, `xxh3_128`, and their oneshot functions\n\nv1.4.4 2020-06-20\n~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.7.3\n- Stop using PEP393 deprecated APIs\n- Use XXH(32|64)_canonicalFromHash to replace u2bytes and ull2bytes\n\nv1.4.3 2019-11-12\n~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.7.2\n- Python 3.8 wheels\n\nv1.4.2 2019-10-13\n~~~~~~~~~~~~~~~~~\n\n- Fixed: setup.py fails when reading README.rst and the default encoding is not UTF-8\n\nv1.4.1 2019-08-27\n~~~~~~~~~~~~~~~~~\n\n- Fixed: xxh3.h in missing from source tarball\n\nv1.4.0 2019-08-25\n~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.7.1\n\nv1.3.0 2018-10-21\n~~~~~~~~~~~~~~~~~\n\n- Wheels are now built automatically\n- Split CFFI variant into a separate package `ifduyue/python-xxhash-cffi <https://github.com/ifduyue/python-xxhash-cffi>`_\n\nv1.2.0 2018-07-13\n~~~~~~~~~~~~~~~~~\n\n- Add oneshot functions xxh{32,64}_{,int,hex}digest\n\nv1.1.0 2018-07-05\n~~~~~~~~~~~~~~~~~\n\n- Allow input larger than 2GB\n- Release the GIL on sufficiently large input\n- Drop support for Python 3.2\n\nv1.0.1 2017-03-02\n~~~~~~~~~~~~~~~~~~\n\n- Free state actively, instead of delegating it to ffi.gc\n\nv1.0.0 2017-02-10\n~~~~~~~~~~~~~~~~~~\n\n- Fixed copy() segfault\n- Added CFFI variant\n\nv0.6.3 2017-02-10\n~~~~~~~~~~~~~~~~~~\n\n- Fixed copy() segfault\n\nv0.6.2 2017-02-10\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.6.2\n\nv0.6.1 2016-06-26\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.6.1\n\nv0.5.0 2016-03-02\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to v0.5.0\n\nv0.4.3 2015-08-21\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to r42\n\nv0.4.1 2015-08-16\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to r41\n\nv0.4.0 2015-08-05\n~~~~~~~~~~~~~~~~~~\n\n- Added method reset\n- Upgrade xxHash to r40\n\nv0.3.2 2015-01-27\n~~~~~~~~~~~~~~~~~~\n\n- Fixed some typos in docstrings\n\nv0.3.1 2015-01-24\n~~~~~~~~~~~~~~~~~~\n\n- Upgrade xxHash to r39\n\nv0.3.0 2014-11-11\n~~~~~~~~~~~~~~~~~~\n\n- Change digest() from little-endian representation to big-endian representation of the integer digest.\n  This change breaks compatibility (digest() results are different).\n\nv0.2.0 2014-10-25\n~~~~~~~~~~~~~~~~~~\n\n- Make this package hashlib-compliant\n\nv0.1.3 2014-10-23\n~~~~~~~~~~~~~~~~~~\n\n- Update xxHash to r37\n\nv0.1.2 2014-10-19\n~~~~~~~~~~~~~~~~~~\n\n- Improve: Check XXHnn_init() return value.\n- Update xxHash to r36\n\nv0.1.1 2014-08-07\n~~~~~~~~~~~~~~~~~~\n\n- Improve: Can now be built with Visual C++ Compiler.\n\nv0.1.0 2014-08-05\n~~~~~~~~~~~~~~~~~~\n\n- New: XXH32 and XXH64 type, which support partially update.\n- Fix: build under Python 3.4\n\nv0.0.2 2014-08-03\n~~~~~~~~~~~~~~~~~~\n\n- NEW: Support Python 3\n\nv0.0.1 2014-07-30\n~~~~~~~~~~~~~~~~~~\n\n- NEW: xxh32 and xxh64\n",
+        "description_content_type": "text/x-rst",
+        "home_page": "https://github.com/ifduyue/python-xxhash",
+        "author": "Yue Du",
+        "author_email": "ifduyue@gmail.com",
+        "license": "BSD-2-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Free Threading :: 1 - Unstable"
+        ],
+        "requires_python": ">=3.9"
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.15",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "7.0.0-1018-aws",
+    "platform_system": "Linux",
+    "platform_version": "#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+    "python_full_version": "3.12.15",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

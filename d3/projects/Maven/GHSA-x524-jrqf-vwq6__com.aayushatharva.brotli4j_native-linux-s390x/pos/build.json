@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "packages": 1,
+  "tree": {
+    "com.aayushatharva.brotli4j:native-linux-s390x": "1.23.0"
+  },
+  "jars": [
+    "native-linux-s390x-1.23.0.jar"
+  ]
+}
