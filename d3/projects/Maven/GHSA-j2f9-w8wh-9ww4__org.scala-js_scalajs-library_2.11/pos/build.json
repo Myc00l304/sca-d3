@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "packages": 2,
+  "tree": {
+    "org.scala-js:scalajs-library_2.11": "1.9.0",
+    "org.scala-lang:scala-library": "2.11.12"
+  },
+  "jars": [
+    "scala-library-2.11.12.jar",
+    "scalajs-library_2.11-1.9.0.jar"
+  ]
+}
