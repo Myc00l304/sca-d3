@@ -370,6 +370,13 @@
   "pip-audit": "2026-10-31",
   "trivy": "2026-10-31"
  },
+ "GHSA-49wm-jrhm-7jr8": {
+  "dependency-check": "2027-01-01",
+  "grype": "2027-01-01",
+  "npm-audit": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "trivy": "2027-01-01"
+ },
  "GHSA-4c2f-96cf-f5fc": {
   "dependency-check": "2026-11-20",
   "grype": "2026-11-20",
@@ -650,6 +657,13 @@
   "osv-scanner": "2026-11-12",
   "pip-audit": "2026-11-12",
   "trivy": "2026-11-12"
+ },
+ "GHSA-663w-cv8g-jj2p": {
+  "dependency-check": "2027-01-01",
+  "grype": "2027-01-01",
+  "npm-audit": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "trivy": "2027-01-01"
  },
  "GHSA-6746-99mh-37fc": {
   "dependency-check": "2026-12-23",
@@ -1774,6 +1788,13 @@
   "osv-scanner": "2026-11-17",
   "trivy": "2026-11-17"
  },
+ "GHSA-hfjj-rfm5-6x53": {
+  "dependency-check": "2027-01-01",
+  "grype": "2027-01-01",
+  "npm-audit": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "trivy": "2027-01-01"
+ },
  "GHSA-hh7f-fmp2-c679": {
   "grype": "2026-12-06",
   "osv-scanner": "2026-12-06",
@@ -1793,6 +1814,13 @@
   "npm-audit": "2026-12-12",
   "osv-scanner": "2026-12-12",
   "trivy": "2026-12-12"
+ },
+ "GHSA-hp5p-9wvv-f553": {
+  "dependency-check": "2027-01-01",
+  "grype": "2027-01-01",
+  "npm-audit": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "trivy": "2027-01-01"
  },
  "GHSA-hq85-5cpj-mr62": {
   "grype": "2026-10-22",
@@ -2442,6 +2470,12 @@
   "osv-scanner": "2026-11-01",
   "trivy": "2026-11-01"
  },
+ "GHSA-r8xv-p3w3-58q4": {
+  "grype": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "pip-audit": "2027-01-01",
+  "trivy": "2027-01-01"
+ },
  "GHSA-r9w7-75q6-r884": {
   "dependency-check": "2026-12-22",
   "grype": "2026-12-22",
@@ -2499,6 +2533,13 @@
   "osv-scanner": "2026-10-28",
   "pip-audit": "2026-10-28",
   "trivy": "2026-10-28"
+ },
+ "GHSA-rx28-c24h-x234": {
+  "dependency-check": "2027-01-01",
+  "grype": "2027-01-01",
+  "npm-audit": "2027-01-01",
+  "osv-scanner": "2027-01-01",
+  "trivy": "2027-01-01"
  },
  "GHSA-rxm2-55pg-68q6": {
   "dependency-check": "2026-12-05",
@@ -2952,5 +2993,5 @@
   "pip-audit": "2026-12-11",
   "trivy": "2026-12-22"
  },
- "_last_run": "2026-12-31"
+ "_last_run": "2027-01-01"
 }
